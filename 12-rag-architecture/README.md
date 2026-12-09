@@ -514,6 +514,170 @@ Show the stored excerpt and the document id, and mark the link broken or updated
 
 [#anthropic]
 
+## Freshness, versions, and operations
+
+### 61. How would you define and measure the delay from a source edit to its availability in answers?
+
+**Answer**
+
+Define the delay as the time from the source edit to the first query that returns the new content, and measure it on real edits by corpus. Alert when it exceeds the freshness target for that corpus.
+
+[#databricks]
+
+### 62. How would you remove deleted source content from the index, cache, and stored snippets?
+
+**Answer**
+
+Delete or tombstone the chunks, invalidate cached queries and answers that cited the document, and remove stored snippets. Any one of those stores can still serve a document the source has deleted.
+
+[#databricks]
+
+### 63. How would you support questions about a policy as it stood on a specific date?
+
+**Answer**
+
+Index effective dates and filter to the version in force on the date the user asked about. The current version should not answer a question about what the policy said last year.
+
+[#databricks]
+
+### 64. How would you rebuild an index while production queries continue to use the previous version?
+
+**Answer**
+
+Build the new index beside the live one, and move the query alias only after the new index passes its check. Until that switch, queries keep using the previous index.
+
+[#databricks]
+
+### 65. How would you keep cached answers from serving citations to superseded content?
+
+**Answer**
+
+Key cached answers by the index version or the document revisions they used, and invalidate them when those revisions change. A cache must not cite a version that is no longer current.
+
+[#databricks]
+
+### 66. What would you compare during a shadow evaluation of a new index build?
+
+**Answer**
+
+Compare rank, answer quality, citation correctness, freshness, and errors on the same queries. Shadow results should not be shown to users.
+
+[#palantir]
+
+### 67. How would you reconcile webhooks with scheduled scans when source events can be delayed or lost?
+
+**Answer**
+
+Treat the webhook as a hint and the scan as the reconciliation that catches missed and duplicate events. When they disagree, the content hash decides whether the index changes.
+
+[#palantir]
+
+### 68. How would you monitor ingestion lag separately for large tenants with different update rates?
+
+**Answer**
+
+Track lag for each tenant against that tenant's target. An average can look fine while one large tenant is hours behind.
+
+[#palantir]
+
+### 69. How would you prioritize indexing when a source has a rate limit and a backlog of both edits and deletions?
+
+**Answer**
+
+Put deletions that remove content users can still see ahead of the edit backlog, and stay inside the rate limit with a queue. Do not let new edits delay a removal the customer already requested.
+
+[#palantir]
+
+### 70. How would you make an index rollback respect deletions that arrived after the previous build?
+
+**Answer**
+
+Apply tombstones that arrived after the old build, or rebuild the rollback target with those deletions included. A rollback must not restore a document that was deleted later.
+
+[#palantir]
+
+## Permissions and tenant isolation
+
+### 71. How would you align retrieval permissions with the source system's document-level access controls?
+
+**Answer**
+
+Filter to document ids the source system would let that user open, and deny a chunk when that permission is missing. A chunk inherits its document's access.
+
+[#palantir]
+
+### 72. When should the system check permissions during search, context assembly, and citation access?
+
+**Answer**
+
+Check at search so unauthorized chunks never become candidates, again when building the prompt, and again when the user opens a citation. One check misses a leak through a cache or a later fetch.
+
+[#palantir]
+
+### 73. How would you test that a tenant filter applies to keyword results, dense results, and reranked results?
+
+**Answer**
+
+Run one query as each tenant and confirm the other tenant's documents are absent from keyword hits, vector hits, and the reranked list. A filter on only the vector path is not isolation.
+
+[#palantir]
+
+### 74. How would you invalidate cached retrieval results after a user loses access to a collection?
+
+**Answer**
+
+Invalidate that user and collection at the moment access is removed, or key the cache by the permission version. A cached passage is still a disclosure.
+
+[#palantir]
+
+### 75. How would you prevent search logs and traces from exposing passages to unauthorized support users?
+
+**Answer**
+
+Redact passage text for support roles that cannot read the document, and log a document id only when the role may see it. Scope a trace like the document it describes.
+
+[#palantir]
+
+### 76. How would you handle group membership changes when the identity provider and search index update at different speeds?
+
+**Answer**
+
+Recheck the identity provider at query time for sensitive collections, and expire cached memberships quickly. The index may lag; the authorization decision should follow the identity provider when the two differ.
+
+[#microsoft]
+
+### 77. How would you enforce access rules for a chunk that refers to a related document with different permissions?
+
+**Answer**
+
+Include the related text only when the user can read that document too. Otherwise return the permitted chunk and omit the reference that points at the forbidden source.
+
+[#microsoft]
+
+### 78. How would you keep instruction-like text from retrieved documents from overriding application policy?
+
+**Answer**
+
+Treat retrieved text as data, and keep system policy in a channel the document cannot overwrite. Test with a passage that tells the model to ignore its rules.
+
+[#microsoft]
+
+### 79. How would you scope document connector credentials so each connector can read only approved collections?
+
+**Answer**
+
+Give each connector a credential that can read only its approved collections, and rotate that credential on its own. Do not use a tenant-wide admin token for a connector.
+
+[#microsoft]
+
+### 80. How would you verify that citation previews enforce the same authorization as the underlying document?
+
+**Answer**
+
+Authorize the preview with the same check as opening the document, at the time of the click. Access that was valid at search time can be gone before the user follows the citation.
+
+[#microsoft]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
