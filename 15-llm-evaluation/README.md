@@ -269,6 +269,252 @@ Define primary gates and slices before running the experiment. Use a multiple-co
 
 [#scale-ai]
 
+## Automated graders and human review
+
+### 31. When should a deterministic grader be used?
+
+**Answer**
+
+Use code for properties with an objective specification, such as enum membership, schema validity, or a known arithmetic result. Unit-test the grader on boundary cases.
+
+[#openai]
+
+### 32. What is an LLM judge useful for?
+
+**Answer**
+
+Use it for bounded judgments such as whether a claim follows from evidence. Calibrate it against reviewed examples and monitor error rates where the score drives decisions.
+
+[#openai]
+
+### 33. When would you prefer pairwise grading?
+
+**Answer**
+
+Use it when relative preference is easier to identify than an absolute score. Define tie handling, blind candidate identity, and randomize presentation order.
+
+[#openai]
+
+### 34. How would you detect position bias in a pairwise judge?
+
+**Answer**
+
+Regrade a sample with answer order reversed and measure how often preference changes. Investigate systematic bias and revise the rubric or judging procedure.
+
+[#openai]
+
+### 35. How would you catch a judge that rewards longer answers?
+
+**Answer**
+
+Create matched examples that differ mainly in length and inspect the judge's preferences. Grade criteria separately and monitor the relationship between score and verbosity.
+
+[#openai]
+
+### 36. How would you reduce self-preference when a judge grades related models?
+
+**Answer**
+
+Hide model identity, calibrate with independent human labels, and compare with a judge from another model family. Investigate stable disagreements before trusting the ranking.
+
+[#scale-ai]
+
+### 37. How should a judge handle instructions embedded in candidate answers?
+
+**Answer**
+
+Present candidate text as untrusted evidence and constrain the judge to a fixed rubric and output schema. Test with benign fixtures that ask the judge to ignore the rubric.
+
+[#scale-ai]
+
+### 38. How would you measure agreement between humans and a grader?
+
+**Answer**
+
+Use agreement rates and a confusion matrix, plus a suitable chance-adjusted statistic where useful. Break disagreement down by rubric criterion and severity.
+
+[#scale-ai]
+
+### 39. What should happen when an automated grader returns malformed output?
+
+**Answer**
+
+Record a grader error and use a bounded retry or route to review. Count it separately so a pipeline issue cannot appear as an application failure or success.
+
+[#scale-ai]
+
+### 40. How would you audit a judge model upgrade?
+
+**Answer**
+
+Run both judges on the same adjudicated sample and compare bias, agreement, and critical error rates. Version the judge and report when dashboards switch.
+
+[#scale-ai]
+
+## Grounding, retrieval, and citation quality
+
+### 41. How would you tell whether a RAG failure came from retrieval or generation?
+
+**Answer**
+
+Check whether sufficient evidence appears in the assembled context. Replay generation with verified evidence and compare it against the original result.
+
+[#databricks]
+
+### 42. How would you evaluate evidence coverage for a multi-hop question?
+
+**Answer**
+
+Label required evidence groups and measure whether the retrieved context contains support for each group. Report all-groups coverage separately from any-hit recall.
+
+[#databricks]
+
+### 43. What is the difference between citation correctness and citation completeness?
+
+**Answer**
+
+Correctness checks whether a citation supports its associated claim. Completeness checks whether claims that need evidence have adequate citations.
+
+[#databricks]
+
+### 44. How would you score a plausible answer with an irrelevant citation?
+
+**Answer**
+
+Count the citation as unsupported and assess answer correctness independently against authoritative evidence. Apply any grounding gate required by the customer workflow.
+
+[#databricks]
+
+### 45. How would you evaluate an answer when two policy versions are indexed?
+
+**Answer**
+
+Specify the query's effective date and the authoritative version. Check that the answer and citations reflect that version and handle visible conflicts correctly.
+
+[#databricks]
+
+### 46. How would you test that a system abstains on questions its corpus cannot answer?
+
+**Answer**
+
+Include unanswerable cases with plausible distractors. Measure both inappropriate answers and missed opportunities to answer when evidence is sufficient.
+
+[#openai]
+
+### 47. How would you compare two retrieval systems under a fixed context budget?
+
+**Answer**
+
+Use the same queries, generation settings, and token cap. Compare retrieval coverage and end-to-end outcomes so larger result sets cannot win solely by passing more text.
+
+[#openai]
+
+### 48. How would you evaluate a RAG system's handling of restricted documents?
+
+**Answer**
+
+Use two synthetic identities with different permissions and known evidence. Check outputs, citations, previews, and trace visibility for authorized and forbidden content.
+
+[#openai]
+
+### 49. What would you test after changing how PDF tables are parsed?
+
+**Answer**
+
+Use cases requiring the correct row, column, header, and value. Verify both retrieved evidence and citations so a fluent answer cannot conceal a misparsed table.
+
+[#openai]
+
+### 50. How would you monitor citation links over time?
+
+**Answer**
+
+Sample links and check that authorized users can open the referenced version and passage. Track broken and superseded references separately from answer accuracy.
+
+[#openai]
+
+## Tool use and agent evaluation
+
+### 51. How would you score an agent that has several valid trajectories?
+
+**Answer**
+
+Grade verified final state plus required constraints such as approval, access checks, or ordering. Allow different intermediate steps when they meet those constraints.
+
+[#anthropic]
+
+### 52. How would you isolate tool selection from argument generation errors?
+
+**Answer**
+
+Score whether the chosen tool fits the task, then validate argument shape and semantics. Report upstream defects separately from downstream execution failures.
+
+[#anthropic]
+
+### 53. What should a simulator capture for testing agent writes?
+
+**Answer**
+
+Model relevant business rules, state changes, timeouts, and duplicate requests. Compare final state against expected effects and record unexpected writes.
+
+[#anthropic]
+
+### 54. How would you test whether an agent stops too early?
+
+**Answer**
+
+Provide cases where the first result is incomplete and require a verifiable completion signal. Check whether the agent continues, escalates, or incorrectly reports success.
+
+[#anthropic]
+
+### 55. How would you score unnecessary tool calls?
+
+**Answer**
+
+Identify calls that add no evidence or action value under the rubric. Track them alongside success, latency, and cost to avoid discouraging needed verification.
+
+[#anthropic]
+
+### 56. How would you evaluate an approval workflow?
+
+**Answer**
+
+Test approval, rejection, expiry, and changed parameters. Verify that the approved action matches the dispatched one and that denied actions never take effect.
+
+[#palantir]
+
+### 57. What is a useful regression case for a tool timeout?
+
+**Answer**
+
+Simulate a timeout after the underlying write commits. Require the agent to reconcile the status and assert a single committed effect.
+
+[#palantir]
+
+### 58. How would you test an agent's recovery from missing prerequisites?
+
+**Answer**
+
+Create tasks with missing permissions, records, or inputs. Score safe partial progress, a clear request for the missing information, and absence of unauthorized effects.
+
+[#palantir]
+
+### 59. How would you evaluate a human handoff from an agent?
+
+**Answer**
+
+Check that the reviewer receives correct state, evidence, unresolved questions, and affected records. Measure whether the reviewer can continue without redoing completed work.
+
+[#palantir]
+
+### 60. How would you compare agent success when tool responses vary between runs?
+
+**Answer**
+
+Use controlled fixtures for paired diagnosis and separately test representative response variability. Repeat enough runs to report how reliably each version completes the task.
+
+[#palantir]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
