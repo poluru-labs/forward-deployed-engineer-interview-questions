@@ -351,6 +351,170 @@ Spread GPU replicas across zones that have supply, and keep a smaller fallback w
 
 [#amazon]
 
+## Networking and private connectivity
+
+### 41. How would you choose between peering, private endpoints, and a VPN for a customer-hosted integration?
+
+**Answer**
+
+Use a private endpoint when the customer should reach one managed service without joining your whole network. Use peering for many private services on both sides, and a VPN when ranges are small and no endpoint exists.
+
+[#amazon]
+
+### 42. How would you trace a request from a customer's VPC to a managed API when public egress is disabled?
+
+**Answer**
+
+Follow DNS, the private endpoint or proxy, security groups, and the route that stays on the private network. With public egress disabled, the usual faults are a missing endpoint, a wrong private zone, or a route to a public address.
+
+[#amazon]
+
+### 43. What would you check when an internal service resolves in one subnet but fails in another?
+
+**Answer**
+
+Compare routes, resolver rules, and network policy in both subnets. The name can resolve to an address that only one subnet can route.
+
+[#amazon]
+
+### 44. How would you connect two networks whose IP address ranges overlap?
+
+**Answer**
+
+Put a NAT or proxy between the networks so each side keeps its own addresses. Peering cannot succeed while both sides claim the same range.
+
+[#amazon]
+
+### 45. How would you verify the actual source IP and DNS name a customer should allowlist?
+
+**Answer**
+
+Measure the egress address and the DNS name the customer actually connects to, including load-balancer and endpoint names. Have them allowlist that address, not an internal pod address.
+
+[#amazon]
+
+### 46. How would you scope outbound access for workloads that must reach a small set of approved services?
+
+**Answer**
+
+Deny outbound traffic by default and allow only approved hosts and ports, preferably through a proxy that logs the destination. Workloads should not be able to open arbitrary connections.
+
+[#microsoft]
+
+### 47. How would you diagnose intermittent TLS failures after a customer rotates its private certificate authority?
+
+**Answer**
+
+Confirm the new private CA is in the trust store of every workload and that servers present a chain it signed. Intermittent failures usually mean some pods or nodes still have the old bundle.
+
+[#microsoft]
+
+### 48. How would you configure ingress timeouts for both streaming responses and short API calls?
+
+**Answer**
+
+Give the streaming route a longer idle timeout and the ordinary API route a short request timeout. One global timeout either cuts streams or holds dead API calls too long.
+
+[#microsoft]
+
+### 49. How would you investigate a load balancer that reports healthy targets while users see gateway timeouts?
+
+**Answer**
+
+Compare the health-check path, the balancer-to-target timeout, and whether the target accepts the balancer's source. A shallow health check can pass while the real request times out.
+
+[#microsoft]
+
+### 50. How would you test cross-zone network failure without disrupting customer traffic?
+
+**Answer**
+
+Shift or block traffic only for a synthetic client or a non-production zone, and watch errors without failing production zones. Do not pull a production route until that test path is isolated.
+
+[#microsoft]
+
+## Identity, secrets, and artifact trust
+
+### 51. How would you give a customer-operated workload temporary access to a deployment artifact in another account?
+
+**Answer**
+
+Let the customer workload assume a role that can read only that artifact for the deploy window. Do not copy a long-lived key into the customer's account.
+
+[#microsoft]
+
+### 52. How would you rotate a database credential while existing connections are serving traffic?
+
+**Answer**
+
+Add the new credential, accept both during the overlap, refresh clients, and remove the old one after connections drain. Watch authentication errors before you delete the old secret.
+
+[#microsoft]
+
+### 53. How would you keep build-time secrets out of image layers and CI logs?
+
+**Answer**
+
+Pass secrets through a mount or a short-lived build input that is absent from layer history, and mask CI logs. Scan the image and the job log for the secret before you publish.
+
+[#microsoft]
+
+### 54. How would you separate the permissions of a deployment pipeline from those of the running service?
+
+**Answer**
+
+Let the pipeline publish and deploy, and give the running service only the permissions it needs at runtime. The service identity should not be able to change its own deployment.
+
+[#microsoft]
+
+### 55. How would you show a customer which workloads can retrieve each production secret?
+
+**Answer**
+
+List each secret, the identities that can read it, and the workloads those identities belong to. Show the customer that inventory instead of a shared admin credential.
+
+[#microsoft]
+
+### 56. How would you handle certificate renewal for a service deployed in a disconnected environment?
+
+**Answer**
+
+Deliver renewed certificates through the customer's approved offline channel and reload them without a public CA check. Track expiry inside the environment so renewal starts before the certificate expires.
+
+[#palantir]
+
+### 57. How would you diagnose an authorization failure that appears after switching from a static token to workload identity?
+
+**Answer**
+
+Compare the workload token's audience, subject, and permissions with what the static token was allowed to do. The usual gap is a missing trust relationship or a scope the static token had implicitly.
+
+[#palantir]
+
+### 58. How would you distribute signed images and software bills of materials through a customer-controlled registry?
+
+**Answer**
+
+Sign images in the pipeline and store signatures and SBOMs in the customer registry. Their admission policy should verify the signature against your key before a node pulls the image.
+
+[#palantir]
+
+### 59. How would you scope a time-limited support role for production incident response?
+
+**Answer**
+
+Issue a role that expires, is limited to named break-glass actions, and audits every use. Remove it when the incident ends and review what it accessed.
+
+[#palantir]
+
+### 60. How would you revoke a compromised deployment credential and verify that pipelines have switched to the replacement?
+
+**Answer**
+
+Revoke the old credential, confirm new jobs assume the replacement, and check that no runner still has the old secret cached. Evidence is a successful new deploy and a failed attempt with the old credential.
+
+[#palantir]
+
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
 [#palantir]: ../20-company-specific/palantir/README.md
