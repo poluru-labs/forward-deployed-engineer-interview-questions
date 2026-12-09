@@ -525,6 +525,252 @@ Correlate the invocation with the authoritative system and inspect response seri
 
 [#openai]
 
+## Host policy and tool-use safety
+
+### 61. What should a host validate before executing a model-proposed call?
+
+**Answer**
+
+Resolve the server and tool, check the input against the current schema, and enforce user permissions and approval policy. Dispatch only the validated arguments.
+
+[#anthropic]
+
+### 62. How should a host treat instructions embedded in a tool result?
+
+**Answer**
+
+Treat the result as external data with known provenance. Maintain the host's instruction hierarchy and apply the same checks to any suggested follow-up action.
+
+[#anthropic]
+
+### 63. How would you bind a user confirmation to an MCP tool call?
+
+**Answer**
+
+Include the resolved server, tool, canonical arguments, user, and expiry in the approval record. Require fresh confirmation if material details change.
+
+[#anthropic]
+
+### 64. What should a write tool preview show?
+
+**Answer**
+
+Show the affected resource, exact proposed change where feasible, expected effects, and any irreversible consequences. Support revalidation immediately before execution.
+
+[#anthropic]
+
+### 65. How should a host manage a server's optional user-input requests?
+
+**Answer**
+
+Require the appropriate negotiated support and use a trusted UI to explain purpose and destination. Keep secrets on a dedicated approved flow where required.
+
+[#anthropic]
+
+### 66. How do you keep returned customer records from leaking to another server?
+
+**Answer**
+
+Check data classification and permitted destinations when assembling cross-tool inputs. Minimize fields and maintain provenance as data moves between tools.
+
+[#palantir]
+
+### 67. Do tools advertised as read-only always require no review?
+
+**Answer**
+
+Review how sensitive the read is and who receives the result. A read may access confidential records or transfer data outside its approved boundary.
+
+[#palantir]
+
+### 68. How would you handle an untrusted tool description at discovery time?
+
+**Answer**
+
+Associate it with its server's trust level and keep it subordinate to host policy. Limit the tool catalog to approved servers and test description handling with harmless fixtures.
+
+[#palantir]
+
+### 69. How would you contain a compromised or malfunctioning integration?
+
+**Answer**
+
+Disable its catalog and dispatch centrally, revoke scoped credentials, and isolate affected tenants or routes. Reconcile in-flight writes and review the relevant logs.
+
+[#palantir]
+
+### 70. What would you audit for a sensitive tool invocation?
+
+**Answer**
+
+Record the actor, tenant, server and tool identity, policy decision, approval reference, and outcome. Redact sensitive arguments and use restricted retention.
+
+[#palantir]
+
+## Integration adapters and server design
+
+### 71. How would you wrap an existing ticketing API as an MCP server?
+
+**Answer**
+
+Expose narrowly scoped operations for common ticket tasks, reuse existing authorization, and map downstream identifiers and errors to a stable contract.
+
+[#palantir]
+
+### 72. Where should business rules live when both a web UI and MCP can change records?
+
+**Answer**
+
+Enforce shared rules in the service that owns the records. Let both clients reuse that service and keep presentation-specific validation at the edges.
+
+[#palantir]
+
+### 73. How would you pass a user's identity to a downstream system?
+
+**Answer**
+
+Prefer supported user delegation or scoped service credentials with per-action authorization and attribution. Document how incoming identities map to downstream permissions.
+
+[#palantir]
+
+### 74. How would you handle pagination when an upstream API only supports offsets?
+
+**Answer**
+
+Translate offsets into bounded opaque cursors and explain consistency limits. Use stable sort keys or snapshots when returning mutable lists.
+
+[#palantir]
+
+### 75. How would you prevent a generic integration from creating unintended write paths?
+
+**Answer**
+
+Expose explicit domain operations with validated fields and bounded effects. Require review before enabling additional methods or broader resource scopes.
+
+[#palantir]
+
+### 76. How would you design an MCP tool around a vendor's unstable response shape?
+
+**Answer**
+
+Normalize it into your own contract and isolate vendor-specific parsing in the adapter. Keep fixtures for missing fields, new enum values, and transient responses.
+
+[#scale-ai]
+
+### 77. How would a server integrate with a customer's private data warehouse?
+
+**Answer**
+
+Use an approved private route and constrained database roles. Expose business-level queries with validated filters, bounded outputs, and tenant policy checks.
+
+[#databricks]
+
+### 78. How would you keep a long-running export usable across restarts?
+
+**Answer**
+
+Persist the job and its ownership in durable storage. Return a stable ID and authorize status and download requests independently.
+
+[#databricks]
+
+### 79. How would you choose between one general search tool and several domain search tools?
+
+**Answer**
+
+Test whether callers need distinct filters, authorization, or output contracts. Use a shared search tool only when those differences can be represented clearly.
+
+[#scale-ai]
+
+### 80. What belongs in an adapter's configuration rather than its tool arguments?
+
+**Answer**
+
+Keep endpoint identities, credential references, and approved destination mappings in configuration. Expose only the business parameters the caller needs to choose.
+
+[#databricks]
+
+## Testing and release compatibility
+
+### 81. What would a tool contract test assert?
+
+**Answer**
+
+Check input acceptance and rejection, structured output, error classes, and visible effects. Run it independently of the model so failures have a clear owner.
+
+[#openai]
+
+### 82. How would you test discovery with more tools than one page?
+
+**Answer**
+
+Use a fixture catalog spanning several pages and verify that the client collects all accessible tools once. Test cursor expiry and unexpected repeats.
+
+[#openai]
+
+### 83. How would you validate tool selection quality?
+
+**Answer**
+
+Use labeled requests for common actions, adjacent tools, and cases requiring no action. Measure selection, argument correctness, and downstream outcomes separately.
+
+[#scale-ai]
+
+### 84. How would you test tool isolation across tenants?
+
+**Answer**
+
+Use two synthetic tenants with distinct permissions and records. Verify both discovery filtering and invocation denial when an unauthorized resource is requested.
+
+[#openai]
+
+### 85. How would you test an MCP server behind a proxy?
+
+**Answer**
+
+Exercise normal and streaming calls through production-like routing. Check forwarded headers, deadlines, origin validation, and the client's handling of interrupted responses.
+
+[#openai]
+
+### 86. Which cases belong in an error compatibility suite?
+
+**Answer**
+
+Cover rejected protocol versions, unknown tools, invalid arguments, business failures, rate limits, and ambiguous timeouts. Verify that clients surface actionable distinctions.
+
+[#anthropic]
+
+### 87. How would you roll out a tool schema change?
+
+**Answer**
+
+Publish a versioned or compatible schema, rehearse representative clients against it, and stage by cohort. Monitor argument validation and per-tool success before retiring old behavior.
+
+[#anthropic]
+
+### 88. How would you verify that a server's documented read operation has no write side effects?
+
+**Answer**
+
+Inspect the downstream permissions and test against fixtures that record attempted mutations. Also verify that retries leave system state unchanged.
+
+[#anthropic]
+
+### 89. How would you detect when a host caches an older catalog indefinitely?
+
+**Answer**
+
+Change the fixture catalog while the connection is active and test discovery refresh, reconnect, and expiry. Assert removed tools cannot execute.
+
+[#anthropic]
+
+### 90. How would you build a reliable MCP demo for a customer?
+
+**Answer**
+
+Use a pinned client and server pairing with seeded data, restricted credentials, and a known workflow. Rehearse setup, success, expected denial, and cleanup.
+
+[#anthropic]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
