@@ -2,7 +2,7 @@
 
 Retrieval-augmented generation: chunking, embeddings, vector search, hybrid retrieval, citations, freshness, and debugging answers that look fluent but are wrong.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions. Labels outside those five company folders point at the shared others guide.
+These are 100 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions. Labels outside those five company folders point at the shared others guide.
 
 
 ## Quick cheatsheet
@@ -21,6 +21,21 @@ These are original interview practice questions. Company hashtags are study labe
 | Cost | Cap fan-out. Trace embed, search, rerank, and generate with one id. Pin an experiment to one index version. |
 
 **Release habit:** shadow a new index, compare citations on the same queries, and switch only when freshness and permissions still hold.
+
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–10 | Architecture and requirements |
+| 11–20 | Ingestion and document parsing |
+| 21–30 | Chunking and document structure |
+| 31–40 | Embeddings and vector indexing |
+| 41–50 | Search, query rewriting, and reranking |
+| 51–60 | Context assembly, grounding, and citations |
+| 61–70 | Freshness, versions, and operations |
+| 71–80 | Permissions and tenant isolation |
+| 81–90 | Evaluation and failure diagnosis |
+| 91–100 | Latency, cost, and production trade-offs |
 
 ## Architecture and requirements
 
@@ -677,6 +692,177 @@ Give each connector a credential that can read only its approved collections, an
 Authorize the preview with the same check as opening the document, at the time of the click. Access that was valid at search time can be gone before the user follows the citation.
 
 [#microsoft]
+
+## Evaluation and failure diagnosis
+
+### 81. How would you assemble a benchmark with answerable, unanswerable, and ambiguous queries?
+
+**Answer**
+
+Include questions the corpus can answer, questions it cannot, and questions that are ambiguous, each labeled with the expected behavior. A set of only answerable questions never tests abstention.
+
+[#scale-ai]
+
+### 82. How would you measure retrieval quality for queries that require two documents to answer?
+
+**Answer**
+
+Label both supporting documents and measure whether both were retrieved, not only whether one relevant document appeared. Report that multi-document recall separately.
+
+[#scale-ai]
+
+### 83. When would you use recall at k, mean reciprocal rank, or normalized discounted cumulative gain?
+
+**Answer**
+
+Use recall at k when the relevant documents must appear somewhere in the top k. Use mean reciprocal rank when the first hit's position matters, and NDCG when relevance has grades and lower ranks should count less.
+
+[#scale-ai]
+
+### 84. How would you determine whether a wrong answer came from ingestion, retrieval, reranking, or generation?
+
+**Answer**
+
+Check whether the right passage was indexed, retrieved, kept by the reranker, and then used by the generator. Fix the first stage that lost it.
+
+[#scale-ai]
+
+### 85. How would you use answers generated from labeled evidence to estimate the benefit of improving retrieval?
+
+**Answer**
+
+Answer from the labeled passages alone and compare that with answers from retrieved passages. The gap estimates what better retrieval could still gain.
+
+[#scale-ai]
+
+### 86. How would you assess citation coverage for answers that contain both factual claims and recommendations?
+
+**Answer**
+
+Require a citation on each factual claim, and do not require one on a recommendation the instructions told the model to add. Score coverage against that split.
+
+[#anthropic]
+
+### 87. How would you investigate a fluent answer backed by a retrieved passage that is topically related but factually irrelevant?
+
+**Answer**
+
+Compare the passage with the claim and mark it irrelevant when the topic matches but the fact does not. Add that case to the regression set so a topical lookalike is not counted as support.
+
+[#anthropic]
+
+### 88. How would you evaluate abstentions when human reviewers disagree about answerability?
+
+**Answer**
+
+Score only items reviewers agree are answerable or unanswerable, and report how often they disagree. Do not force one label onto an item they marked unclear.
+
+[#anthropic]
+
+### 89. How would you detect a quality regression that appears only on long documents or in one language?
+
+**Answer**
+
+Slice results by document length and by language, and compare each slice with its previous score. A flat average can hide a drop that exists only in long documents or in one language.
+
+[#anthropic]
+
+### 90. How would you turn an unexpected production answer into a reproducible regression case?
+
+**Answer**
+
+Save the question, the index version, the retrieved passages, the prompt, and the answer. Replay that bundle on a later build before you call the fix done.
+
+[#anthropic]
+
+## Latency, cost, and production trade-offs
+
+### 91. How would you divide the latency budget among retrieval, reranking, context assembly, and generation?
+
+**Answer**
+
+Assign each stage a budget from traces of real requests, using a high percentile rather than the average. Put an explicit cap on retrieval and reranking, and expect generation to take a large share.
+
+[#openai]
+
+### 92. How would you tell which stage causes high tail latency in a multi-step retrieval pipeline?
+
+**Answer**
+
+Trace each stage at a high percentile and see which tail grew. Fix the stage whose tail explains the end-to-end tail.
+
+[#openai]
+
+### 93. How would you reduce context tokens while preserving supporting evidence for every claim?
+
+**Answer**
+
+Drop duplicate and unused passages, and keep the spans that support claims you will actually make. Shorter context helps only while every remaining claim still has evidence.
+
+[#openai]
+
+### 94. How would you choose what to cache when users often ask similar questions with different access rights?
+
+**Answer**
+
+Cache by the query plus the permission scope, not by the question text alone. Two users can ask the same question and be allowed to see different documents.
+
+[#openai]
+
+### 95. How would you design a degraded mode when dense retrieval is temporarily unavailable?
+
+**Answer**
+
+Fall back to keyword search or a known snapshot, and say that the result is degraded. Do not fail the whole request when a lexical path can still answer.
+
+[#openai]
+
+### 96. How would you control cost for queries that can trigger many retrieval calls across several data sources?
+
+**Answer**
+
+Cap retrieval calls and fan-out per request, and stop when more calls do not change the answer. Budget the multi-source path separately from ordinary questions.
+
+[#google]
+
+### 97. How would you trace a single answer across the embedding, search, reranking, and generation spans?
+
+**Answer**
+
+Pass one trace id through the embed, search, rerank, and generate spans. One id should open all four without matching timestamps by hand.
+
+[#google]
+
+### 98. How would you run an online experiment without mixing results from different index versions for the same user?
+
+**Answer**
+
+Pin the user or the session to one index version for the whole experiment. A session that switches versions mid-way is not a comparison of two indexes.
+
+[#google]
+
+### 99. What would you monitor to distinguish rising usage from an expensive change in query behavior?
+
+**Answer**
+
+Track query count, documents per query, and tokens or retrieval calls per query. Rising cost with a flat query count means each query got more expensive, not that more users arrived.
+
+[#google]
+
+### 100. How would you decide whether better retrieval, faster generation, or a smaller model offers the most value for a live deployment?
+
+**Answer**
+
+Compare the quality gain against the cost and latency of better retrieval, faster generation, and a smaller model on the same live slice. Choose the option with the best gain per cost on the failures you actually see, and leave the others for a later test.
+
+[#google]
+
+## How to practice
+
+1. Say whether the question should be retrieval, a database query, or an abstention, and why.
+2. Point at the first stage that lost the evidence: ingest, retrieve, rerank, or generate.
+3. State the permission check and the freshness check for the same answer.
+4. Pair this set with [AI and ML fundamentals](../11-ai-ml-fundamentals/README.md), [LLM evaluation](../15-llm-evaluation/README.md), and [security and compliance](../16-security-compliance/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md

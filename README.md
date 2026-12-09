@@ -23,7 +23,7 @@ Numbered folders run from role fundamentals through company-specific loops. Seve
 | [09-databases](09-databases/README.md) | Databases | Schema, queries, operational data |
 | [10-cloud-devops](10-cloud-devops/README.md) | Cloud and DevOps | Containers, delivery, customer clouds, 100 Q&A and cheatsheet |
 | [11-ai-ml-fundamentals](11-ai-ml-fundamentals/README.md) | AI and ML fundamentals | Models, data, generation, 100 Q&A and cheatsheet |
-| [12-rag-architecture](12-rag-architecture/README.md) | RAG architecture | Retrieval, chunking, citations |
+| [12-rag-architecture](12-rag-architecture/README.md) | RAG architecture | Ingestion, retrieval, citations, 100 Q&A and cheatsheet |
 | [13-ai-agents](13-ai-agents/README.md) | AI agents | Loops, tools, approvals, 100 Q&A and cheatsheet |
 | [14-mcp-tool-calling](14-mcp-tool-calling/README.md) | MCP and tool calling | Protocol, schemas, auth, 100 Q&A and cheatsheet |
 | [15-llm-evaluation](15-llm-evaluation/README.md) | LLM evaluation | Datasets, graders, release gates, 100 Q&A and cheatsheet |
