@@ -2,7 +2,7 @@
 
 Agent loops, tool use, planning, memory, human approval, and failure modes when an agent acts inside a customer's systems.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+These are 100 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
 
 For more on architecture and evaluation, see [Building effective agents](https://www.anthropic.com/research/building-effective-agents) and [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
 
@@ -22,6 +22,21 @@ For more on architecture and evaluation, see [Building effective agents](https:/
 | Operate | Shadow reads before writes. Keep a kill switch. Trace every side effect. Name owners after handoff. |
 
 **Release habit:** shadow reads, then approved writes, then a measured expansion. A kill switch pauses new actions without dropping checkpoints.
+
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–10 | Choosing the architecture |
+| 11–20 | Planning and control flow |
+| 21–30 | Tool design and execution |
+| 31–40 | State, context, and memory |
+| 41–50 | Approvals and human handoff |
+| 51–60 | Permissions and trust boundaries |
+| 61–70 | Recovery and durable execution |
+| 71–80 | Multi-agent coordination |
+| 81–90 | Evaluation and debugging |
+| 91–100 | Customer rollout and operation |
 
 ## Choosing the architecture
 
@@ -760,6 +775,95 @@ Compare the proposed action with the task and inspect what the tool actually ret
 Run against simulated effects, shadow real inputs, and check expected final state and approval behavior. Enable tightly scoped writes only after meeting predefined gates.
 
 [#openai]
+
+## Customer rollout and operation
+
+### 91. How would you roll out an agent to a customer team?
+
+**Answer**
+
+Start with a clearly scoped cohort and staged capabilities. Establish rollback ownership, monitored success metrics, and an escalation path before widening access.
+
+[#palantir]
+
+### 92. What should a customer readiness checklist cover?
+
+**Answer**
+
+Verify data access, tool credentials, policy ownership, approval routing, monitoring, and support hours. Rehearse a failed action and an operator handoff.
+
+[#palantir]
+
+### 93. How would you establish an agent kill switch?
+
+**Answer**
+
+Put a centrally enforced control at dispatch and define whether reads and writes can be disabled separately. Rehearse switching it off and reconciling work already in flight.
+
+[#palantir]
+
+### 94. How would you tell customers what an agent did during a task?
+
+**Answer**
+
+Show an activity timeline of relevant actions and verified outcomes, with references to affected records. Label pending, failed, and partially completed work accurately.
+
+[#palantir]
+
+### 95. How would you deliver fixes to customer-specific policy without forking the agent?
+
+**Answer**
+
+Use versioned configuration and policy rules with customer-scoped tests. Record effective versions in traces and use the existing release and rollback path.
+
+[#palantir]
+
+### 96. How would you manage a burst of expensive tasks from one customer?
+
+**Answer**
+
+Apply tenant quotas, bounded concurrency, and priority scheduling. Surface the delay or limit to users and retain capacity for other tenants.
+
+[#databricks]
+
+### 97. What would prompt you to roll back an agent release?
+
+**Answer**
+
+Use agreed thresholds for critical policy incidents, duplicate effects, task success, latency, or cost. Roll back the component responsible and reconcile any prior side effects.
+
+[#databricks]
+
+### 98. How would you measure value after the first month?
+
+**Answer**
+
+Compare verified outcomes, handling time, manual effort, and exception rates against a comparable baseline. Break results down by task type and include operating cost.
+
+[#databricks]
+
+### 99. How would you make an agent operable during a customer API outage?
+
+**Answer**
+
+Pause affected writes and disclose what is pending. Preserve checkpoints so work can resume after recovery and reconcile any calls with uncertain outcomes.
+
+[#databricks]
+
+### 100. What is a good ownership model after handoff?
+
+**Answer**
+
+Name owners for business policy, integrations, incident response, and evaluation. Define who can approve configuration changes and who can pause the system.
+
+[#databricks]
+
+## How to practice
+
+1. Answer ten questions aloud before reading the sample. Lead with the decision, then the control that makes it safe.
+2. For any agent design, state the completion check, the step budget, and which actions need a person.
+3. Walk one run that succeeds and one that must stop after a side effect is uncertain.
+4. Pair this set with [MCP and tool calling](../14-mcp-tool-calling/README.md), [LLM evaluation](../15-llm-evaluation/README.md), and [customer deployment](../17-customer-deployment/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
