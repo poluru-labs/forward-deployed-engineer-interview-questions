@@ -21,7 +21,7 @@ Numbered folders run from role fundamentals through company-specific loops. Seve
 | [07-react-frontend](07-react-frontend/README.md) | React frontend | UI integration in customer environments |
 | [08-backend-apis](08-backend-apis/README.md) | Backend APIs | HTTP APIs, auth, contracts |
 | [09-databases](09-databases/README.md) | Databases | Schema, queries, operational data |
-| [10-cloud-devops](10-cloud-devops/README.md) | Cloud and DevOps | Deploy, observe, operate |
+| [10-cloud-devops](10-cloud-devops/README.md) | Cloud and DevOps | Containers, delivery, customer clouds, 100 Q&A and cheatsheet |
 | [11-ai-ml-fundamentals](11-ai-ml-fundamentals/README.md) | AI and ML fundamentals | Models, evals, production ML |
 | [12-rag-architecture](12-rag-architecture/README.md) | RAG architecture | Retrieval, chunking, citations |
 | [13-ai-agents](13-ai-agents/README.md) | AI agents | Loops, tools, approvals, 100 Q&A and cheatsheet |

@@ -2,7 +2,7 @@
 
 Deployment questions: containers, CI, infrastructure as code, environments, secrets, observability, and getting a build running inside a customer's cloud or VPC.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions. Labels outside those five company folders point at the shared others guide.
+These are 100 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions. Labels outside those five company folders point at the shared others guide.
 
 
 ## Quick cheatsheet
@@ -22,6 +22,21 @@ These are original interview practice questions. Company hashtags are study labe
 | Customer clouds | Confirm access, quotas, and a rollback owner before the first deploy. Ship an offline bundle when there is no egress. |
 
 **Release habit:** promote one digest, inject configuration at deploy time, and keep a rollback the previous schema can still run.
+
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–10 | Containers and build artifacts |
+| 11–20 | CI/CD and release safety |
+| 21–30 | Infrastructure as code |
+| 31–40 | Kubernetes and workload orchestration |
+| 41–50 | Networking and private connectivity |
+| 51–60 | Identity, secrets, and artifact trust |
+| 61–70 | Observability and incident response |
+| 71–80 | Reliability and disaster recovery |
+| 81–90 | Capacity, scaling, and cost |
+| 91–100 | Customer environments and handoff |
 
 ## Containers and build artifacts
 
@@ -678,6 +693,177 @@ Fail a non-production zone, or a prepared production slice, during the day when 
 Restore the dependency with the same identity, or update every reference in one reviewed change. Search config, state, and DNS for the old name before you call the applications reattached.
 
 [#google]
+
+## Capacity, scaling, and cost
+
+### 81. How would you load test a service whose traffic arrives in short bursts at predictable times?
+
+**Answer**
+
+Replay the production burst shape and the quiet period before it, not a flat average. A steady test misses the queueing that appears only at the peak.
+
+[#amazon]
+
+### 82. How would you determine whether to scale the API, the workers, or a shared data store first?
+
+**Answer**
+
+Find which stage is saturated and which delay dominates the user path: API CPU, worker backlog, or the data store. Scale that stage, then remeasure before you scale the others.
+
+[#amazon]
+
+### 83. How would you estimate cloud spend per tenant when data transfer and compute are billed separately?
+
+**Answer**
+
+Attribute compute from workload identity and data transfer from each flow's source and destination, then assign both to the tenant. An account total is not a per-tenant cost.
+
+[#amazon]
+
+### 84. How would you choose between on-demand and interruptible instances for replayable jobs?
+
+**Answer**
+
+Use interruptible capacity for jobs that checkpoint and can restart, and on-demand capacity for work that cannot stop. Mix them when you need a baseline that always finishes.
+
+[#amazon]
+
+### 85. How would you handle autoscaling when a downstream API has a fixed request quota?
+
+**Answer**
+
+Scale workers only up to the downstream quota, and queue or shed the rest. More replicas calling a capped API add errors without adding throughput.
+
+[#amazon]
+
+### 86. How would you size an inference pool when requests vary widely in input and output length?
+
+**Answer**
+
+Measure input and output size on real requests, and size the pool for the slow tail rather than the mean prompt. Long outputs hold a replica, so concurrency is not the same as request rate.
+
+[#databricks]
+
+### 87. How would you find the source of a sudden increase in inter-region data transfer costs?
+
+**Answer**
+
+Group transfer cost by source, destination, and resource. A sudden inter-region bill usually comes from a new replica placement, a replication job, or clients reading across regions.
+
+[#databricks]
+
+### 88. How would you schedule batch workloads so interactive requests retain predictable latency?
+
+**Answer**
+
+Give interactive traffic its own capacity and limit batch concurrency to what remains. Pause or delay batch work when interactive latency exceeds its target.
+
+[#databricks]
+
+### 89. How would you test whether a smaller replica count could still meet the service's recovery target?
+
+**Answer**
+
+Run a failover test at the smaller replica count and measure recovery time and errors under load. Spare CPU in steady state does not prove the survivors can absorb a zone loss.
+
+[#databricks]
+
+### 90. How would you set cloud cost alerts that account for expected increases during a customer rollout?
+
+**Answer**
+
+Alert on spend above a baseline that already includes the planned rollout, by account and by service. A flat threshold pages during onboarding and can miss a spike in a quiet account.
+
+[#databricks]
+
+## Customer environments and handoff
+
+### 91. What would you check before the first deployment into a customer's cloud account?
+
+**Answer**
+
+Confirm access, quotas, network paths, identity, approved regions, and who can roll back. Do not deploy until a smoke test and a named customer owner are agreed.
+
+[#palantir]
+
+### 92. How would you package a release for a customer whose environment has no outbound internet access?
+
+**Answer**
+
+Ship a versioned offline bundle of images, manifests, and signatures with checksums and an install order. Assume the environment cannot pull from a public registry.
+
+[#palantir]
+
+### 93. How would you smoke-test a customer deployment using only synthetic data?
+
+**Answer**
+
+Run health checks and a scripted user path against synthetic records in a test tenant. Prove wiring and permissions without reading customer data.
+
+[#palantir]
+
+### 94. How would you coordinate a rollout when app, network, and database changes have separate owners?
+
+**Answer**
+
+Give each owner an entry and exit check, and pause if a dependency is not ready. One person should be able to decide whether the combined rollout continues.
+
+[#palantir]
+
+### 95. What would you include in a runbook so a customer can handle routine upgrades after handoff?
+
+**Answer**
+
+Document the upgrade command, the backup, the health check, the rollback, and who to call. Leave out tools the customer will not have after handoff.
+
+[#palantir]
+
+### 96. How would you reproduce a customer deployment failure when you cannot access the environment directly?
+
+**Answer**
+
+Ask for sanitized logs, the artifact digest, the config, and a timeline, and replay that digest in a lab with the same settings. Start the diagnosis before anyone shares a production login.
+
+[#microsoft]
+
+### 97. How would you support customer-specific settings without maintaining a fork for each customer?
+
+**Answer**
+
+Keep one codebase and put customer differences in versioned flags, limits, and endpoints. Fork only when the difference cannot be expressed as configuration.
+
+[#microsoft]
+
+### 98. How would you detect when a customer installation is behind on upgrades without collecting application data?
+
+**Answer**
+
+Have the installation report its version and a heartbeat, not its business data. Compare that version with the supported set and alert when it falls behind.
+
+[#microsoft]
+
+### 99. How would you plan a migration from a vendor-hosted service to a customer-managed deployment with minimal downtime?
+
+**Answer**
+
+Run the customer-managed stack in parallel, replicate until it is current, and cut traffic in a short window with a tested rollback. Decommission the hosted service only after the new path meets the objective.
+
+[#microsoft]
+
+### 100. What evidence would you gather before asking a customer to sign off on operational readiness?
+
+**Answer**
+
+Show a successful deploy and rollback, dashboards, alert routes, a restore test, owners, and open risks. Sign-off should rest on that evidence, not on a statement that the installer finished.
+
+[#microsoft]
+
+## How to practice
+
+1. Answer ten questions aloud. Name the artifact, the identity, and the rollback before you name a product.
+2. For a production failure, separate saturation, a bad deploy, and a dependency timeout.
+3. Walk one customer account that cannot pull images from the public internet.
+4. Pair this set with [databases](../09-databases/README.md), [security and compliance](../16-security-compliance/README.md), and [customer deployment](../17-customer-deployment/README.md).
 
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
