@@ -186,6 +186,170 @@ Score a real holdout that was not used to design the synthetic data. Keep synthe
 
 [#databricks]
 
+## Metrics, thresholds, and calibration
+
+### 21. When would you prefer precision, recall, or an F-score for a human review queue?
+
+**Answer**
+
+Prefer precision when a false alarm wastes review time, and recall when a miss is expensive. Use an F-score only after you have said which of those errors matters more.
+
+[#google]
+
+### 22. How would you set a classification threshold if false negatives cost five times as much as false positives?
+
+**Answer**
+
+Choose the threshold from expected cost, not from 0.5. If a miss costs five times a false alarm, lower the threshold until the saved misses are worth the extra reviews, and check that the team can handle them.
+
+[#google]
+
+### 23. Why can precision change when a model moves to a customer with a different base rate?
+
+**Answer**
+
+Precision falls when positives are rarer, even if the model and the threshold stay the same. More of the flagged cases are then false alarms, so quote precision at the new customer's base rate.
+
+[#google]
+
+### 24. How would you explain the difference between ROC AUC and average precision for a rare-event classifier?
+
+**Answer**
+
+ROC AUC summarizes true and false positive rates across thresholds and can look strong when positives are rare. Average precision follows precision as recall changes and tracks that rare class more directly.
+
+[#google]
+
+### 25. What would you inspect when aggregate accuracy improves but one important customer segment gets worse?
+
+**Answer**
+
+Break the score down by the segment you promised to serve before you ship. An overall gain can come from an easy majority while that segment gets worse.
+
+[#google]
+
+### 26. How would you check whether a classifier's predicted probabilities are calibrated?
+
+**Answer**
+
+Bin predicted probabilities and compare each bin's average probability with the fraction of positives in the bin. A calibrated 0.2 bin contains positives about 20 percent of the time.
+
+[#scale-ai]
+
+### 27. How would you estimate uncertainty in an evaluation score when the test set has few positive cases?
+
+**Answer**
+
+Use a confidence interval or a bootstrap over the test cases, and expect a wide interval when positives are few. Report the interval with the score so a small sample is not treated as exact.
+
+[#scale-ai]
+
+### 28. How would you compare two models fairly when both are tested on the same examples?
+
+**Answer**
+
+Compare both models on the same examples, and use a paired comparison when you care about the difference. Two different samples mix model quality with case mix.
+
+[#scale-ai]
+
+### 29. How would you design an abstention threshold when the human review team has limited daily capacity?
+
+**Answer**
+
+Set the threshold so cases above it fit the team's daily capacity, and send the uncertain band to review or abstain. Also measure the misses that remain in the abstained slice.
+
+[#scale-ai]
+
+### 30. When can an offline metric improve while the customer outcome deteriorates after launch?
+
+**Answer**
+
+The offline set can miss a traffic shift, a label that is not the business outcome, or users who ignore the prediction. Check the live decision and its result, not only the held-out score.
+
+[#scale-ai]
+
+## Tokens and context windows
+
+### 31. How would you explain why two strings with the same character count can have different token counts?
+
+**Answer**
+
+Tokenizers split on a learned vocabulary, not on characters. A common word may be one token, while a rare name or another script becomes many.
+
+[#openai]
+
+### 32. How would you budget a model's context window across instructions, history, retrieved evidence, and output?
+
+**Answer**
+
+Reserve tokens for the instruction, the output, and a margin, then split what remains between history and evidence. If that exceeds the window, cut by an explicit rule instead of silently truncating the answer.
+
+[#openai]
+
+### 33. How would you debug structured outputs that get cut off on longer requests?
+
+**Answer**
+
+See whether generation hit the output limit before the structure closed. Raise the output budget, shorten the input, or request a smaller structure and validate it.
+
+[#openai]
+
+### 34. Why might a model miss a detail in the middle of a prompt that fits entirely in its context window?
+
+**Answer**
+
+Models can underuse a detail placed in the middle of a long prompt even when the prompt fits. Put the critical constraint at the start or the end, and test with that detail moved to the middle.
+
+[#openai]
+
+### 35. How would you test token usage for multilingual input and code-heavy documents?
+
+**Answer**
+
+Count tokens on real samples in each language and on code, not from English character length. Code and some scripts cost more tokens per character and change both price and what fits.
+
+[#openai]
+
+### 36. How would you choose between truncating, summarizing, and selectively carrying forward conversation history?
+
+**Answer**
+
+Truncate only turns that cannot matter later. Summarize when you need the gist and can check that constraints survived, and copy an exact id, number, or user rule forward unchanged.
+
+[#anthropic]
+
+### 37. How would you detect that a summarization step dropped a constraint the user still expects to apply?
+
+**Answer**
+
+Diff the constraints before and after the summary, or keep them in a field that every later step receives. Test with a constraint that appears once and must still bind the final answer.
+
+[#anthropic]
+
+### 38. How would you estimate the effect of longer prompts on latency and throughput using representative customer inputs?
+
+**Answer**
+
+Measure latency and tokens on a sample of real prompts at each length, including the tail. Quote the customer's length mix, because longer prompts occupy the model longer and lower throughput.
+
+[#anthropic]
+
+### 39. How would you split a task that requires comparing documents whose combined length exceeds the model's context window?
+
+**Answer**
+
+Extract the needed facts from each part that fits, then combine those facts in a later call. Do not depend on one call that would have to drop one of the documents.
+
+[#anthropic]
+
+### 40. How would you manage context across a long workflow where different steps need different pieces of source evidence?
+
+**Answer**
+
+Keep source evidence outside the prompt and load only what the current step needs, with ids so a later step can fetch more. A transcript of every source will crowd out the step that still needs one fact.
+
+[#anthropic]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
