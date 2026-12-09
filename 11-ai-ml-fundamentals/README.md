@@ -350,6 +350,170 @@ Keep source evidence outside the prompt and load only what the current step need
 
 [#anthropic]
 
+## Transformers and generation
+
+### 41. What information does self-attention let a token use when building its representation?
+
+**Answer**
+
+Self-attention builds a token's next representation from other tokens in the same context, weighted by relevance. It does not see tokens the mask excludes, such as future tokens in a causal model.
+
+[#google]
+
+### 42. How does the training objective of a causal language model differ from that of a masked language model?
+
+**Answer**
+
+A causal language model predicts the next token from previous tokens. A masked model predicts hidden tokens from both sides, so it is not trained to continue a document the way a generator is.
+
+[#google]
+
+### 43. What is the difference between an encoder used for classification and a decoder used for text generation?
+
+**Answer**
+
+An encoder reads the whole input and produces a representation, which fits classification. A decoder emits one token at a time, each conditioned on the tokens already produced.
+
+[#google]
+
+### 44. How does a key-value cache reduce repeated work during autoregressive generation?
+
+**Answer**
+
+The cache stores keys and values for tokens already processed, so the next token does not recompute them. That saves work as the output grows, and it spends memory to do it.
+
+[#google]
+
+### 45. What determines first-token latency versus the rate of subsequent token generation?
+
+**Answer**
+
+First-token latency includes reading the prompt and any queueing before generation starts. Later tokens are limited by how fast each new token is produced, which depends on the model, the cache, and the batch.
+
+[#google]
+
+### 46. How do temperature and top-p sampling change the distribution from which a token is sampled?
+
+**Answer**
+
+Temperature below 1 concentrates probability on likely tokens, and a higher temperature flattens it. Top-p then keeps the smallest set of tokens whose probabilities sum to p and samples inside that set.
+
+[#openai]
+
+### 47. How would you investigate different outputs across repeated calls made with identical settings?
+
+**Answer**
+
+Check temperature, any seed, and whether a tool or retrieval result changed between calls. Different samples are expected when sampling is on; if it is off and outputs still differ, look for a changing prompt or a nondeterministic server.
+
+[#openai]
+
+### 48. How would you choose decoding settings for creative drafting versus structured field extraction?
+
+**Answer**
+
+Use low temperature or greedy decoding for extraction so the format stays stable. Raise temperature only for drafting, and still validate every field that must be exact.
+
+[#openai]
+
+### 49. What does perplexity measure, and why might it fail to predict performance on a customer workflow?
+
+**Answer**
+
+Perplexity measures how surprised the model is by the next token. A fluent, low-perplexity model can still miss a required field, a citation, or a decision that token likelihood does not capture.
+
+[#openai]
+
+### 50. How would you evaluate whether a model's fluent answer reflects the information it was given?
+
+**Answer**
+
+Compare each claim with the supplied context and mark claims the context does not support. If the answer stays the same when the context is removed, it is coming from prior knowledge rather than from what you provided.
+
+[#openai]
+
+## Embeddings and representation learning
+
+### 51. What should be close together in an embedding space designed for semantic similarity?
+
+**Answer**
+
+Texts that should count as similar for the task belong near each other, and unrelated texts should not. The space is only as good as the pairs you treat as similar.
+
+[#google]
+
+### 52. How do cosine similarity, dot product, and Euclidean distance differ for normalized vectors?
+
+**Answer**
+
+For normalized vectors, cosine similarity and dot product rank neighbors the same way, and Euclidean distance reverses that ranking. If the vectors are not normalized, the dot product also favors a longer vector.
+
+[#google]
+
+### 53. How would you evaluate embeddings for support tickets that use internal product abbreviations?
+
+**Answer**
+
+Build a test from real tickets that use those abbreviations and check whether the right ticket is near the query. Add aliases or adapt the model when a general embedding misses an internal short name.
+
+[#google]
+
+### 54. How would you choose between a multilingual embedding model and separate models per language?
+
+**Answer**
+
+Use one multilingual model when queries and documents cross languages and a test shows it ranks the right document. Use a separate model when one language is poorly served and you can route by language.
+
+[#google]
+
+### 55. How can the choice of positive and negative pairs change a contrastively trained model's behavior?
+
+**Answer**
+
+The model pulls positives together and pushes negatives apart. Easy negatives teach little, close-but-wrong negatives teach the boundary, and a negative that is actually a paraphrase teaches the wrong one.
+
+[#google]
+
+### 56. How would you use labeled pairs to check whether an embedding model confuses antonyms with synonyms?
+
+**Answer**
+
+Score labeled synonym pairs and antonym pairs for the same query. Synonyms should rank closer; if antonyms win, the embedding is matching topic rather than meaning.
+
+[#databricks]
+
+### 57. How would you assess what is lost when embedding dimensions are reduced?
+
+**Answer**
+
+Compare the downstream retrieval or classification score before and after reduction, not only reconstruction error. Keep the smaller vectors only when that score stays inside the loss you can accept.
+
+[#databricks]
+
+### 58. How would you use embeddings to identify near-duplicate records while minimizing false merges?
+
+**Answer**
+
+Tune the threshold on labeled true duplicates and lookalikes, and review the uncertain band before any merge. A lower threshold finds more duplicates and also merges records that should stay apart.
+
+[#databricks]
+
+### 59. How would you decide whether to reuse a general embedding model or train one for a specialized domain?
+
+**Answer**
+
+Start with a general model and measure it on the domain's queries. Train or adapt one when names, abbreviations, or document types systematically miss and you have pairs from the real task.
+
+[#databricks]
+
+### 60. What checks would you run before replacing an embedding model whose vectors feed several downstream features?
+
+**Answer**
+
+Re-embed a sample, compare neighbor overlap and the downstream metric, and shadow the new model before you switch. A new dimension or similarity will break indexes and features that assume the old vectors.
+
+[#databricks]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
