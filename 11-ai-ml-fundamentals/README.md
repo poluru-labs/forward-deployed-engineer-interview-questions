@@ -2,7 +2,7 @@
 
 Core model concepts interviewers expect before RAG and agents: tokens, context windows, embeddings, fine-tuning versus prompting, evaluation basics, and where models fail on real data.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions. Labels outside those five company folders point at the shared others guide.
+These are 100 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions. Labels outside those five company folders point at the shared others guide.
 
 
 ## Quick cheatsheet
@@ -21,6 +21,21 @@ These are original interview practice questions. Company hashtags are study labe
 | Production | Separate a change in inputs from a change in the correct outcome. Shadow a new model before it affects a decision. |
 
 **Release habit:** version the data, the features, and the model with every score. A held-out gain that misses the customer's slice is not a ship decision.
+
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–10 | Learning problems and baselines |
+| 11–20 | Data quality and dataset design |
+| 21–30 | Metrics, thresholds, and calibration |
+| 31–40 | Tokens and context windows |
+| 41–50 | Transformers and generation |
+| 51–60 | Embeddings and representation learning |
+| 61–70 | Prompting, adaptation, and model selection |
+| 71–80 | Evaluating generative models |
+| 81–90 | Inference and performance |
+| 91–100 | Monitoring and failure analysis |
 
 ## Learning problems and baselines
 
@@ -677,6 +692,177 @@ Check overlap with the benchmark, then retest with paraphrases and fresh custome
 Group failures by the change they imply, such as missing context, a bad instruction, a retrieval miss, or a bad label. Drop a category that does not change a design decision.
 
 [#anthropic]
+
+## Inference and performance
+
+### 81. How would you benchmark a model using the customer's real distribution of prompt and output lengths?
+
+**Answer**
+
+Build the benchmark from the customer's own length mix, including the long tail, and report latency and quality by length bucket. A short-prompt benchmark will overstate capacity.
+
+[#openai]
+
+### 82. What trade-offs does dynamic batching introduce for throughput and tail latency?
+
+**Answer**
+
+Batching fills the accelerator and raises throughput, but a short request can wait behind a long one and stretch the tail. Bound the batch by wait time, not only by size.
+
+[#openai]
+
+### 83. How would you test the effect of quantization on both task accuracy and memory usage?
+
+**Answer**
+
+Compare task accuracy, memory, and latency before and after quantization on real cases. Accept it only when the quality loss stays inside the bar and the memory saving is large enough to matter.
+
+[#openai]
+
+### 84. What would make you choose synchronous online inference over an asynchronous batch job?
+
+**Answer**
+
+Use synchronous inference when a person or a request is waiting and the deadline is seconds. Use a batch job when the work can wait, is large, and can be retried without someone on the line.
+
+[#openai]
+
+### 85. How would you estimate peak capacity for a model endpoint with strict latency requirements?
+
+**Answer**
+
+From the latency target and the measured time per request on the peak length mix, find how many requests one replica can hold. Add queueing headroom, and load-test at that concurrency before you trust the estimate.
+
+[#openai]
+
+### 86. How would you compare a hosted API and self-hosted inference under the same reliability target?
+
+**Answer**
+
+Compare quality, timeout behavior, data handling, and who operates a failure, on the same cases. Self-host when residency or cost requires it and you can staff the reliability target.
+
+[#microsoft]
+
+### 87. How would you cache deterministic preprocessing when many inference requests share the same source documents?
+
+**Answer**
+
+Cache parsed documents or features by content hash so later requests reuse them. Do not cache a model output when the user, the permission, or the instruction differs.
+
+[#microsoft]
+
+### 88. How would you handle quota exhaustion without silently using a fallback that fails the task's quality requirements?
+
+**Answer**
+
+Queue the request, retry with a visible delay, or refuse it. Do not swap in a weaker model or skip a required check unless the caller is told and you record that the quality bar was missed.
+
+[#microsoft]
+
+### 89. How would you choose retry behavior for a generation request that already streamed partial output?
+
+**Answer**
+
+Retry only if the client discarded the partial output, or resume from a defined checkpoint, and keep one idempotency key. Do not run the request again and append a second answer onto the first stream.
+
+[#microsoft]
+
+### 90. How would you attribute inference costs to heterogeneous requests across different customer tenants?
+
+**Answer**
+
+Attribute tokens, accelerator time, and request counts to the tenant on each call. Weight by tokens or time, because a flat per-request price misstates tenants with long outputs.
+
+[#microsoft]
+
+## Monitoring and failure analysis
+
+### 91. How would you distinguish changes in incoming data from changes in the relationship between inputs and outcomes?
+
+**Answer**
+
+Input drift is a change in the inputs. A changed relationship is the same kind of input starting to have a different correct outcome, so watch both even when the input mix looks stable.
+
+[#databricks]
+
+### 92. How would you monitor a classifier when production labels arrive weeks after prediction?
+
+**Answer**
+
+Track input drift and proxy signals now, and score accuracy on the delay with which labels actually arrive. Do not treat a label that is still in flight as a negative.
+
+[#databricks]
+
+### 93. How would you investigate a spike in invalid outputs after a model version changes?
+
+**Answer**
+
+Compare the invalid-output rate by model version on the same inputs. Inspect the failing payloads for a schema, prompt, or decoding change that shipped with that version.
+
+[#databricks]
+
+### 94. How would you catch a model that performs worse for a customer segment with low traffic?
+
+**Answer**
+
+Report that segment even when its traffic is low, and alert on a gap that persists rather than on one noisy day. A global average will hide it.
+
+[#databricks]
+
+### 95. How would you audit a suspected training-serving skew caused by different preprocessing?
+
+**Answer**
+
+Log the features used in training and the features built at serving for the same record, and diff them. A change in parsing, time zone, or null handling is skew even when the model file is the same.
+
+[#databricks]
+
+### 96. How would you structure a shadow deployment that evaluates a new model without changing customer decisions?
+
+**Answer**
+
+Run the new model on live inputs and store its output, but keep serving the current decision. Compare quality before the new model is allowed to affect a customer.
+
+[#scale-ai]
+
+### 97. How would you decide whether to retrain, adjust a threshold, or fix a broken upstream feed?
+
+**Answer**
+
+Fix the feed when inputs are wrong or missing. Move the threshold when ranking is fine but the cutoff no longer matches cost or capacity, and retrain when fresh labels show the relationship has changed.
+
+[#scale-ai]
+
+### 98. What model and data provenance would you record so a production prediction can be reproduced?
+
+**Answer**
+
+Record the model version, the feature or prompt version, the data snapshot, and the request id. Those are what you need to rebuild the input and run the same model again.
+
+[#scale-ai]
+
+### 99. How would you review incidents where a model confidently returned a wrong answer even though the input was valid?
+
+**Answer**
+
+Sample the cases, compare the input with the answer, and tag a missing source, a bad label, or a model error. High confidence is a reason to review the answer, not a reason to trust it.
+
+[#scale-ai]
+
+### 100. How would you set up a feedback loop so human overrides inform evaluation without introducing misleading labels?
+
+**Answer**
+
+Store the override, the reason, and whether it is a correction or a one-off exception. Use it in evaluation only after review, and do not train on an override that means "not now" rather than "the model was wrong."
+
+[#scale-ai]
+
+## How to practice
+
+1. Start by naming the decision, the label, and the baseline the model has to beat.
+2. When an average improves, name the slice that could still get worse.
+3. Explain one leakage path and one drift path with a concrete feature.
+4. Pair this set with [RAG architecture](../12-rag-architecture/README.md), [LLM evaluation](../15-llm-evaluation/README.md), and [databases](../09-databases/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
