@@ -2,7 +2,7 @@
 
 How to judge model and product quality: golden sets, graders, offline versus online evals, regression checks, and metrics a customer will accept as proof the system works.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+These are 100 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
 
 For further reading, see [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) and [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
 
@@ -22,6 +22,21 @@ For further reading, see [Evaluation best practices](https://developers.openai.c
 | Online | Shadow before writes. Set guardrails and a rollback rule. Do not treat a repeatedly checked p-value as a final result. |
 
 **Release habit:** version the dataset, prompt, model, tools, and grader with every score. A number without those versions is not a regression result.
+
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–10 | Objectives, baselines, and acceptance |
+| 11–20 | Golden datasets and rubrics |
+| 21–30 | Metrics and statistical interpretation |
+| 31–40 | Automated graders and human review |
+| 41–50 | Grounding, retrieval, and citation quality |
+| 51–60 | Tool use and agent evaluation |
+| 61–70 | Offline regression and release gates |
+| 71–80 | Online experiments and telemetry |
+| 81–90 | Safety, privacy, and difficult inputs |
+| 91–100 | Customer reporting and continuous improvement |
 
 ## Objectives, baselines, and acceptance
 
@@ -760,6 +775,95 @@ Protect affected users and stop or limit the feature under the rollout policy. R
 Check realistic scenarios, controls, repeatability, and sample size. Treat targeted challenge scores as evidence about those cases rather than estimates of production prevalence.
 
 [#scale-ai]
+
+## Customer reporting and continuous improvement
+
+### 91. What belongs in a customer-facing evaluation report?
+
+**Answer**
+
+Include scope, dataset coverage, baselines, acceptance targets, uncertainty, and representative outcomes. Identify known limitations and agreed remediation owners.
+
+[#palantir]
+
+### 92. How would you make an evaluation dashboard useful to engineers and customer leads?
+
+**Answer**
+
+Show overall business outcomes and thresholds first. Provide drill-downs by task, tenant configuration, and release version with links to permitted examples.
+
+[#palantir]
+
+### 93. How would you turn failure categories into a prioritized backlog?
+
+**Answer**
+
+Group by actionable root cause and estimate frequency, severity, and affected workflow volume. Assign each fix an owner and a regression case.
+
+[#palantir]
+
+### 94. How would you monitor model drift when ground truth is costly?
+
+**Answer**
+
+Track input and output shifts plus sampled human review. Treat proxy changes as investigation signals and confirm quality changes with labeled cases.
+
+[#palantir]
+
+### 95. How would you keep a review team calibrated over time?
+
+**Answer**
+
+Use recurring blind overlap samples and review disagreements together. Version rubric updates and measure whether they improve agreement.
+
+[#palantir]
+
+### 96. What should you include in an eval handoff?
+
+**Answer**
+
+Document how to run the suite, update cases, read metrics, and manage access. Identify owners for data, adjudication, release gates, and incident response.
+
+[#openai]
+
+### 97. How would you explain a score improvement that has little business impact?
+
+**Answer**
+
+Show which task slices improved and their prevalence in production. Compare workflow outcomes to determine whether the evaluation target reflects customer value.
+
+[#openai]
+
+### 98. How would you incorporate customer-reported failures without distorting the benchmark?
+
+**Answer**
+
+De-identify and adjudicate reports, then add them to a regression or challenge set. Keep a representative sample for estimating overall production performance.
+
+[#openai]
+
+### 99. When should you retire an evaluation case?
+
+**Answer**
+
+Retire or version it when the workflow, policy, or data contract changes materially. Record the reason and retain it if historical reproducibility matters.
+
+[#openai]
+
+### 100. How would you choose between fixing a real defect and fixing a faulty grader?
+
+**Answer**
+
+Inspect the original case with a human reviewer and compare it with the agreed rubric. Correct the responsible component, rescore affected runs, and document any change in comparability.
+
+[#openai]
+
+## How to practice
+
+1. Start from the decision the metric protects, then name the dataset, the grader, and the threshold.
+2. In at least one example, separate a retrieval miss, a generation error, and a grader bug.
+3. Say what would block a release and what evidence would justify a rollback.
+4. Pair this set with [RAG architecture](../12-rag-architecture/README.md), [AI agents](../13-ai-agents/README.md), and [MCP and tool calling](../14-mcp-tool-calling/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
