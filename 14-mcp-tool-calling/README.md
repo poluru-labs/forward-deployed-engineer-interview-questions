@@ -2,7 +2,7 @@
 
 Model Context Protocol and tool-calling interviews: tool schemas, permissions, server design, and connecting a model to customer tools without giving it unbounded access.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+These are 100 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
 
 Protocol examples use revision [2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25). Check the revision supported by the client and server before applying version-specific details.
 
@@ -22,6 +22,21 @@ Protocol examples use revision [2025-11-25](https://modelcontextprotocol.io/spec
 | Production | Trace correlation, version, tool identity, auth outcome, and latency. Roll back a compatible build and keep idempotency records. |
 
 **Release habit:** pin the protocol revision, validate arguments on the server, and authorize every call in the host even when the model and the server both accept the schema.
+
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–10 | Architecture and protocol boundaries |
+| 11–20 | Lifecycle, messages, and discovery |
+| 21–30 | Transports and infrastructure |
+| 31–40 | Tool schemas and result contracts |
+| 41–50 | Authorization and tenant isolation |
+| 51–60 | Execution, errors, and retries |
+| 61–70 | Host policy and tool-use safety |
+| 71–80 | Integration adapters and server design |
+| 81–90 | Testing and release compatibility |
+| 91–100 | Production support and observability |
 
 ## Architecture and protocol boundaries
 
@@ -770,6 +785,95 @@ Change the fixture catalog while the connection is active and test discovery ref
 Use a pinned client and server pairing with seeded data, restricted credentials, and a known workflow. Rehearse setup, success, expected denial, and cleanup.
 
 [#anthropic]
+
+## Production support and observability
+
+### 91. What should be included in an MCP trace?
+
+**Answer**
+
+Capture correlation IDs, client and protocol version, tool identity, authorization outcome, downstream latency, and result class. Keep payload logging governed by data policy.
+
+[#databricks]
+
+### 92. How would you distinguish protocol health from application health?
+
+**Answer**
+
+Track connection and discovery success separately from tool execution and downstream outcomes. Add a harmless round-trip that verifies both layers.
+
+[#databricks]
+
+### 93. How would you troubleshoot a tool that is present in discovery but missing from the model's tool list?
+
+**Answer**
+
+Check host filtering, feature flags, tool name mapping, and schema conversion. Compare the server catalog with the model-facing catalog for that caller.
+
+[#databricks]
+
+### 94. What metrics reveal that the model is struggling with a schema?
+
+**Answer**
+
+Track argument validation errors by field, repeated corrections, and abandoned invocations. Compare those metrics before and after schema or description changes.
+
+[#scale-ai]
+
+### 95. How would you debug a rise in insufficient-scope errors after deployment?
+
+**Answer**
+
+Compare requested scopes, issued token claims, server policy, and affected cohorts against the prior release. Verify the scope upgrade or rollback on a test caller.
+
+[#databricks]
+
+### 96. How would you handle a noisy tenant hitting an expensive tool?
+
+**Answer**
+
+Apply per-tenant quotas and concurrency caps, and protect downstream capacity. Return retry guidance and track cost by operation and tenant.
+
+[#palantir]
+
+### 97. What makes a useful customer handoff for a private MCP server?
+
+**Answer**
+
+Document endpoints, transport and version support, auth and rotation, ownership, and failure modes. Provide smoke checks and escalation contacts.
+
+[#palantir]
+
+### 98. How would you monitor slow sessions that hold many open streams?
+
+**Answer**
+
+Track concurrent streams, lifetimes, idle closures, and resource use. Set bounded connection limits and test reconnect behavior through the customer proxy.
+
+[#palantir]
+
+### 99. How would you roll back a remote MCP server release?
+
+**Answer**
+
+Restore a client-compatible build, verify permissions and schema compatibility, and preserve durable job and idempotency records. Check any state changes from the removed release.
+
+[#palantir]
+
+### 100. What evidence shows that an MCP deployment is ready for production?
+
+**Answer**
+
+Demonstrate representative client compatibility, access enforcement, controlled failures, audit coverage, and recovery from a broken connection. Record owners and agreed service metrics.
+
+[#palantir]
+
+## How to practice
+
+1. Sketch the host, client, and server before naming a transport or a schema.
+2. For each tool, state the input contract, the authorization check, and the result the model is allowed to see.
+3. Describe one denied call and one retried call that reuses an idempotency key.
+4. Pair this set with [AI agents](../13-ai-agents/README.md), [LLM evaluation](../15-llm-evaluation/README.md), and [security and compliance](../16-security-compliance/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
