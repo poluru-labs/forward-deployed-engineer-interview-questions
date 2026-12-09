@@ -187,6 +187,170 @@ Read the flag from account configuration at runtime, with a default and an audit
 
 [#amazon]
 
+## Infrastructure as code
+
+### 21. How would you divide Terraform state between shared infrastructure and customer-specific environments?
+
+**Answer**
+
+Keep shared platform state in one state file and give each customer environment its own state and identity. A bad plan for one customer must not be able to change another customer's resources.
+
+[#amazon]
+
+### 22. What would you do when an infrastructure plan detects drift caused by an emergency console fix?
+
+**Answer**
+
+Import the console fix into code, then plan again and confirm the only diff is that fix. Do not apply a plan that would revert the emergency change or refresh unrelated resources.
+
+[#amazon]
+
+### 23. How would you start managing an existing customer network with infrastructure as code while minimizing disruption?
+
+**Answer**
+
+Import the live resources and generate config that matches them before the first apply. The first plan should show no replacement of live network resources.
+
+[#amazon]
+
+### 24. How would you handle an infrastructure apply that creates some resources and then fails?
+
+**Answer**
+
+Stop, read the partial state, and rerun a plan before you try again. Import or delete orphaned resources so the next apply converges instead of creating duplicates.
+
+[#amazon]
+
+### 25. How would you refactor infrastructure modules without accidentally replacing persistent resources?
+
+**Answer**
+
+Use move operations when you rename, and confirm the plan updates persistent resources in place. Review every force-new attribute before you apply.
+
+[#amazon]
+
+### 26. How would you structure reusable modules that support customer naming and tagging rules?
+
+**Answer**
+
+Pass names, tags, and regions in as variables and keep one customer's account ids out of the module. Validate required tags so every stack emits the customer's labels.
+
+[#microsoft]
+
+### 27. How would you prevent a plan for a test environment from using production credentials?
+
+**Answer**
+
+Separate credentials, backends, and workspaces by environment, and deny production roles in the test pipeline. A test plan should display the test account id before anyone applies it.
+
+[#microsoft]
+
+### 28. Which values would you keep out of infrastructure state, and how would workloads obtain them instead?
+
+**Answer**
+
+Keep passwords, keys, and tokens out of state. Have workloads read them at runtime from a secret manager with their own identity.
+
+[#microsoft]
+
+### 29. How would you manage resource quotas and provider version upgrades across many environments?
+
+**Answer**
+
+Pin provider versions in the repo and upgrade one non-production environment first. Watch quotas in the plan, and request increases before an apply that needs more capacity.
+
+[#microsoft]
+
+### 30. How would you review an infrastructure change that replaces a resource shared by several teams?
+
+**Answer**
+
+Show the replacement, name the teams that share the resource, and apply only in a window with a rollback. A shared change needs each owner's approval, not only the author's.
+
+[#microsoft]
+
+## Kubernetes and workload orchestration
+
+### 31. When would a managed container service be sufficient for a customer deployment, and when would you choose Kubernetes?
+
+**Answer**
+
+Use a managed container service for a few services with simple scaling and less cluster work. Choose Kubernetes when you need custom scheduling, GPUs, mixed workloads, or the customer already runs a cluster.
+
+[#google]
+
+### 32. How would you set resource requests and limits for an API with bursty traffic and predictable background workers?
+
+**Answer**
+
+Set requests from the normal working set so the scheduler reserves enough, and set limits at the burst you are willing to stop. Give the API headroom for spikes, and let background work queue instead of reserving the peak.
+
+[#google]
+
+### 33. What should startup, readiness, and liveness probes measure for a service that loads a model on boot?
+
+**Answer**
+
+Let the startup probe cover model load, the readiness probe mean a real request can be served, and the liveness probe fail only when the process is stuck. Loading should not look like a deadlock.
+
+[#google]
+
+### 34. How would you debug a deployment where every replica remains pending after a capacity change?
+
+**Answer**
+
+Compare requests with allocatable CPU, memory, GPU, and ports, then check taints, affinity, and quotas. Pending usually means nothing can satisfy the pod spec, not that the image failed to start.
+
+[#google]
+
+### 35. How would you let a cluster drain a node without interrupting long-running requests?
+
+**Answer**
+
+Fail readiness as soon as shutdown starts, and set a termination grace period long enough for in-flight work. The load balancer should stop sending requests before the process exits.
+
+[#google]
+
+### 36. How would you scale queue consumers when CPU usage is low but the oldest message keeps getting older?
+
+**Answer**
+
+Scale on queue depth and oldest-message age, not on CPU. Low CPU with a growing backlog means you need more consumers or the handler is blocked elsewhere.
+
+[#amazon]
+
+### 37. What would you include in a Kubernetes upgrade rehearsal for a customer with admission policies?
+
+**Answer**
+
+Rehearse the version jump on a cluster that copies the customer's admission policies, node pools, and add-ons. Confirm workloads still schedule, and write down policy exceptions before the production window.
+
+[#amazon]
+
+### 38. How would you prevent a noisy workload from starving other tenants on a shared cluster?
+
+**Answer**
+
+Give each tenant requests, limits, and a quota, and move noisy burst jobs to their own pool when they need it. A limit stops one workload from taking the node others were scheduled onto.
+
+[#amazon]
+
+### 39. How would you handle scheduled jobs that can overrun their next start time?
+
+**Answer**
+
+Forbid overlapping runs or guard the job with a lock, and skip or delay the next start if a run overruns. Do not stack copies of a job that is still working.
+
+[#amazon]
+
+### 40. How would you design placement rules for GPU inference replicas when one availability zone has limited GPU supply?
+
+**Answer**
+
+Spread GPU replicas across zones that have supply, and keep a smaller fallback where the scarce zone is full. Do not require every replica in the zone that cannot grow, and surface a full zone as a scheduling failure.
+
+[#amazon]
+
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
 [#palantir]: ../20-company-specific/palantir/README.md
