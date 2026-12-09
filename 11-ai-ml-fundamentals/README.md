@@ -514,6 +514,170 @@ Re-embed a sample, compare neighbor overlap and the downstream metric, and shado
 
 [#databricks]
 
+## Prompting, adaptation, and model selection
+
+### 61. When would you solve a behavior gap with prompting, retrieval, or fine-tuning?
+
+**Answer**
+
+Prompt when the model can already do the task and needs a clearer instruction or example. Retrieve when the fact lives in customer documents, and fine-tune when the behavior must hold and prompting plus retrieval still fails.
+
+[#openai]
+
+### 62. How would you choose few-shot examples for an extraction task with many optional fields?
+
+**Answer**
+
+Include a common case, a case with many missing fields, and a case with a rare field. Too many similar examples waste context and can push the model to fill fields that are empty.
+
+[#openai]
+
+### 63. How would you compare a parameter-efficient adapter with full fine-tuning for a narrow task?
+
+**Answer**
+
+Use an adapter when the task is narrow, the base model must stay put, and the quality gap is acceptable. Full fine-tuning is justified when evaluation shows the adapter cannot learn the behavior and you can pay the training and regression cost.
+
+[#openai]
+
+### 64. How would you validate a fine-tuned model on customer examples absent from its training data?
+
+**Answer**
+
+Hold out examples by time or by account so they never enter training. Score that holdout, and do not use it to tune prompts until you have kept a separate final check.
+
+[#openai]
+
+### 65. How would you diagnose a model that follows demonstrations while ignoring an explicit formatting requirement?
+
+**Answer**
+
+The demonstrations are outweighing the instruction. Remove conflicting examples, put the format rule where the model will attend to it, and test a case that fails if the model copies the demo.
+
+[#openai]
+
+### 66. How would you determine whether a fine-tune improved a target task while degrading unrelated capabilities?
+
+**Answer**
+
+Run the target task and the unrelated tasks the customer still needs, before and after the fine-tune. Ship only if the target gain is real and the other tasks stay inside an agreed loss.
+
+[#anthropic]
+
+### 67. How would you decide whether a smaller model can replace a larger model on a specific workflow?
+
+**Answer**
+
+Compare quality, latency, and cost on the same workflow cases, including the important slices. Switch when the smaller model meets that bar, not when the averages merely look close.
+
+[#anthropic]
+
+### 68. How would you design a regression suite for a system prompt used by multiple customers?
+
+**Answer**
+
+Freeze a shared case set, including previous failures, and run it for every customer variant when the prompt changes. A pass on one customer's sample is not a pass for the shared prompt.
+
+[#anthropic]
+
+### 69. How would you detect whether a training set teaches unwanted shortcuts through formatting artifacts?
+
+**Answer**
+
+Remove the content and see whether formatting alone, such as a template or a length, still predicts the label. If it does, the model can learn that artifact instead of the task.
+
+[#anthropic]
+
+### 70. How would you measure whether preference tuning improves behavior the customer's reviewers actually value?
+
+**Answer**
+
+Have reviewers score the behavior they said they value, on the same cases, before and after. A preference-model win that those reviewers do not prefer is not an improvement for that customer.
+
+[#anthropic]
+
+## Evaluating generative models
+
+### 71. How would you build a set of test cases for a document summarizer with several valid outputs per input?
+
+**Answer**
+
+Collect real documents and write a rubric of required facts, allowed omissions, and hard failures, with more than one acceptable summary. Do not demand one exact wording.
+
+[#scale-ai]
+
+### 72. How would you score a structured extraction when an optional value is missing from the source?
+
+**Answer**
+
+If the source lacks the value, the correct output is an empty field or an explicit "not present," not a guess. A fabricated value is wrong even when the JSON is valid.
+
+[#scale-ai]
+
+### 73. How would you evaluate factual consistency separately from writing quality?
+
+**Answer**
+
+Score whether each claim is supported by the source separately from grammar, tone, and structure. A polished summary that adds a fact fails, and an awkward summary that stays faithful does not.
+
+[#scale-ai]
+
+### 74. How would you test whether an LLM judge favors longer answers or answers from the same model family?
+
+**Answer**
+
+Swap which answer comes first, and compare a short correct answer with a long incorrect one, including the judge's own model family. Bias is a preference that follows position, length, or family instead of the rubric.
+
+[#scale-ai]
+
+### 75. How would you calibrate an automated grading rubric using independent human reviewers?
+
+**Answer**
+
+Have independent reviewers score a sample, fix the rubric where they disagree, and only then compare the grader with those agreed scores. Do not tune the grader on the items you use for the final check.
+
+[#scale-ai]
+
+### 76. How would you handle reviewer disagreement when a prompt itself is ambiguous?
+
+**Answer**
+
+If the prompt allows more than one valid answer, mark the item ambiguous and fix the prompt or accept both in the rubric. Do not force a single label the question does not support.
+
+[#anthropic]
+
+### 77. How would you compare models on multilingual tasks when annotator availability differs by language?
+
+**Answer**
+
+Report each language separately, and do not drop one because fewer annotators are available. Use one rubric, calibrate on a shared sample, and show the sample size instead of one pooled score.
+
+[#anthropic]
+
+### 78. How would you combine automated schema checks with human review for a release decision?
+
+**Answer**
+
+Fail the release automatically on schema violations, and use people for meaning, omissions, and unsafe content on a sample plus the automatic failures you do not understand. Both gates have to pass.
+
+[#anthropic]
+
+### 79. How would you distinguish memorization from generalization when a model performs well on a benchmark?
+
+**Answer**
+
+Check overlap with the benchmark, then retest with paraphrases and fresh customer cases. A large drop on fresh cases means the benchmark score was memorization.
+
+[#anthropic]
+
+### 80. How would you choose failure categories that lead to actionable fixes after a model evaluation?
+
+**Answer**
+
+Group failures by the change they imply, such as missing context, a bad instruction, a retrieval miss, or a bad label. Drop a category that does not change a design decision.
+
+[#anthropic]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
