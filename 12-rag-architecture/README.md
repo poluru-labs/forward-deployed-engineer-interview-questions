@@ -350,6 +350,170 @@ Inspect nearest neighbors for repeated headers, footers, and other boilerplate. 
 
 [#databricks]
 
+## Search, query rewriting, and reranking
+
+### 41. When would keyword search outperform dense retrieval for customer queries?
+
+**Answer**
+
+Prefer keyword search for exact ids, error codes, rare names, and phrases that must match literally. Dense retrieval helps when the user paraphrases and there are no shared keywords.
+
+[#microsoft]
+
+### 42. How would you combine sparse and dense rankings when their scores have incompatible scales?
+
+**Answer**
+
+Normalize the lists, or fuse ranks with a method such as reciprocal rank fusion. Do not add a BM25 score to a cosine score.
+
+[#microsoft]
+
+### 43. How would you measure the quality contribution of a reranker separately from the initial retriever?
+
+**Answer**
+
+Freeze the candidate set and compare relevance with and without the reranker. The difference is the reranker's contribution, not a change in what was retrieved.
+
+[#microsoft]
+
+### 44. How would you set candidate and reranking limits under a fixed latency budget?
+
+**Answer**
+
+Keep the candidate count high enough for recall, and rerank only as many as the latency budget allows. If reranking dominates the time, rerank fewer candidates and measure the quality loss.
+
+[#microsoft]
+
+### 45. How would you rewrite follow-up questions while preserving identifiers and explicit user constraints?
+
+**Answer**
+
+Rewrite only the words that depend on earlier turns, and copy ids, dates, quotes, and stated constraints unchanged. Search only after the rewrite still contains every constraint.
+
+[#microsoft]
+
+### 46. When would you split a multi-part question into several searches and combine the results?
+
+**Answer**
+
+Split when the parts need different documents or filters, search each part, and label which part each passage supports. One blended query often retrieves a document that matches only half the question.
+
+[#google]
+
+### 47. How would you ensure exact matches for error codes remain visible after semantic reranking?
+
+**Answer**
+
+Keep an exact-match path for codes and ids, and merge it so a literal hit cannot be dropped. Reranking should not be able to delete an exact identifier match.
+
+[#google]
+
+### 48. How would you use retrieval metadata such as recency or document type without burying relevant results?
+
+**Answer**
+
+Filter on metadata the user required, and use only a light boost when it is a preference. A strong recency boost can bury the only document that answers the question.
+
+[#google]
+
+### 49. How would you test whether expanding a query with synonyms increases useful coverage or adds noise?
+
+**Answer**
+
+Expand with the customer's own synonyms and compare both recall and false matches on labeled queries. Keep an expansion only when the new hits are relevant more often than not.
+
+[#google]
+
+### 50. How would you keep results diverse when several repositories contain versions of the same policy?
+
+**Answer**
+
+Group results that share a policy id or a near-duplicate hash, and return the current version with a note that others exist. Do not fill the context with several copies of the same policy.
+
+[#google]
+
+## Context assembly, grounding, and citations
+
+### 51. How would you select source passages when the retrieved evidence exceeds the generation budget?
+
+**Answer**
+
+Keep passages that cover distinct parts of the question, and drop near-duplicates before you cut for length. Prefer a short passage that supports a required claim over a longer one that repeats one fact.
+
+[#openai]
+
+### 52. How would you order evidence when a query depends on both a rule and its exception?
+
+**Answer**
+
+Place the general rule first and the exception beside it, and say that the exception wins when it applies. An exception buried after unrelated text is easy to miss.
+
+[#openai]
+
+### 53. How would you attach citations to individual claims that depend on different source passages?
+
+**Answer**
+
+Attach each citation to the claim it supports, rather than one citation for the whole answer. Do not cite a claim that has no supporting passage.
+
+[#openai]
+
+### 54. How would you validate that a citation supports the exact statement it accompanies?
+
+**Answer**
+
+Check that the cited span entails the statement, not that it shares keywords. Remove the citation or the claim when the span does not support it.
+
+[#openai]
+
+### 55. How should the assistant respond when two authoritative documents give conflicting guidance?
+
+**Answer**
+
+Name both documents, state the conflict, and follow the customer's precedence rule, such as the later effective policy. Do not blend the two into an answer that matches neither.
+
+[#openai]
+
+### 56. How would you represent citations for a table cell so users can locate the supporting row and column?
+
+**Answer**
+
+Cite the document, the page, and the row and column headers, not only the cell text. The user should be able to find that cell without reading the whole table.
+
+[#anthropic]
+
+### 57. How would you handle a query whose answer requires combining facts from several sources?
+
+**Answer**
+
+Retrieve evidence for each fact, keep its source, and generate only from those pieces. The response should show which source supplied which fact.
+
+[#anthropic]
+
+### 58. How would you test whether an answer depends on its supplied context or the model's prior knowledge?
+
+**Answer**
+
+Generate once with the context and once without it. If the answer does not change, it came from prior knowledge and should not be presented as grounded.
+
+[#anthropic]
+
+### 59. How would you design an abstention response when the evidence answers only part of the question?
+
+**Answer**
+
+Answer the part the evidence supports, say what is missing, and do not guess the rest. Hand off when the missing part is what the user needs in order to act.
+
+[#anthropic]
+
+### 60. How would you present evidence excerpts when a cited passage is available but its original document link has moved?
+
+**Answer**
+
+Show the stored excerpt and the document id, and mark the link broken or updated. Repair the locator instead of dropping the citation because the URL moved.
+
+[#anthropic]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
