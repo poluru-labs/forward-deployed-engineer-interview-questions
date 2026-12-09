@@ -515,6 +515,252 @@ Disable affected tools or revoke their credentials centrally and stop new dispat
 
 [#palantir]
 
+## Recovery and durable execution
+
+### 61. How should an agent resume after the orchestrator crashes?
+
+**Answer**
+
+Load the last durable checkpoint, reconcile pending operation IDs, and dispatch only work confirmed to be outstanding and safe to retry.
+
+[#databricks]
+
+### 62. Why use an outbox in an agent workflow?
+
+**Answer**
+
+Save the state transition and dispatch intent in one database transaction. A worker can then deliver the queued intent with deduplication, closing the gap between recording and scheduling work.
+
+[#databricks]
+
+### 63. How would you classify tool failures for retry?
+
+**Answer**
+
+Separate transient failures, permanent validation or policy failures, and uncertain outcomes. Retry transient failures within a budget and reconcile uncertain writes before another attempt.
+
+[#databricks]
+
+### 64. How would you compensate for a failed multi-step update?
+
+**Answer**
+
+Define compensating operations for completed steps and execute them if their current preconditions hold. Escalate any actions that cannot be undone.
+
+[#databricks]
+
+### 65. How should cancellation work during an in-flight write?
+
+**Answer**
+
+Stop new work, signal cancellation where supported, and query the write's actual outcome. Report committed changes explicitly because cancellation can arrive after completion.
+
+[#databricks]
+
+### 66. How do you handle repeated workflow events?
+
+**Answer**
+
+Use a durable event ID or business key and make the state update and deduplication record atomic. Test a crash between receiving and acknowledging events.
+
+[#palantir]
+
+### 67. How should you handle a rate limit during a long run?
+
+**Answer**
+
+Honor retry guidance, use capped backoff, and maintain the deadline and remaining budget. Persist the wait if it might outlive the worker.
+
+[#palantir]
+
+### 68. How would you limit a failing dependency's effect on other runs?
+
+**Answer**
+
+Bound concurrency and retries at the dependency adapter, isolate queues where needed, and expose a degraded state. Preserve capacity for unrelated tasks.
+
+[#palantir]
+
+### 69. How would you safely upgrade code used by in-progress runs?
+
+**Answer**
+
+Pin runs to a compatible workflow version or migrate durable state explicitly. Replay saved checkpoints against the new version before moving active runs.
+
+[#palantir]
+
+### 70. How would you reconcile a workflow marked failed after its tool succeeded?
+
+**Answer**
+
+Use the step's operation ID to verify the external effect. Update durable state to reflect the actual result and continue or compensate according to policy.
+
+[#palantir]
+
+## Multi-agent coordination
+
+### 71. What justifies splitting work across multiple agents?
+
+**Answer**
+
+Use multiple agents when concrete needs such as isolated contexts, distinct permissions, or independent parallel work outweigh coordination costs. Verify the improvement against the single-agent baseline.
+
+[#anthropic]
+
+### 72. How should agents pass results to an orchestrator?
+
+**Answer**
+
+Use a typed contract with outputs, source references, status, and uncertainty. Set size limits and let the orchestrator inspect original artifacts if needed.
+
+[#anthropic]
+
+### 73. When is a handoff better than delegation?
+
+**Answer**
+
+Use a handoff when ownership of the task or conversation should change. Delegate a bounded subtask when the original agent should retain responsibility for the final result.
+
+[#anthropic]
+
+### 74. How would you prevent two agents from updating the same record concurrently?
+
+**Answer**
+
+Assign ownership for each update or serialize writes through a shared action service. Use record version checks to catch conflicts at commit.
+
+[#anthropic]
+
+### 75. How would you handle conflicting worker conclusions?
+
+**Answer**
+
+Compare the evidence, confidence criteria, and applicable policy. Request targeted verification or escalate when the disagreement materially changes the result.
+
+[#anthropic]
+
+### 76. How would you budget a fan-out of child agents?
+
+**Answer**
+
+Allocate per-child limits and cap concurrency, while reserving budget for synthesis and retries. Stop spawning work once the parent deadline or total budget would be exceeded.
+
+[#openai]
+
+### 77. What should a reviewer agent check?
+
+**Answer**
+
+Give it a rubric and underlying evidence. Ask for specific, actionable defects and cap revision cycles using explicit acceptance criteria.
+
+[#openai]
+
+### 78. How would you avoid circular agent delegation?
+
+**Answer**
+
+Track the delegation graph and limit depth. Validate that each handoff has an owner and decline a delegation that would reintroduce an ancestor as a child.
+
+[#openai]
+
+### 79. How would you handle a worker that fails while others finish?
+
+**Answer**
+
+Retain successful results and identify whether the failed branch is required. Retry or reassign the smallest necessary task and surface gaps if evidence remains incomplete.
+
+[#openai]
+
+### 80. How would you assign permissions to specialized agents?
+
+**Answer**
+
+Give each role only the tools and data required for its subtask. Carry user and tenant identity into each execution and check policy independently.
+
+[#openai]
+
+## Evaluation and debugging
+
+### 81. What is the primary metric for a support agent that resolves tickets?
+
+**Answer**
+
+Measure verified resolution with correct customer and policy handling. Track reopen rate and escalation quality alongside success to detect premature closure.
+
+[#scale-ai]
+
+### 82. How would you evaluate an agent with several valid paths?
+
+**Answer**
+
+Score final state and required safety constraints. Add trajectory checks only for steps with meaningful requirements, such as authorization before a write.
+
+[#scale-ai]
+
+### 83. How would you reproduce a wrong tool choice?
+
+**Answer**
+
+Capture the permitted context, catalog version, proposed action, and tool responses. Replay against fixtures, then isolate whether tool descriptions, routing, or state caused the error.
+
+[#scale-ai]
+
+### 84. How would you test an agent's stopping behavior?
+
+**Answer**
+
+Create cases with solved goals, repeated failures, budget exhaustion, and ambiguous completion. Assert terminal state and verify that no extra writes occur after stopping.
+
+[#scale-ai]
+
+### 85. How would you measure approval friction?
+
+**Answer**
+
+Measure approvals per task, wait time, rejection reasons, and abandonment. Review which approval steps add genuine risk reduction and which can use a narrower, explicitly approved scope.
+
+[#scale-ai]
+
+### 86. How would you build an agent regression set from production incidents?
+
+**Answer**
+
+Redact real traces, recreate dependencies with fixtures, and record expected outcomes and invariants. Keep cases for duplicate effects, stale state, and escalation as well as quality errors.
+
+[#openai]
+
+### 87. How would you compare two configurations when runs are stochastic?
+
+**Answer**
+
+Run both against the same scenarios with repeated trials where variance matters. Compare task-level success, critical failures, and cost with uncertainty estimates.
+
+[#openai]
+
+### 88. What should be logged for a useful agent trace?
+
+**Answer**
+
+Record run and step IDs, model and policy versions, action proposals, validation decisions, operation IDs, errors, and timings. Redact payloads according to data classification.
+
+[#openai]
+
+### 89. How would you distinguish a model failure from a tool failure?
+
+**Answer**
+
+Compare the proposed action with the task and inspect what the tool actually returned. Replay with a known-good response or action to isolate the failing component.
+
+[#openai]
+
+### 90. How would you evaluate an agent before enabling write access?
+
+**Answer**
+
+Run against simulated effects, shadow real inputs, and check expected final state and approval behavior. Enable tightly scoped writes only after meeting predefined gates.
+
+[#openai]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
