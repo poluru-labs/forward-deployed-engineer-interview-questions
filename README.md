@@ -25,7 +25,7 @@ Numbered folders run from role fundamentals through company-specific loops. Seve
 | [11-ai-ml-fundamentals](11-ai-ml-fundamentals/README.md) | AI and ML fundamentals | Models, evals, production ML |
 | [12-rag-architecture](12-rag-architecture/README.md) | RAG architecture | Retrieval, chunking, citations |
 | [13-ai-agents](13-ai-agents/README.md) | AI agents | Loops, tools, approvals, 100 Q&A and cheatsheet |
-| [14-mcp-tool-calling](14-mcp-tool-calling/README.md) | MCP and tool calling | Tool schemas and MCP servers |
+| [14-mcp-tool-calling](14-mcp-tool-calling/README.md) | MCP and tool calling | Protocol, schemas, auth, 100 Q&A and cheatsheet |
 | [15-llm-evaluation](15-llm-evaluation/README.md) | LLM evaluation | Quality, regression, judges |
 | [16-security-compliance](16-security-compliance/README.md) | Security and compliance | Least privilege, tenancy, secrets |
 | [17-customer-deployment](17-customer-deployment/README.md) | Customer deployment | Install, access, rollout |
