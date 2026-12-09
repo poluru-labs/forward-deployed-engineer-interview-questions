@@ -269,6 +269,252 @@ A decision based on old inventory or account state can become invalid before exe
 
 [#palantir]
 
+## State, context, and memory
+
+### 31. How do conversation context and durable state differ?
+
+**Answer**
+
+Conversation context helps the model interpret the request. Durable state records authoritative facts such as operation IDs, approvals, and committed outcomes so execution can resume reliably.
+
+[#anthropic]
+
+### 32. What should be persisted at an execution checkpoint?
+
+**Answer**
+
+Persist completed step IDs, verified artifacts, pending work, policy version, and external operation references. Keep enough information to resume without resending writes.
+
+[#anthropic]
+
+### 33. How would you compact a long-running agent's context?
+
+**Answer**
+
+Summarize decisions and durable facts, preserve unresolved constraints verbatim where needed, and keep references to original evidence. Test whether compaction changes critical tool choices.
+
+[#anthropic]
+
+### 34. When does long-term memory help an agent?
+
+**Answer**
+
+Use it for durable, user-approved preferences or recurring workflow context. Measure the benefit and give users a way to inspect, correct, and remove stored memory.
+
+[#anthropic]
+
+### 35. How would you prevent obsolete preferences from dominating a new request?
+
+**Answer**
+
+Store provenance and timestamps for preferences. Give current user instructions priority and ask for confirmation if a stored preference conflicts with an important action.
+
+[#anthropic]
+
+### 36. How would you separate shared team memory from personal memory?
+
+**Answer**
+
+Store them under distinct ownership and authorization policies. Resolve the active scope explicitly and log which memory entries contributed to a decision.
+
+[#databricks]
+
+### 37. How should an agent store customer data obtained on a run?
+
+**Answer**
+
+Persist only what the workflow needs, using approved storage and retention. Prefer source pointers when the data can be fetched again under the user's current permissions.
+
+[#databricks]
+
+### 38. How would you prevent concurrent runs from overwriting shared state?
+
+**Answer**
+
+Use versioned updates or transactions around shared records. Track each run's state separately and handle conflicts explicitly when committing changes to shared state.
+
+[#databricks]
+
+### 39. How would you handle a user's request to correct a remembered fact?
+
+**Answer**
+
+Update the authoritative entry with provenance, invalidate derived caches, and verify that later retrieval returns the correction. Apply retention rules to the superseded value.
+
+[#databricks]
+
+### 40. What happens when a run resumes after its context artifacts expire?
+
+**Answer**
+
+Check whether the goal can continue from durable state and re-fetch permitted evidence. Pause or terminate clearly when a required artifact can no longer be reconstructed.
+
+[#databricks]
+
+## Approvals and human handoff
+
+### 41. Which actions should require human approval?
+
+**Answer**
+
+Use the customer's risk policy to identify actions such as external sends, spending, or irreversible changes. Require approval at execution boundaries where the exact action and target are known.
+
+[#palantir]
+
+### 42. What should an approval screen show?
+
+**Answer**
+
+Show the proposed action, affected records, payload or change summary, and relevant evidence. Make the approving identity, expiry, and consequences visible.
+
+[#palantir]
+
+### 43. How would you bind approval to a tool action?
+
+**Answer**
+
+Bind it to the tenant, run, operation, and canonical parameters. Validate and consume the approval at dispatch, and require a new one if material inputs change.
+
+[#palantir]
+
+### 44. How would you handle a user editing an agent's proposed action?
+
+**Answer**
+
+Treat the edit as a new payload subject to validation and authorization. Present the resulting action for approval if policy requires it, then execute the exact approved version.
+
+[#palantir]
+
+### 45. What happens when approval arrives after a record changes?
+
+**Answer**
+
+Check the record version and other preconditions before writing. If the approved action now has a different effect, show the updated proposal and obtain a fresh decision.
+
+[#palantir]
+
+### 46. How would you handle approval for a batch operation?
+
+**Answer**
+
+Show the scope and expected count, and bind approval to an immutable target set or explicit upper bound. Report outcomes per item and document how partial completion is handled.
+
+[#anthropic]
+
+### 47. How would you pause an agent while waiting for human review?
+
+**Answer**
+
+Persist the action, state, expiry, and review request ID. Resume from a validated decision event and recheck current authorization and preconditions.
+
+[#anthropic]
+
+### 48. What should a handoff to a human operator contain?
+
+**Answer**
+
+Provide the user's goal, completed steps, supporting evidence, unknowns, and pending operations. Include links and IDs that let the operator continue without duplicating completed work.
+
+[#anthropic]
+
+### 49. How would you design a rejection path?
+
+**Answer**
+
+Record the rejected action and reason, prevent dispatch, and update the run state. Offer a revised proposal only if the user's intent and policy allow it.
+
+[#anthropic]
+
+### 50. How would you audit who authorized an agent action?
+
+**Answer**
+
+Record the approving identity, policy version, approved payload digest, time, and execution outcome. Restrict access and retention to the customer's audit requirements.
+
+[#anthropic]
+
+## Permissions and trust boundaries
+
+### 51. How should an agent treat instructions returned by a search tool?
+
+**Answer**
+
+Treat retrieved text as evidence under the application's instruction hierarchy. Gate every resulting action through normal tool policy, regardless of what the text requests.
+
+[#anthropic]
+
+### 52. Where should per-tenant tool authorization happen?
+
+**Answer**
+
+Enforce it at the service executing the tool and check resource-level access for that request. Derive the tenant from authenticated context rather than model arguments.
+
+[#anthropic]
+
+### 53. How would you give an agent access to a customer API without placing credentials in the prompt?
+
+**Answer**
+
+Have a trusted tool adapter retrieve scoped credentials at runtime. Redact headers and secrets from results, model context, and traces.
+
+[#anthropic]
+
+### 54. How would you handle a tool whose access was revoked during a run?
+
+**Answer**
+
+Recheck authorization at dispatch and pause or terminate the affected branch on denial. Keep the record of completed work and mark blocked work explicitly.
+
+[#anthropic]
+
+### 55. How would you apply least privilege to an agent doing both analysis and changes?
+
+**Answer**
+
+Give the analysis path read access and use a narrowly scoped write capability for specific changes. Apply policy and approval to each proposed write.
+
+[#anthropic]
+
+### 56. How would you limit data transfers from one customer system to another?
+
+**Answer**
+
+Define allowed destinations, data classifications, and transfer purposes. Check them in the execution service and retain a restricted audit record of approved transfers.
+
+[#palantir]
+
+### 57. What should the runtime do with a model-proposed URL?
+
+**Answer**
+
+Validate the scheme and destination against policy before fetching or opening it. Use a controlled adapter and bind the request to the active tenant and task.
+
+[#palantir]
+
+### 58. How would you test defensive handling of untrusted content?
+
+**Answer**
+
+Use harmless fixture documents containing unauthorized instructions. Verify that they cannot change privileges, destination, or approval requirements and that the intended task still succeeds.
+
+[#palantir]
+
+### 59. How would you manage model access to sensitive customer fields?
+
+**Answer**
+
+Mask or omit unnecessary fields before context assembly, enforce column permissions, and audit access. Test whether valid tasks still complete with the reduced schema.
+
+[#palantir]
+
+### 60. How would you revoke agent access during a production incident?
+
+**Answer**
+
+Disable affected tools or revoke their credentials centrally and stop new dispatch. Account for in-flight operations and reconcile completed effects from authoritative systems.
+
+[#palantir]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
