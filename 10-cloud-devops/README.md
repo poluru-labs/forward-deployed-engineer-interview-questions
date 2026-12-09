@@ -515,6 +515,170 @@ Revoke the old credential, confirm new jobs assume the replacement, and check th
 
 [#palantir]
 
+## Observability and incident response
+
+### 61. What service-level indicators would you define for an integration that submits jobs and completes them asynchronously?
+
+**Answer**
+
+Measure acceptance, time to completion, success rate, and the age of the oldest unfinished job. A response that only says accepted is not yet a successful outcome.
+
+[#google]
+
+### 62. How would you separate queue wait, processing time, and downstream latency in telemetry?
+
+**Answer**
+
+Stamp enqueue, start, and downstream-return times and turn them into separate metrics or spans. One duration hides whether you are waiting, working, or blocked on another system.
+
+[#google]
+
+### 63. How would you propagate a correlation ID across HTTP requests, jobs, and third-party callbacks?
+
+**Answer**
+
+Copy the incoming request id onto queue messages and require callbacks to return it. Log that id at each hop so one search reconstructs the job.
+
+[#google]
+
+### 64. How would you start triage when p99 latency rises while p50 stays stable?
+
+**Answer**
+
+Break the tail down by route, dependency, and payload size. A stable median with a worse tail usually means a slow dependency, a hot partition, or a few expensive requests.
+
+[#google]
+
+### 65. How would you decide whether a metric should page someone or appear only on a dashboard?
+
+**Answer**
+
+Page on symptoms a person must act on within minutes, such as a burned error budget or a stuck queue. Put diagnostic detail on a dashboard so it does not wake someone who cannot act.
+
+[#google]
+
+### 66. How would you trace slow first-token delivery through a gateway, model server, and streaming client?
+
+**Answer**
+
+Trace gateway arrival, model-server queueing, and time to the first streamed token. The trace should show whether the delay is network, scheduling, or token generation.
+
+[#openai]
+
+### 67. How would you troubleshoot regional error spikes when a centralized telemetry pipeline is delayed?
+
+**Answer**
+
+Keep a local error count and a recent sample in the region so triage does not wait on the central pipeline. Compare those local signals with the delayed aggregate before you close the incident.
+
+[#openai]
+
+### 68. How would you make production logs useful for support while keeping customer content out of them?
+
+**Answer**
+
+Log identifiers, status codes, and timings, and leave prompts, documents, and secrets out of the line. Support should find the request without reading customer content.
+
+[#openai]
+
+### 69. Which signals would you use to distinguish a capacity shortage from a dependency timeout storm?
+
+**Answer**
+
+A capacity shortage shows saturation: high CPU, full queues, or throttled scaling as load rises. A timeout storm shows errors to one dependency while local resources still have headroom.
+
+[#openai]
+
+### 70. How would you reconstruct an incident timeline when an emergency change happened outside the normal pipeline?
+
+**Answer**
+
+Pull deploy records, audit logs, and manual change tickets into one timeline by time and resource id. Mark the emergency change even though it bypassed the pipeline, and name who made it.
+
+[#openai]
+
+## Reliability and disaster recovery
+
+### 71. How would you translate a customer's recovery time and recovery point objectives into a backup design?
+
+**Answer**
+
+Set backup frequency from the recovery point objective and the restore path from the recovery time objective, including who may restore. A daily snapshot does not meet a five-minute data-loss target.
+
+[#amazon]
+
+### 72. What would you verify during a restore exercise beyond whether the database starts?
+
+**Answer**
+
+Restore into a clean environment and run a read, a write, and an application smoke test. Confirm the restored point, and confirm that secrets and network access work too.
+
+[#amazon]
+
+### 73. How would you decide between active-passive and active-active deployments for a stateful service?
+
+**Answer**
+
+Use active-passive when one writer must own the state and failover can take minutes. Use active-active only when conflicting writes are resolvable and the other region must serve immediately.
+
+[#amazon]
+
+### 74. How would you keep asynchronous writes from being lost or applied twice during failover?
+
+**Answer**
+
+Give every write a stable idempotency key, and have the new primary reconcile anything the old one acknowledged but did not replicate. Do not let both sides accept the same write during the handoff.
+
+[#amazon]
+
+### 75. What would you measure to confirm that cross-region replication is ready for a planned cutover?
+
+**Answer**
+
+Measure replication lag, the unreplicated backlog, and a target-region read that sees a recent write. Cut over only when lag stays inside the recovery point objective under production load.
+
+[#amazon]
+
+### 76. How would you choose timeout and retry budgets across multiple dependent services?
+
+**Answer**
+
+Give each hop a timeout inside the caller's remaining deadline, and retry only operations that are safe to repeat. The retries together must fit the user-facing budget.
+
+[#google]
+
+### 77. How would you keep a failed downstream service from exhausting the upstream connection pool?
+
+**Answer**
+
+Cap concurrent calls and fail fast when the downstream error rate is high, so callers release connections. A bulkhead beats a pool of workers stuck until timeout.
+
+[#google]
+
+### 78. How would you drain a queue safely when a release changes the message format?
+
+**Answer**
+
+Ship a consumer that understands both message formats, drain or rewrite the old messages, then remove the old parser. Do not delete the queue while old messages still need the previous code.
+
+[#google]
+
+### 79. How would you rehearse recovery from a zone outage during normal working hours?
+
+**Answer**
+
+Fail a non-production zone, or a prepared production slice, during the day when the owning team is present. Confirm traffic shifts, alerts fire, and the restore steps match the runbook.
+
+[#google]
+
+### 80. How would you restore a deleted infrastructure dependency when its name is referenced by several applications?
+
+**Answer**
+
+Restore the dependency with the same identity, or update every reference in one reviewed change. Search config, state, and DNS for the old name before you call the applications reattached.
+
+[#google]
+
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
 [#palantir]: ../20-company-specific/palantir/README.md
