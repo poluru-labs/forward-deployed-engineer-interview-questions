@@ -186,6 +186,170 @@ Keep the parsed output for a retry and do not mark the document indexed. Retry w
 
 [#scale-ai]
 
+## Chunking and document structure
+
+### 21. How would you choose chunk boundaries for policy documents with deeply nested headings?
+
+**Answer**
+
+Split on heading boundaries that keep a rule and its exceptions together. Do not use a fixed character cut that slices a clause or merges unrelated sections.
+
+[#microsoft]
+
+### 22. How would you tune chunk size and overlap using labeled customer queries?
+
+**Answer**
+
+Score a grid of sizes and overlaps on labeled queries, and keep the setting that retrieves the supporting passage most often. A framework default is not evidence.
+
+[#microsoft]
+
+### 23. How would you store a list or table so retrieval can recover an item along with its column or section context?
+
+**Answer**
+
+Store the cell or list item with its column name, row header, and section path. The model should see that context with the item, not an orphan number.
+
+[#microsoft]
+
+### 24. When would you retrieve a short child chunk and pass its parent section to the model?
+
+**Answer**
+
+Retrieve the short chunk for a precise match, and pass the parent when the answer depends on the surrounding rule. Use the parent when the child is only a heading, a row, or a sentence that cannot stand alone.
+
+[#microsoft]
+
+### 25. How would you keep important definitions available for chunks that reference them later in a document?
+
+**Answer**
+
+Attach the definition to later chunks that use the term, or retrieve the definition whenever the query uses it. A chunk that says "as defined above" is not usable by itself.
+
+[#microsoft]
+
+### 26. How would you detect whether overlap is causing near-identical chunks to crowd out diverse evidence?
+
+**Answer**
+
+Measure how often overlapping neighbors fill the top results for one query. If they crowd out a second source, reduce the overlap or diversify the list.
+
+[#databricks]
+
+### 27. How would you chunk source code while preserving signatures, comments, and useful file context?
+
+**Answer**
+
+Chunk by function or class, and keep the signature, nearby comments, and the file path with the chunk. A slice through the middle of a function matches tokens and still misses the name a caller needs.
+
+[#databricks]
+
+### 28. How would you index FAQs when standalone questions and full answers match different user phrasing?
+
+**Answer**
+
+Index the question and the answer as related units so a query can match either phrasing. Return the answer text even when the question string was what matched.
+
+[#databricks]
+
+### 29. How would you preserve meaningful chunk identifiers when a paragraph is inserted near the top of a document?
+
+**Answer**
+
+Identify chunks by stable section or content ids, not by their position from the start of the file. Inserting a paragraph should not rename later chunks and break citations.
+
+[#databricks]
+
+### 30. How would you test whether semantic chunking helped because of its boundaries or because its chunks were longer?
+
+**Answer**
+
+Compare semantic boundaries with a character window of the same average length. If the scores match, the gain was length, not the boundary.
+
+[#databricks]
+
+## Embeddings and vector indexing
+
+### 31. How would you choose an embedding model for queries written in one language and documents written in another?
+
+**Answer**
+
+Choose a model trained to place those languages in one space, and test it on real cross-lingual pairs. Do not assume a monolingual model will rank a translation it never aligned.
+
+[#google]
+
+### 32. How would you estimate vector index storage and query memory requirements as the corpus grows?
+
+**Answer**
+
+Estimate storage from document count, dimensions, bytes, and index overhead, and measure how much of the index must be resident for a query. Repeat the estimate as the corpus grows rather than quoting the raw vectors once.
+
+[#google]
+
+### 33. How would you select a similarity metric that fits the way an embedding model was trained?
+
+**Answer**
+
+Use the metric the model was trained with, usually cosine or dot product for normalized text embeddings. A different metric reorders neighbors even when the vectors are unchanged.
+
+[#google]
+
+### 34. How would you benchmark approximate nearest-neighbor retrieval against an exact-search baseline?
+
+**Answer**
+
+Compare recall of the true neighbors at the same k on held-out queries. Accept the approximate index only when the recall you lose is small against the latency you gain.
+
+[#google]
+
+### 35. How would you tune an approximate index to balance retrieval recall, latency, and memory?
+
+**Answer**
+
+Raise the search effort until recall meets the quality bar, then stop before latency or memory exceeds the budget. Store that setting with the index so a rebuild does not change it silently.
+
+[#google]
+
+### 36. How would you evaluate whether metadata filters reduce recall in an approximate index?
+
+**Answer**
+
+Run the same queries with and without the filter and see whether the correct document still appears. An approximate index can miss a neighbor once the filter removes the candidates it expected to search.
+
+[#databricks]
+
+### 37. How would you embed documents during a backfill without delaying new or updated documents?
+
+**Answer**
+
+Give new and updated documents a priority queue, and let the backfill use what remains. A fresh document should not wait behind a full historical scan.
+
+[#databricks]
+
+### 38. How would you migrate between embedding models whose outputs have different dimensions?
+
+**Answer**
+
+Rebuild with the new model, and do not mix two models' vectors in one space. Search the new index in shadow until its quality holds, then cut over.
+
+[#databricks]
+
+### 39. How would you decide between a shared vector index and separate indexes for large tenants?
+
+**Answer**
+
+Use a separate index when a tenant is large, has its own retention, or must be deleted and restored alone. Share an index with a tested tenant filter when tenants are small.
+
+[#databricks]
+
+### 40. How would you debug vector search that clusters documents by template instead of subject?
+
+**Answer**
+
+Inspect nearest neighbors for repeated headers, footers, and other boilerplate. Strip or down-weight the template so similarity follows the subject rather than the shared layout.
+
+[#databricks]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
