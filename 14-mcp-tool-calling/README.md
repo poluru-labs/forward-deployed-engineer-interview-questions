@@ -273,6 +273,258 @@ List the endpoint, protocol revisions, authentication method, DNS and TLS requir
 
 [#palantir]
 
+## Tool schemas and result contracts
+
+The wire contracts follow the [MCP tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
+
+### 31. What belongs in a good MCP tool input schema?
+
+**Answer**
+
+Define types, required fields, bounds, and enums where appropriate. Describe units, identifier formats, and which inputs are conditional.
+
+[#openai]
+
+### 32. How would you model an optional field that can intentionally be cleared?
+
+**Answer**
+
+Distinguish omitted from explicit null, and define the resulting behavior in the schema and tool description. Test both cases because update and create semantics may differ.
+
+[#openai]
+
+### 33. Why should an MCP server validate arguments after model-side validation?
+
+**Answer**
+
+The server is the enforcement point for all clients. Validate shape, business rules, resource permissions, and any current-state constraints before applying effects.
+
+[#openai]
+
+### 34. How would you design the output for a lookup used by another tool?
+
+**Answer**
+
+Return stable IDs and typed fields in `structuredContent`, with an explicit output schema where practical. Let the caller distinguish zero, one, and multiple matches.
+
+[#openai]
+
+### 35. What if a tool declares an output schema?
+
+**Answer**
+
+The server must emit conforming structured results and the client should validate them. Include a serialized text representation when supporting clients that use legacy text content.
+
+[#openai]
+
+### 36. What should a no-results response look like?
+
+**Answer**
+
+Return a successful result with an empty collection and any useful search metadata. Keep it distinct from permission denial, execution failure, or a partial page.
+
+[#databricks]
+
+### 37. How would you return a tool result that is too large for the model?
+
+**Answer**
+
+Return a bounded summary, record IDs or authorized resource references, and a cursor for pagination. Keep truncation explicit so the model can request missing details.
+
+[#databricks]
+
+### 38. How would you evolve a required field without breaking old clients?
+
+**Answer**
+
+Introduce a backward-compatible alternative or publish a versioned tool when semantics must change. Keep tests for both contracts through the deprecation period.
+
+[#databricks]
+
+### 39. How can a description improve tool selection?
+
+**Answer**
+
+Describe the operation's purpose, required context, and key side effects. Test near-neighbor prompts where another tool name sounds equally plausible.
+
+[#scale-ai]
+
+### 40. What authority do tool annotations carry?
+
+**Answer**
+
+Treat annotations as hints about behavior. Use trusted policy, authorization, and verified handler behavior when deciding whether a call can execute.
+
+[#databricks]
+
+## Authorization and tenant isolation
+
+For the HTTP authorization flow, see the [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
+
+### 41. How do authentication and authorization differ in an MCP integration?
+
+**Answer**
+
+Authentication identifies the caller. Authorization determines whether that caller may run the requested operation on the named resource at that time.
+
+[#palantir]
+
+### 42. How does an OAuth-protected MCP server validate a request?
+
+**Answer**
+
+Validate the bearer token according to its format, including expected issuer, expiration, intended resource, and scope. Apply the application's tenant and record-level policy after token validation.
+
+[#palantir]
+
+### 43. Why should a remote MCP server avoid forwarding its incoming access token to a downstream API?
+
+**Answer**
+
+The token was issued for the MCP server. Use a separate, appropriately scoped downstream credential or supported delegation flow for the downstream resource.
+
+[#palantir]
+
+### 44. Where should tenant identity come from?
+
+**Answer**
+
+Resolve it from trusted authenticated context and membership mappings. Treat model-provided tenant or resource identifiers as inputs requiring authorization checks.
+
+[#palantir]
+
+### 45. Why is an MCP session ID insufficient for authorization?
+
+**Answer**
+
+A session ID associates transport state with requests. Authenticate each request and verify that any session state belongs to the authenticated caller.
+
+[#palantir]
+
+### 46. How should a tool server deal with access revocation?
+
+**Answer**
+
+Recheck authorization when executing and invalidate permission-sensitive caches. Stop new operations for the revoked identity and reconcile any work already in progress.
+
+[#anthropic]
+
+### 47. What is the difference between an HTTP 401 and a 403 in this integration?
+
+**Answer**
+
+A 401 generally signals missing or invalid credentials. A 403 generally signals that the request is understood but lacks sufficient permission, and an OAuth scope challenge can describe what is needed.
+
+[#anthropic]
+
+### 48. How would you design discovery for tenants with different entitlements?
+
+**Answer**
+
+Publish an eligible catalog per caller or policy cohort, cache it with the relevant identity and policy version, and recheck authorization at each invocation.
+
+[#anthropic]
+
+### 49. How would you authenticate a local stdio integration?
+
+**Answer**
+
+Control launch through trusted configuration and use the host's approved local credential and process boundary. Keep credentials out of arguments, tool outputs, and stdout.
+
+[#anthropic]
+
+### 50. How should the server handle arbitrary downstream destinations in tool arguments?
+
+**Answer**
+
+Use approved destination identifiers mapped to server configuration where practical. Apply destination policy and authorized network egress restrictions before making requests.
+
+[#anthropic]
+
+## Execution, errors, and retries
+
+For protocol behavior, see [tool errors](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#error-handling), [cancellation](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation), and [progress](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/progress).
+
+### 51. How do JSON-RPC errors differ from tool execution errors?
+
+**Answer**
+
+Protocol errors cover issues such as malformed call requests or unknown tools. Tool execution failures can be returned as a tool result with `isError: true` and safe corrective feedback.
+
+[#databricks]
+
+### 52. When should a host retry a failed tool call?
+
+**Answer**
+
+Retry transient failures within a bounded deadline when the operation is safe to repeat. Correct invalid inputs first and reconcile uncertain writes before retrying.
+
+[#databricks]
+
+### 53. Why is a JSON-RPC request ID insufficient for business idempotency?
+
+**Answer**
+
+It correlates messages within a protocol interaction. Persist a separate caller- and operation-scoped key that survives reconnects and prevents duplicate effects.
+
+[#databricks]
+
+### 54. How would you handle a retry with the same idempotency key and a changed payload?
+
+**Answer**
+
+Reject it as a conflict. Store the original payload fingerprint and return the original outcome for exact replays.
+
+[#databricks]
+
+### 55. What can cancellation guarantee for a tool call?
+
+**Answer**
+
+A cancellation signal asks the peer to stop work where possible. It cannot roll back a committed side effect, so check the authoritative operation outcome.
+
+[#databricks]
+
+### 56. How would you show progress for a slow operation?
+
+**Answer**
+
+Use progress notifications when supported and requested, and keep progress separate from the final result. For durable jobs, return an operation ID that can be queried later.
+
+[#openai]
+
+### 57. When should a tool use an asynchronous job contract?
+
+**Answer**
+
+Use it when the work regularly exceeds reasonable request deadlines or needs durable recovery. Return a stable job ID, status states, and any supported cancellation behavior.
+
+[#openai]
+
+### 58. How should a tool represent partial success?
+
+**Answer**
+
+Report per-item outcomes with stable identifiers, state whether retries are safe, and preserve the successful items. Give the caller enough information to retry only unresolved items.
+
+[#openai]
+
+### 59. How would you avoid a thundering herd after an upstream outage?
+
+**Answer**
+
+Use bounded retries with jitter, honor retry guidance, and cap concurrency per dependency. Preserve capacity for unrelated tools and tenants.
+
+[#openai]
+
+### 60. How would you debug an operation that succeeded but returned a tool failure?
+
+**Answer**
+
+Correlate the invocation with the authoritative system and inspect response serialization and transport delivery. Correct the recorded state before allowing any retry.
+
+[#openai]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
