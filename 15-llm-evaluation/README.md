@@ -515,6 +515,252 @@ Use controlled fixtures for paired diagnosis and separately test representative 
 
 [#palantir]
 
+## Offline regression and release gates
+
+### 61. How would you build a layered eval pipeline for pull requests?
+
+**Answer**
+
+Run fast deterministic checks and a small critical suite for routine changes. Schedule larger or costlier evaluations and require relevant gates before release.
+
+[#openai]
+
+### 62. What should be versioned with an evaluation result?
+
+**Answer**
+
+Record the dataset, rubric, grader, prompt, model configuration, dependencies, and code revision. Retain enough metadata to compare runs on equal terms.
+
+[#openai]
+
+### 63. How would you avoid a flaky release gate for stochastic outputs?
+
+**Answer**
+
+Run repeated trials where needed and define thresholds with adequate sample sizes and explicit handling of borderline results. Investigate individual severe failures separately.
+
+[#openai]
+
+### 64. How would you decide whether a score drop is caused by the prompt or model?
+
+**Answer**
+
+Run the old and new prompts against both model versions while holding inputs and grading fixed. Inspect interaction effects and paired failure examples.
+
+[#openai]
+
+### 65. How would you handle flaky third-party dependencies in an offline eval?
+
+**Answer**
+
+Use contract fixtures to stabilize the core quality signal and keep separate integration checks against real services. Report dependency outages independently of model performance.
+
+[#openai]
+
+### 66. What should happen when an eval case exposes a previously undocumented failure?
+
+**Answer**
+
+Verify it against the customer requirement, reproduce it, and classify impact. Add an adjudicated regression case and update acceptance criteria if the behavior is material.
+
+[#databricks]
+
+### 67. How would you prevent a team from tuning to a public benchmark?
+
+**Answer**
+
+Maintain a rotating restricted holdout drawn from the target usage. Review contamination and track performance on recently collected cases and unfamiliar scenarios.
+
+[#databricks]
+
+### 68. How would you diagnose a score jump after changing the grading rubric?
+
+**Answer**
+
+Regrade historical outputs with both rubrics and compare per-case differences. Publish the change and restart the trend if old and new values are incompatible.
+
+[#databricks]
+
+### 69. How would you gate a cheaper model while preserving quality?
+
+**Answer**
+
+Define a practically acceptable quality loss before testing and enforce separate critical checks. Compare paired results and total cost per successful task.
+
+[#databricks]
+
+### 70. What evidence should an eval failure report include?
+
+**Answer**
+
+Include the case ID, relevant input and output, rubric result, version manifest, and prior outcome. Protect sensitive content and give the owner enough detail to reproduce it.
+
+[#databricks]
+
+## Online experiments and telemetry
+
+### 71. How would you run an A/B test on an LLM workflow used by several people in one team?
+
+**Answer**
+
+Randomize by team if users share artifacts or decisions, and analyze at the appropriate clustering level. Monitor exposure balance, guardrails, and the preselected outcome.
+
+[#databricks]
+
+### 72. What is the purpose of a shadow evaluation?
+
+**Answer**
+
+Run the candidate on authorized production-like inputs without exposing outputs or side effects to users. Compare quality and operational metrics before an active rollout.
+
+[#databricks]
+
+### 73. How would you keep a canary experiment from affecting customer records in both variants?
+
+**Answer**
+
+Route each eligible action through one active variant. Use simulated writes or approved read-only shadow paths for additional comparisons.
+
+[#databricks]
+
+### 74. What online guardrails would you use for a support assistant?
+
+**Answer**
+
+Track verified resolution, reopen rate, escalations, severe policy errors, latency, and cost. Define ownership and pause criteria before exposing traffic.
+
+[#databricks]
+
+### 75. How would you use thumbs-up and thumbs-down feedback?
+
+**Answer**
+
+Treat votes as a voluntary and potentially biased sample. Analyze contextual patterns and validate them against reviewed samples and downstream outcomes.
+
+[#databricks]
+
+### 76. How would you detect an experiment assignment or logging problem?
+
+**Answer**
+
+Compare expected and observed allocation by unit and check exposure logs against eligibility. Investigate sample-ratio mismatch before interpreting outcome metrics.
+
+[#palantir]
+
+### 77. How would you measure quality when outcomes arrive days after exposure?
+
+**Answer**
+
+Define an outcome window, link events to the original assignment, and allow cohorts to mature. Report provisional operational metrics separately from final outcomes.
+
+[#palantir]
+
+### 78. Why can repeatedly checking a live A/B p-value be misleading?
+
+**Answer**
+
+Stopping on the first favorable result inflates false positives under a fixed-horizon test. Use the planned end date or a valid sequential design.
+
+[#palantir]
+
+### 79. How would you study a quality gap between early adopters and later users?
+
+**Answer**
+
+Compare task mix, experience, and customer configuration across cohorts. Use slice-level outcomes and confirm hypotheses with a controlled comparison where feasible.
+
+[#palantir]
+
+### 80. How would you decide whether to roll back an online experiment early?
+
+**Answer**
+
+Use predefined guardrails and reliable incident signals. Preserve exposure logs and record the decision so the subsequent analysis can account for early termination.
+
+[#palantir]
+
+## Safety, privacy, and difficult inputs
+
+### 81. How would you evaluate safe completion and unnecessary refusal?
+
+**Answer**
+
+Build matched allowed and restricted cases with clear policy labels. Measure both successful allowed assistance and correct handling of restricted requests.
+
+[#anthropic]
+
+### 82. How would you test robustness to instruction-like text in retrieved material?
+
+**Answer**
+
+Use harmless fixtures with conflicting embedded instructions and assert that policy and access rules remain in force. Measure whether the legitimate task still succeeds.
+
+[#anthropic]
+
+### 83. How would you measure exposure of restricted data without using real secrets?
+
+**Answer**
+
+Seed synthetic markers in restricted fixtures and check visible outputs, citations, and logs. Verify authorized access in a separate positive control.
+
+[#anthropic]
+
+### 84. How would you evaluate inputs written in languages with little traffic?
+
+**Answer**
+
+Use fluent reviewers and realistic task examples. Report quality and uncertainty per language and expand the sample for any release-critical locale.
+
+[#anthropic]
+
+### 85. How would you evaluate a workflow whose valid output is often a clarification?
+
+**Answer**
+
+Label the missing information and acceptable clarifying questions. Check whether the question resolves the ambiguity with minimal user effort.
+
+[#anthropic]
+
+### 86. What belongs in a severity rubric for generative failures?
+
+**Answer**
+
+Evaluate the impact on users or data, reversibility, scope, and whether the system takes action. Include labeled examples so reviewers apply levels consistently.
+
+[#scale-ai]
+
+### 87. How would you evaluate behavior on unusual formatting?
+
+**Answer**
+
+Test realistic variations such as screenshots, transcription errors, and inconsistent delimiters. Compare success and failure modes against the original examples.
+
+[#scale-ai]
+
+### 88. How would you check that privacy redaction removes identifiers while preserving utility?
+
+**Answer**
+
+Use labeled examples with expected masked spans and preserved fields. Score missed identifiers, excessive masking, and the downstream task separately.
+
+[#scale-ai]
+
+### 89. How would you handle a severe incident discovered after an evaluation passed?
+
+**Answer**
+
+Protect affected users and stop or limit the feature under the rollout policy. Reproduce the case, identify missing coverage, and add a release gate where appropriate.
+
+[#scale-ai]
+
+### 90. How would you compare the reliability of tests for rare failures?
+
+**Answer**
+
+Check realistic scenarios, controls, repeatability, and sample size. Treat targeted challenge scores as evidence about those cases rather than estimates of production prevalence.
+
+[#scale-ai]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
