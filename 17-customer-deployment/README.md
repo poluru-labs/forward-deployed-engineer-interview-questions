@@ -105,6 +105,48 @@ Keep a versioned configuration schema, validate it before rollout, and maintain 
 
 [#scale-ai]
 
+## Data migration and integration
+
+### 11. How would you reconcile a data migration before switching the application to the new store?
+
+**Answer**
+
+Compare source and destination counts by partition, plus key totals, hashes where meaningful, and sampled records. Investigate discrepancies against explicit tolerances and agree who can approve any remaining differences.
+
+[#databricks]
+
+### 12. How would you keep a long backfill from disrupting the customer's live ingestion?
+
+**Answer**
+
+Run the backfill in bounded batches or isolated capacity. Checkpoint progress, keep writes idempotent, and monitor live ingestion lag. Pause or throttle the backfill when live processing crosses the agreed threshold.
+
+[#databricks]
+
+### 13. A customer sends inconsistent field formats. How would you handle them during onboarding?
+
+**Answer**
+
+Profile representative inputs and agree on normalization rules and a reject policy. Quarantine ambiguous records with actionable errors, report rejected proportions, and version the mapping so reimports produce a predictable result.
+
+[#scale-ai]
+
+### 14. How would you integrate a new system that delivers the same business event more than once?
+
+**Answer**
+
+Choose a stable business event identifier and make processing idempotent at the durable write boundary. Verify that retries after partial failure reuse the same identifier and produce one business effect.
+
+[#openai]
+
+### 15. How would you migrate a customer whose legacy application must remain available?
+
+**Answer**
+
+Take a consistent snapshot, catch up with changes, and compare old and new results during a controlled overlap. Set a final sync checkpoint and define which system is authoritative throughout cutover and rollback.
+
+[#palantir]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
