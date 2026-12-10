@@ -187,6 +187,72 @@ Run independent reads in parallel with a bounded pool. Serialize writes that upd
 
 Keep confirmed decisions, source IDs, and operation status in application state. Summarize exploratory conversation for the next turn, then reload authoritative facts before acting. Use long-session tests where the user corrects an earlier detail or changes the scope.
 
+## Evaluations, safety, and security
+
+### 21. What would go in the first acceptance eval for a Claude support assistant?
+
+**Answer**
+
+Build a set from approved samples covering common tasks, missing evidence, policy exceptions, and costly mistakes. Record the expected resolution, supporting sources, and whether the case requires escalation. Agree on baseline performance and which failures block release.
+
+[Anthropic’s guide to agent evaluations][evals]
+
+### 22. How would you grade a multi-step agent with several valid solution paths?
+
+**Answer**
+
+Check the end state and hard constraints, such as verified case status, permissions, and number of writes. Use the trace to diagnose how a run failed. Use a calibrated rubric for subjective qualities such as the usefulness of an escalation summary.
+
+[Anthropic’s guide to agent evaluations][evals]
+
+### 23. How would you determine whether a new model improved an existing deployment?
+
+**Answer**
+
+Replay both versions on the same pinned inputs and tool fixtures. Inspect paired differences by task type and risk level, including retries, latency, and cost per successful task. Require the release to meet agreed gates for critical failures before running a limited online comparison.
+
+### 24. How would you measure whether an LLM grader is trustworthy?
+
+**Answer**
+
+Have domain reviewers independently label a sample across task types and risk levels. Compare grader judgments with adjudicated labels, inspect disagreements, and check for length or ordering effects. Recalibrate whenever the rubric, model, or workload changes materially.
+
+### 25. How would you protect a Claude workflow from untrusted instructions in retrieved content?
+
+**Answer**
+
+Treat documents and tool responses as untrusted input and restrict tools to those required for the workflow. Enforce authorization and destination rules server side, require approval for sensitive effects, and run benign adversarial fixtures to verify that retrieved text cannot confer permissions.
+
+### 26. How would you stage a launch for an agent that can change customer records?
+
+**Answer**
+
+Start with recommendations and simulated effects, then move to a restricted cohort with approval-bound writes. Record the requested action, approved change, and actual result. Expand after reviewing live evidence against the agreed safety and quality gates, with a switch to suspend writes.
+
+### 27. When should the assistant escalate to a human?
+
+**Answer**
+
+Escalate when required evidence is missing, authoritative sources conflict, or the action falls outside delegated policy. Give the reviewer the relevant source excerpts, proposed action, and reason for escalation. Measure unnecessary escalations alongside missed ones.
+
+### 28. How would you verify that revoked access also disappears from RAG results?
+
+**Answer**
+
+Use a staging account to exercise retrieval, quotes, cached answers, and exports before and after revocation. Apply source permissions at query time and invalidate derived caches. Measure time to enforcement and deny results if permission state is unavailable.
+
+### 29. How would you investigate an agent that succeeds on the benchmark but fails for a live cohort?
+
+**Answer**
+
+Compare the cohort’s request types, data freshness, application version, identities, and tool errors with benchmark coverage. Replay a de-identified sample using the versions from the incident. Add representative cases to evaluation and keep incident cases for regression checks.
+
+### 30. How would you assess an AI pilot that saves time but adds expensive review work?
+
+**Answer**
+
+Measure the total labor per completed task, including review, rework, and escalation. Compare with the existing process for equivalent cases and account for quality or risk changes. Report the range and identify which task slices deliver net savings.
+
 [fde-role]: https://job-boards.greenhouse.io/anthropic/jobs/5302966008
 [ai-guidance]: https://www.anthropic.com/candidate-ai-guidance
 [onsite]: https://www.reddit.com/r/OfferEngineering/comments/1upc38m/anthropic_jun_2026_forward_deployed_engineerfde/
@@ -198,3 +264,4 @@ Keep confirmed decisions, source IDs, and operation status in application state.
 [mcp]: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
 [caching]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 [structured-outputs]: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+[evals]: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
