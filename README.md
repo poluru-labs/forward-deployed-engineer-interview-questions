@@ -29,7 +29,7 @@ Numbered folders run from role fundamentals through company-specific loops. Seve
 | [15-llm-evaluation](15-llm-evaluation/README.md) | LLM evaluation | Datasets, graders, release gates, 100 Q&A and cheatsheet |
 | [16-security-compliance](16-security-compliance/README.md) | Security and compliance | Identity, data handling, AI controls, 25 Q&A and cheatsheet |
 | [17-customer-deployment](17-customer-deployment/README.md) | Customer deployment | Readiness, cutover, handoff, 25 Q&A and cheatsheet |
-| [18-production-troubleshooting](18-production-troubleshooting/README.md) | Production troubleshooting | Incidents in someone else’s stack |
+| [18-production-troubleshooting](18-production-troubleshooting/README.md) | Production troubleshooting | Triage, traces, recovery, 25 Q&A and cheatsheet |
 | [19-behavioral-leadership](19-behavioral-leadership/README.md) | Behavioral and leadership | STAR, ownership, stakeholder work |
 | [20-company-specific](20-company-specific/README.md) | Company-specific | Palantir, OpenAI, Anthropic, Databricks, Scale AI, others |
 

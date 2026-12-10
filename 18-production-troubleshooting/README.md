@@ -2,7 +2,7 @@
 
 Incident and debugging questions: reading logs and traces, isolating a bad deploy, reproducing a customer-only failure, and communicating status while you fix it.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+These are 25 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
 
 ## Quick cheatsheet
 
@@ -21,6 +21,15 @@ These are original interview practice questions. Company hashtags are study labe
 
 **Operating habit:** mitigate first when the mitigation is reversible, and write down the evidence before you change a second thing.
 
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–5 | Triage and incident coordination |
+| 6–10 | Tracing and diagnosis |
+| 11–15 | Releases and asynchronous processing |
+| 16–20 | AI-specific failure modes |
+| 21–25 | Recovery and follow-through |
 ## Triage and incident coordination
 
 ### 1. What would you do in the first 15 minutes of a customer production incident?
@@ -188,6 +197,54 @@ Break spend down by feature, model, tokens per request, and retries. Look for la
 Compare deployed schema versions, credentials, role scopes, endpoints, timeouts, and representative request arguments. Reproduce with an approved minimally scoped fixture and inspect the tool response independently of the assistant.
 
 [#anthropic]
+
+## Recovery and follow-through
+
+### 21. How would you verify recovery after an incident that delayed customer work?
+
+**Answer**
+
+Confirm new work completes, measure remaining backlog, and reconcile delayed or retried items with downstream records. Use customer-facing checks to verify that the expected outputs are visible and correct.
+
+[#scale-ai]
+
+### 22. How would you write a postmortem for an incident with several contributing factors?
+
+**Answer**
+
+Build a timeline from evidence and identify the conditions that enabled the failure, delayed detection, or complicated recovery. Give each corrective action an owner, due date, and a way to verify it.
+
+[#palantir]
+
+### 23. An alert stayed quiet during a data outage. How would you improve detection?
+
+**Answer**
+
+Identify which user outcome failed and which upstream metric stayed healthy. Add an end-to-end signal such as freshness or completeness, validate it against historical evidence, and test delivery to the responsible on-call team.
+
+[#databricks]
+
+### 24. How would you prepare a temporary mitigation for removal?
+
+**Answer**
+
+Record the original failure condition, the mitigation's side effects, and the permanent fix's acceptance checks. Assign an owner and expiry, then remove it in stages while watching the original symptom.
+
+[#openai]
+
+### 25. How would you turn a customer-reported incident into a reliable regression check?
+
+**Answer**
+
+Extract a minimal, de-identified fixture that preserves the triggering conditions. Run it through the normal production path in a test environment, assert the expected customer outcome, and verify that the check fails with the previous behavior.
+
+[#scale-ai]
+
+## How to practice
+
+1. Start from impact and one request id before you name a subsystem.
+2. Say which single change you would make first, and what evidence would make you undo it.
+3. Pair this set with [cloud and DevOps](../10-cloud-devops/README.md), [RAG architecture](../12-rag-architecture/README.md), and [LLM evaluation](../15-llm-evaluation/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
