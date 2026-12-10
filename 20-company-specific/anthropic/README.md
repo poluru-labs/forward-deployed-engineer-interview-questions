@@ -253,6 +253,70 @@ Compare the cohort’s request types, data freshness, application version, ident
 
 Measure the total labor per completed task, including review, rework, and escalation. Compare with the existing process for equivalent cases and account for quality or risk changes. Report the range and identify which task slices deliver net savings.
 
+## Enterprise deployment and troubleshooting
+
+### 31. Design a Claude assistant that answers policy questions with citations from approved documents.
+
+**Answer**
+
+Index documents with versions, section metadata, and access rules. Retrieve relevant passages for each caller and return citations that resolve to those passages. Abstain when approved evidence is missing or conflicting. Test source recall, citation support, and access isolation independently.
+
+### 32. How would you scope a Claude pilot when customer security has not approved production data?
+
+**Answer**
+
+Use representative synthetic or explicitly approved data to test the workflow and operator experience. Document where production data would flow, which controls need approval, and which quality conclusions require real samples. Put approval and representative evaluation on the release plan.
+
+### 33. How would you choose a Claude platform or cloud deployment path for a customer?
+
+**Answer**
+
+Compare approved regions, network access, identity, data handling, model and feature availability, and operational ownership for the exact platform. Turn hard requirements into acceptance checks. Test the required tool and evaluation paths before committing to a design.
+
+### 34. How would you handle rate limiting in a multi-tenant Claude application?
+
+**Answer**
+
+Budget concurrency and tokens per tenant so one surge cannot starve the rest. Respect `retry-after` when present, use bounded retries for transient throttling, and separate interactive and batch traffic. Surface quota or spend-cap conditions that require intervention.
+
+[Claude API rate limits][rate-limits] and [API errors][api-errors]
+
+### 35. A feature’s p95 latency doubles after you add tools. How do you find the bottleneck?
+
+**Answer**
+
+Split the request into queue wait, model turns, and tool spans. Compare slow and fast traces from equivalent workloads, including tool round trips and result size. Test smaller responses or parallel independent reads where the traces support them. Recheck task quality and p95 together.
+
+### 36. How would you choose a Claude model for a high-volume document pipeline?
+
+**Answer**
+
+Benchmark candidates on a fixed set of ordinary and difficult documents. Compare validated field accuracy, review rate, end-to-end latency, and cost per accepted document. If two tiers serve different cases well, test routing and include the cost and errors from escalations.
+
+### 37. A case-update tool times out after submitting a change. What should the application do?
+
+**Answer**
+
+Treat the outcome as unknown. Query by operation ID or check the authoritative record before retrying. Keep the same idempotency key if the backend supports it. If the outcome cannot be verified safely, send the case to an operator with the evidence gathered.
+
+### 38. How would you roll back a prompt and tool-schema release in a customer environment?
+
+**Answer**
+
+Version prompts, schemas, and tool implementations together. Deploy compatible readers or keep the previous execution path available while old work drains. Revert routing for affected cohorts, reconcile any operations that already committed, and verify recovery on completed customer workflows.
+
+### 39. What would you capture in production traces for a Claude deployment?
+
+**Answer**
+
+Record correlation and provider request IDs, release versions, token usage, per-tool timings, and redacted outcomes. Keep raw content behind customer-approved access and retention controls. Verify operators can distinguish retrieval, model, and tool failures from these signals.
+
+### 40. What should a customer demonstrate before you hand off the deployment?
+
+**Answer**
+
+Ask the customer’s on-call engineer to diagnose a test alert, disable a risky operation, and roll back a release using the runbook. Confirm ownership of credentials, evaluation data, deployment approvals, and escalation. Assign remaining gaps to named owners.
+
 [fde-role]: https://job-boards.greenhouse.io/anthropic/jobs/5302966008
 [ai-guidance]: https://www.anthropic.com/candidate-ai-guidance
 [onsite]: https://www.reddit.com/r/OfferEngineering/comments/1upc38m/anthropic_jun_2026_forward_deployed_engineerfde/
@@ -265,3 +329,5 @@ Measure the total labor per completed task, including review, rework, and escala
 [caching]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 [structured-outputs]: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
 [evals]: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+[rate-limits]: https://platform.claude.com/docs/en/api/rate-limits
+[api-errors]: https://platform.claude.com/docs/en/api/errors
