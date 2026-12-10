@@ -147,6 +147,48 @@ Inventory external dependencies with their owners and required destinations. Val
 
 [#anthropic]
 
+## Auditability and assurance
+
+### 16. What should an audit event for a sensitive action capture?
+
+**Answer**
+
+Capture the actor, tenant, target, action, timestamp, outcome, and request correlation ID. Record delegated identities and the relevant policy or approval reference when applicable. Restrict write and read access to audit records.
+
+[#palantir]
+
+### 17. How would you show that a control actually operated during a review period?
+
+**Answer**
+
+Agree on the control objective, population, and review period. Provide repeatable evidence such as policy versions, review records, and sampled events. Explain any gaps or exceptions and identify their owners.
+
+[#openai]
+
+### 18. A customer asks for an exception to a security control. What belongs in the decision record?
+
+**Answer**
+
+Document the affected scope, business need, risks, compensating controls, accountable approver, and expiration date. Set a review before expiry and record how the exception will be removed.
+
+[#scale-ai]
+
+### 19. How would you grant vendor support temporary access to a production workspace?
+
+**Answer**
+
+Use approved, time-limited access tied to a support case, scoped to the minimum diagnostic resources. Record the sponsor and activity, and confirm that access expires and any approved data handling obligations are completed.
+
+[#databricks]
+
+### 20. How would you verify deprovisioning across an enterprise integration?
+
+**Answer**
+
+Disable a test user at the authoritative source and check the application, connected tools, active sessions, API tokens, and cached permissions. Measure the delay for each path and assign owners for gaps.
+
+[#palantir]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
