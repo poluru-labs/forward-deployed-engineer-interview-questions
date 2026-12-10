@@ -2,7 +2,7 @@
 
 Access control, data residency, audit logs, secrets, SSO, and the compliance constraints that shape what you can deploy for an enterprise customer.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+These are 25 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
 
 ## Quick cheatsheet
 
@@ -21,6 +21,15 @@ These are original interview practice questions. Company hashtags are study labe
 
 **Operating habit:** every new permission has an owner, an expiry or a review, and a test that the wrong caller is denied.
 
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–5 | Identity and authorization |
+| 6–10 | Tenant isolation and data handling |
+| 11–15 | Secrets and infrastructure |
+| 16–20 | Auditability and assurance |
+| 21–25 | AI application security and response |
 ## Identity and authorization
 
 ### 1. How would you give a new enterprise deployment least-privilege access?
@@ -188,6 +197,54 @@ Use approved, time-limited access tied to a support case, scoped to the minimum 
 Disable a test user at the authoritative source and check the application, connected tools, active sessions, API tokens, and cached permissions. Measure the delay for each path and assign owners for gaps.
 
 [#palantir]
+
+## AI application security and response
+
+### 21. How would you protect an assistant from unsafe instructions in retrieved documents?
+
+**Answer**
+
+Treat retrieved content as untrusted data. Apply permission checks and parameter validation outside the model, limit available tools, and require approval for consequential actions. Test with benign adversarial fixtures that exercise those boundaries.
+
+[#openai]
+
+### 22. How would you secure a RAG index when source document permissions change?
+
+**Answer**
+
+Attach source authorization metadata to indexed records and enforce it at retrieval time. Update or invalidate affected records and caches after permission changes, and deny access when the system cannot determine whether a user is authorized.
+
+[#anthropic]
+
+### 23. How would you make potentially sensitive model outputs safer to display or export?
+
+**Answer**
+
+Apply destination-specific policies, use deterministic checks for known sensitive fields, and route uncertain cases to review when warranted. Verify that downloads, API responses, and rendered views all enforce the same access rules.
+
+[#anthropic]
+
+### 24. How would you respond if a tool may have exposed a customer record to the wrong user?
+
+**Answer**
+
+Restrict the affected path, preserve relevant logs with controlled access, and trace the scope by tenant, identity, and operation. Coordinate notifications through the incident process and verify the corrected authorization behavior before restoring access.
+
+[#openai]
+
+### 25. How would you threat-model a document workflow before a customer pilot?
+
+**Answer**
+
+Map data, identities, permissions, and trust boundaries from upload through review and export. Prioritize scenarios by impact and likelihood, assign controls and owners, and turn the most serious risks into release checks.
+
+[#scale-ai]
+
+## How to practice
+
+1. For each control, name the allowed caller, the denied caller, and the log line that proves which one ran.
+2. Walk one record from upload to export and mark every place a permission can go stale.
+3. Pair this set with [customer deployment](../17-customer-deployment/README.md), [MCP and tool calling](../14-mcp-tool-calling/README.md), and [cloud and DevOps](../10-cloud-devops/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
