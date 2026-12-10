@@ -147,6 +147,48 @@ Take a consistent snapshot, catch up with changes, and compare old and new resul
 
 [#palantir]
 
+## Cutover and rollback
+
+### 16. What belongs in a cutover runbook?
+
+**Answer**
+
+List preflight checks, execution steps, owners, estimated durations, verification criteria, and communication checkpoints. Include the last safe rollback point and the person authorized to call it.
+
+[#palantir]
+
+### 17. How would you stage the rollout of an agent that can update customer records?
+
+**Answer**
+
+Begin with tool writes disabled or capture proposed changes for review. Enable narrowly scoped writes for an approved cohort, audit every change, and expand only after meeting agreed accuracy and safety checks.
+
+[#anthropic]
+
+### 18. What would you do when the canary's response time rises but the error rate stays flat?
+
+**Answer**
+
+Compare the canary with control traffic by request type and examine dependency timings and queueing. Pause expansion while the cause is unknown. Revert if latency breaches the agreed release guardrail.
+
+[#openai]
+
+### 19. How do you plan rollback after a migration that changes stored data?
+
+**Answer**
+
+Use backward-compatible changes where practical and identify the first incompatible write. Rehearse restore or reconciliation before reaching that point. Set a time limit for rollback and document how the team will recover after it.
+
+[#databricks]
+
+### 20. What would make you postpone go-live during a scheduled customer change window?
+
+**Answer**
+
+Use predefined decision gates such as incomplete reconciliation, a critical smoke-test failure, or insufficient time for a safe rollback. Document the evidence and coordinate the next window with the authorized release owner.
+
+[#scale-ai]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
