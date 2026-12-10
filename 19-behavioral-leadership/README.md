@@ -107,6 +107,90 @@ Use an example with concrete cases where reviewers disagreed. Explain how you id
 
 [#scale-ai]
 
+## Delivery and ownership
+
+### 11. Tell me about a deployment that slipped and how you handled it.
+
+**Answer**
+
+Describe the original plan and the first signal that the date was at risk. Explain when you communicated the change, what scope or sequencing options you offered, and the planning practice you changed afterward.
+
+[#palantir]
+
+### 12. Tell me about a time you shipped with an acknowledged limitation.
+
+**Answer**
+
+Explain the value of releasing, the limitation's impact, and who accepted the trade-off. Describe the guardrails and monitoring you put in place and what happened when users encountered the limitation.
+
+[#openai]
+
+### 13. Tell me about a project you inherited with unclear ownership.
+
+**Answer**
+
+Describe the work that lacked an owner and how it affected delivery. Explain how you assigned responsibilities with stakeholders, made the handoff visible, and checked that the new owners could act independently.
+
+[#databricks]
+
+### 14. Tell me about a time you had to choose which customer issue to address first.
+
+**Answer**
+
+Compare the actual impact, urgency, and available workarounds. Explain the priority decision you made, how you communicated waiting time to the other customers or teams, and when you revisited the queue.
+
+[#scale-ai]
+
+### 15. Tell me about a time you stopped or narrowed a rollout because the evidence was weak.
+
+**Answer**
+
+Describe the acceptance criterion at risk and the evidence available at the time. Explain the smaller step you supported, what evidence would allow expansion, and how the decision affected the launch.
+
+[#anthropic]
+
+## Incidents, mistakes, and trust
+
+### 16. Tell me about a time your change contributed to a production incident.
+
+**Answer**
+
+Name your decision or change and the observed impact. Describe your role in mitigation and communication, then explain the specific control you changed and how you verified it.
+
+[#openai]
+
+### 17. Tell me about a time you delivered bad news to a customer before you understood the cause.
+
+**Answer**
+
+Share what you knew, how you acknowledged uncertainty, and what you committed to investigate by the next update. Describe the customer's response and how you maintained follow-through after the immediate issue.
+
+[#palantir]
+
+### 18. Tell me about a time you were confident in a diagnosis and later changed your mind.
+
+**Answer**
+
+Describe the evidence behind your first hypothesis and the observation that contradicted it. Explain how you redirected the investigation, told the people relying on the original diagnosis, and reduced the chance of repeating the error.
+
+[#databricks]
+
+### 19. Tell me about a time a customer lost confidence in your team's output.
+
+**Answer**
+
+Explain the specific failure that damaged trust and what you heard from the customer. Describe an observable change in the release or review process, then show how you tracked whether confidence and outcomes improved.
+
+[#scale-ai]
+
+### 20. Tell me about a time you escalated a concern under deadline pressure.
+
+**Answer**
+
+Describe the possible impact, why the team needed a decision, and what you had already investigated. Explain who took the decision, what options you provided, and how you acted once they decided.
+
+[#anthropic]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
