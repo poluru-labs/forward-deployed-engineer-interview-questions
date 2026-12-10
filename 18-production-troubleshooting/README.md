@@ -105,6 +105,48 @@ Check whether affected routes share workers, connections, or queues. Compare uti
 
 [#anthropic]
 
+## Releases and asynchronous processing
+
+### 11. An incident begins shortly after a deployment. How would you test whether the deployment caused it?
+
+**Answer**
+
+Compare healthy and affected cohorts by build and configuration version. Check the first failures against the rollout timeline. Pause expansion and, if safe, compare symptoms after reverting a small cohort or disabling the relevant flag.
+
+[#palantir]
+
+### 12. How would you investigate a growing queue backlog?
+
+**Answer**
+
+Compare arrival rate, completion rate, age of the oldest message, and retry volume. Find whether particular partitions or payload types dominate. Address the limiting stage and monitor time to drain alongside live arrivals.
+
+[#databricks]
+
+### 13. A job reports success but its output is missing. Where would you look?
+
+**Answer**
+
+Trace the attempt through staging, commit, publication, and downstream visibility using its correlation ID. Check for partial writes, status updates emitted before commit, and consumers reading a stale location or manifest.
+
+[#scale-ai]
+
+### 14. What would you do if clients keep retrying an overloaded endpoint?
+
+**Answer**
+
+Reduce retry amplification with retry budgets, backoff with jitter, and appropriate retry hints. Protect critical traffic through admission control and monitor user-visible success, request volume, and downstream saturation during recovery.
+
+[#openai]
+
+### 15. How would you replay work after a consumer outage without duplicating business effects?
+
+**Answer**
+
+Identify the last durable checkpoint and verify deduplication or idempotency at the output boundary. Replay a bounded range first, compare expected with actual effects, and throttle further replay to protect live work.
+
+[#databricks]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
