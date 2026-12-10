@@ -105,6 +105,48 @@ Use structured logs with an explicit field allowlist. Record correlation IDs, ti
 
 [#openai]
 
+## Secrets and infrastructure
+
+### 11. How would you rotate a credential used by several production services?
+
+**Answer**
+
+Inventory consumers and establish how each refreshes credentials. Roll out the new credential, verify every consumer has switched, then revoke the old one. Use an overlap window when supported and track failures during the change.
+
+[#palantir]
+
+### 12. How should a pipeline authenticate to cloud storage?
+
+**Answer**
+
+Use a dedicated workload identity with short-lived credentials scoped to the required operations and storage paths. Separate environments and validate both the successful access path and denied access outside the pipeline's scope.
+
+[#databricks]
+
+### 13. How would you scope a temporary link for downloading customer data?
+
+**Answer**
+
+Limit it to the intended object and operation with a short expiry. Authorize the recipient before issuance, track issuance and access, and use an authenticated download flow if the link must be individually revocable.
+
+[#scale-ai]
+
+### 14. How would you design emergency administrative access?
+
+**Answer**
+
+Limit eligibility and require time-bound elevation with strong authentication. Record who requested and used access and what they changed. Test the mechanism periodically and review use after the emergency.
+
+[#palantir]
+
+### 15. A customer asks for network egress to be restricted. How would you approach the change?
+
+**Answer**
+
+Inventory external dependencies with their owners and required destinations. Validate the allowlist in a representative environment and monitor blocked traffic during rollout. Review exceptions with the customer and assign each one an owner.
+
+[#anthropic]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
