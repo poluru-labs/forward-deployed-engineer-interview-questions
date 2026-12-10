@@ -115,9 +115,86 @@ GROUP BY customer_id
 
 SQL was reported at an FDE onsite. This query is an original exercise. [FDE onsite recap][onsite]
 
+## Claude API, agents, and MCP
+
+### 11. What happens when Claude returns `tool_use` for a client-side tool?
+
+**Answer**
+
+Keep the assistant message with its tool requests. Execute authorized client tool calls and put a matching `tool_result` block for every call at the start of the next user message. Match results with `tool_use_id` and return a structured error for rejected or failed calls before asking Claude to continue.
+
+[Claude tool-call handling][tool-calls]
+
+### 12. How would you decide between a fixed Claude workflow and an agent?
+
+**Answer**
+
+Use a fixed sequence for tasks with known steps, such as extracting fields and placing exceptions in a review queue. Test an agent when the next step depends on intermediate evidence. Require measurable improvement in task completion that justifies the extra cost, latency, and failure modes.
+
+[Anthropic’s agent design guide][agents]
+
+### 13. How would you design an MCP server for a customer’s incident knowledge base?
+
+**Answer**
+
+Expose bounded search and fetch tools with source identifiers, pagination, and predictable result shapes. Authenticate each caller, authorize at the document layer, and constrain returned fields. Test empty results, revoked access, and upstream timeouts before connecting it to the assistant.
+
+### 14. When does an existing MCP server make sense for a Claude integration?
+
+**Answer**
+
+Choose MCP when a customer already has a maintained connector or needs the tools to work across multiple hosts. A direct client tool is a reasonable fit for one small integration with application-specific authorization or state. Compare operating ownership and identity propagation for both.
+
+[Claude MCP connector documentation][mcp]
+
+### 15. When would you introduce a sub-agent?
+
+**Answer**
+
+Use one for a bounded task with an independent context or tool set, such as researching separate policy collections. Give it access only to its assigned sources and have it return structured evidence. Benchmark it against a single-agent baseline to see whether the gain outweighs extra calls and coordination.
+
+### 16. What would you package as an Agent Skill for a customer’s case-review workflow?
+
+**Answer**
+
+Package the repeatable review procedure, examples of admissible evidence, and the expected output format. Version it with a small case suite. Keep authoritative policies in their source system and enforce access and approvals in the application so updates to the skill cannot grant permissions.
+
+### 17. How would you use Claude prompt caching in a multi-tenant application?
+
+**Answer**
+
+Place stable instructions and tool definitions in a reusable prefix and put variable request data later. Measure cache reads, cache creation, and end-to-end cost under realistic traffic. Check the selected platform’s cache isolation and make sure any customer-specific context only reaches authorized requests.
+
+[Claude prompt caching documentation][caching]
+
+### 18. How would you distinguish valid structured output from a correct business result?
+
+**Answer**
+
+Check the shape with the supported schema mechanism and handle incomplete or refused responses. Then enforce business rules in application code. An invoice can match its schema and still have totals that do not reconcile or refer to the wrong vendor.
+
+[Claude structured outputs documentation][structured-outputs]
+
+### 19. How would you prevent concurrent tool calls from corrupting a business workflow?
+
+**Answer**
+
+Run independent reads in parallel with a bounded pool. Serialize writes that update the same record, or require an expected version and reject stale changes. Tie retries to durable operation IDs and test a timeout after a write commits.
+
+### 20. How would you preserve important facts when a long Claude session needs compaction?
+
+**Answer**
+
+Keep confirmed decisions, source IDs, and operation status in application state. Summarize exploratory conversation for the next turn, then reload authoritative facts before acting. Use long-session tests where the user corrects an earlier detail or changes the scope.
+
 [fde-role]: https://job-boards.greenhouse.io/anthropic/jobs/5302966008
 [ai-guidance]: https://www.anthropic.com/candidate-ai-guidance
 [onsite]: https://www.reddit.com/r/OfferEngineering/comments/1upc38m/anthropic_jun_2026_forward_deployed_engineerfde/
 [axios]: https://www.axios.com/2026/08/24/scoop-anthropic-candidates-face-blunt-money-question
 [glassdoor]: https://www.glassdoor.co.in/Interview/Anthropic-Interview-E8109027-RVW103221295.htm
 [invitation]: https://www.reddit.com/r/Anthropic/comments/1wy1bd7/agent_coding_interview/
+[tool-calls]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+[agents]: https://www.anthropic.com/research/building-effective-agents
+[mcp]: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
+[caching]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+[structured-outputs]: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
