@@ -147,6 +147,48 @@ Identify the last durable checkpoint and verify deduplication or idempotency at 
 
 [#databricks]
 
+## AI-specific failure modes
+
+### 16. An assistant's answers degrade after a model or prompt update. How would you isolate the regression?
+
+**Answer**
+
+Replay affected cases using pinned old and new versions, keeping inputs and retrieval context fixed when testing generation. Change one component at a time and compare against a human-checked rubric before rolling out a fix.
+
+[#openai]
+
+### 17. An agent repeatedly calls the same tool without progressing. What would you inspect?
+
+**Answer**
+
+Follow the trace for repeated arguments, state transitions, and tool results. Check how errors and success are surfaced. Enforce iteration and time budgets, and add a regression case covering the stuck path.
+
+[#anthropic]
+
+### 18. A RAG system starts returning stale citations. How would you find the stale layer?
+
+**Answer**
+
+Compare the source version, ingestion checkpoint, indexed record, and cached retrieval response for an affected document. Verify that changes and deletions propagate through each layer and retest with formerly stale citations.
+
+[#databricks]
+
+### 19. Model API costs spike while request volume stays stable. How would you investigate?
+
+**Answer**
+
+Break spend down by feature, model, tokens per request, and retries. Look for larger context, longer outputs, repeated tool calls, or cache changes. Verify the suspected driver on representative requests before applying limits.
+
+[#openai]
+
+### 20. A tool call works in staging and fails in production. How would you compare the environments?
+
+**Answer**
+
+Compare deployed schema versions, credentials, role scopes, endpoints, timeouts, and representative request arguments. Reproduce with an approved minimally scoped fixture and inspect the tool response independently of the assistant.
+
+[#anthropic]
+
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
 [#openai]: ../20-company-specific/openai/README.md
