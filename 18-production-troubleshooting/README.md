@@ -1,3 +1,112 @@
 # Production troubleshooting
 
 Incident and debugging questions: reading logs and traces, isolating a bad deploy, reproducing a customer-only failure, and communicating status while you fix it.
+
+These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+
+## Quick cheatsheet
+
+| Topic | Remember |
+| --- | --- |
+| First minutes | Name the user impact, an incident lead, the next customer update, and the fastest reversible mitigation. |
+| Slices | A healthy average can hide one tenant, region, or version. Start from a few request ids. |
+| Updates | Say what you know, what is still a hypothesis, and when you will speak again. |
+| Coordination | Keep one timeline. Give each team a hypothesis. Route production changes through the lead. |
+| Traces | Follow one slow request across hops, and separate the customer's network from your service. |
+| Releases | Compare the failure with the deploy. Roll back when the evidence points at the release and the rollback is safe. |
+| Queues | The age of the oldest message matters more than a calm CPU graph. |
+| AI failures | Freeze the prompt, model, and index version. Separate a retrieval miss from a generation change. |
+| Cost | Stable request volume and a higher bill means larger prompts, more tool calls, or retries. |
+| Follow-through | Recovery includes the customer's delayed work. A quiet alert needs a new signal. Remove a temporary mitigation on purpose. |
+
+**Operating habit:** mitigate first when the mitigation is reversible, and write down the evidence before you change a second thing.
+
+## Triage and incident coordination
+
+### 1. What would you do in the first 15 minutes of a customer production incident?
+
+**Answer**
+
+Confirm the user-visible impact, declare severity, and establish an incident lead and a timeline. Assign someone to investigate and someone to update the customer. Choose the fastest reversible mitigation supported by the evidence.
+
+[#palantir]
+
+### 2. Dashboards show healthy averages while a customer reports failures. What would you inspect first?
+
+**Answer**
+
+Obtain a few request IDs and compare the affected tenant, region, workflow, and release version with working traffic. Inspect errors and tail latency for the affected slice and add targeted monitoring if the aggregate missed it.
+
+[#openai]
+
+### 3. How would you explain an incident when the cause is still uncertain?
+
+**Answer**
+
+State the observed impact, affected scope, what the team is doing, and when the next update will arrive. Label hypotheses as unconfirmed and avoid promising a recovery time the team cannot support.
+
+[#anthropic]
+
+### 4. Two teams are debugging the same failure in parallel. How would you coordinate them?
+
+**Answer**
+
+Keep one incident timeline and assign each team a distinct hypothesis or component to investigate. Record evidence and owners in the shared channel, and route production changes through the incident lead.
+
+[#scale-ai]
+
+### 5. How do you decide whether to repair in place or fail over?
+
+**Answer**
+
+Compare expected recovery time, data freshness, failover health, and the risk of losing or duplicating writes. Before switching, confirm fencing and ownership of writes, then check how the team will return to the primary.
+
+[#databricks]
+
+## Tracing and diagnosis
+
+### 6. An API request slows down intermittently. How would you narrow down the source?
+
+**Answer**
+
+Select slow and normal traces for the same request class. Compare wall-clock time along the critical path across queueing, application work, and downstream calls. Use timestamps and dependency metrics to confirm where the extra time is spent.
+
+[#openai]
+
+### 7. How would you diagnose a failure that occurs only inside one customer network?
+
+**Answer**
+
+Run approved checks from the failing runtime and compare against a healthy one. Start with name resolution, proxy settings, TLS trust, and identity. Change one variable at a time and record how the result changes.
+
+[#palantir]
+
+### 8. A query became slow after data volume doubled. What would you check?
+
+**Answer**
+
+Compare execution plans and inspect scan volume, partition pruning, skew, and spill. Check whether statistics are current, then test the smallest targeted change on representative data and measure its effect.
+
+[#databricks]
+
+### 9. What would you do when a service restarts repeatedly with no clear application error?
+
+**Answer**
+
+Check the previous container's exit reason, health probes, memory limits, and deployment events. Correlate restart timing with resource or dependency changes, and collect evidence before changing probe or resource settings.
+
+[#scale-ai]
+
+### 10. One dependency times out, and requests to other endpoints also slow down. How would you investigate?
+
+**Answer**
+
+Check whether affected routes share workers, connections, or queues. Compare utilization and retry volume during the slowdown, then safely isolate or shed work for the failing dependency and verify recovery of the other routes.
+
+[#anthropic]
+
+[#anthropic]: ../20-company-specific/anthropic/README.md
+[#databricks]: ../20-company-specific/databricks/README.md
+[#openai]: ../20-company-specific/openai/README.md
+[#palantir]: ../20-company-specific/palantir/README.md
+[#scale-ai]: ../20-company-specific/scale-ai/README.md
