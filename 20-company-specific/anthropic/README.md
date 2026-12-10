@@ -317,6 +317,70 @@ Record correlation and provider request IDs, release versions, token usage, per-
 
 Ask the customer’s on-call engineer to diagnose a test alert, disable a risky operation, and roll back a release using the runbook. Confirm ownership of credentials, evaluation data, deployment approvals, and escalation. Assign remaining gaps to named owners.
 
+## Customer judgment and leadership
+
+### 41. How would you present a production project to an Anthropic interview panel?
+
+**Answer**
+
+Begin with the user workflow, baseline, and stakes. Draw the key system boundary, explain a decision you owned and the alternative you considered, and report an outcome you measured. Include a real failure or limitation and what you changed afterward.
+
+A project presentation appears in one public FDE onsite recap. [FDE onsite recap][onsite]
+
+### 42. How would you pick a first use case when a customer asks to deploy Claude across five departments?
+
+**Answer**
+
+Compare candidate tasks on user value, data readiness, consequences of failure, and time to measure success. Pick a bounded workflow with a committed owner and a clear baseline. Agree on the evidence that would justify extending it to a second department.
+
+### 43. A sponsor asks to remove review to meet a deadline. What would you say?
+
+**Answer**
+
+Describe the exact effect the review prevents and show a representative failing case. Propose an on-time release with a narrower cohort or smaller set of actions. State the evidence and approval needed to expand, and escalate unresolved risk through the release owner.
+
+### 44. How would you tell a customer that their requested fine-tune is premature?
+
+**Answer**
+
+Ask which failures they expect it to solve and reproduce those cases. If the problem is missing or outdated facts, compare improved retrieval or source data with the current baseline first. Revisit tuning when a well-defined behavior still fails with the right context and enough examples are available.
+
+### 45. How would you report a field problem to Anthropic’s Product and Engineering teams?
+
+**Answer**
+
+Send a minimal reproducible example, the application and model versions, expected and actual behavior, and measured customer impact. Describe the workaround and whether other deployments show the same failure. Remove customer-identifying data unless sharing it has been approved.
+
+### 46. How would you turn a one-customer integration into a pattern other teams can use?
+
+**Answer**
+
+Identify the repeated operations and define a stable interface that can accommodate different identities and data sources. Keep customer policy in configuration owned by the customer. Validate reuse with a second deployment and measure which implementation work it saved.
+
+### 47. Tell me about a time your deployment plan changed after discovering a hidden dependency.
+
+**Answer**
+
+Use a real example. Explain how you surfaced the dependency, what delivery risk it created, and which options you presented. Describe the change you proposed, how stakeholders agreed to it, and how you made that kind of dependency visible earlier on later projects.
+
+### 48. A pilot meets technical quality goals, but adoption remains low. How would you respond?
+
+**Answer**
+
+Observe users doing the real work and map where they abandon the assistant. Compare time to a usable result and required context switches against their existing process. Test the smallest integration or workflow improvement and measure repeat usage and completed tasks.
+
+### 49. How would you deliver difficult news after a failed Claude rollout?
+
+**Answer**
+
+Lead with affected workflows and the current mitigation. Explain what the team knows, what it is checking, and when the next update will arrive. After recovery, share how you verified data and outputs and what will change before the next rollout.
+
+### 50. What would you do in the first month of a new Anthropic customer engagement?
+
+**Answer**
+
+Meet the sponsor, operators, and security owners. Observe the workflow, establish a baseline, and agree on one candidate use case and its risk boundaries. Build a thin end-to-end slice with customer engineers, review it on representative cases, and leave the next decision and its evidence with named owners.
+
 [fde-role]: https://job-boards.greenhouse.io/anthropic/jobs/5302966008
 [ai-guidance]: https://www.anthropic.com/candidate-ai-guidance
 [onsite]: https://www.reddit.com/r/OfferEngineering/comments/1upc38m/anthropic_jun_2026_forward_deployed_engineerfde/
