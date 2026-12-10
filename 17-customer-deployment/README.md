@@ -2,7 +2,7 @@
 
 Taking a working build into a customer environment: networking, identity, data access, cutover, training, and the handoff back to the customer's team.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+These are 25 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
 
 ## Quick cheatsheet
 
@@ -21,6 +21,15 @@ These are original interview practice questions. Company hashtags are study labe
 
 **Operating habit:** do not announce a go-live date until the rollback and the smoke test have both been run in the target environment.
 
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–5 | Discovery and readiness |
+| 6–10 | Connectivity, access, and installation |
+| 11–15 | Data migration and integration |
+| 16–20 | Cutover and rollback |
+| 21–25 | Adoption and operational handoff |
 ## Discovery and readiness
 
 ### 1. What would you confirm before agreeing to a customer go-live date?
@@ -188,6 +197,54 @@ Use backward-compatible changes where practical and identify the first incompati
 Use predefined decision gates such as incomplete reconciliation, a critical smoke-test failure, or insufficient time for a safe rollback. Document the evidence and coordinate the next window with the authorized release owner.
 
 [#scale-ai]
+
+## Adoption and operational handoff
+
+### 21. How would you train a customer team on a new review workflow?
+
+**Answer**
+
+Use representative cases, including uncertain cases and escalation paths. Let reviewers practice, check their decisions against the agreed rubric, and update training based on consistent points of confusion.
+
+[#scale-ai]
+
+### 22. What should be true before the customer takes ownership of a deployment?
+
+**Answer**
+
+Give operators access to dashboards, runbooks, escalation channels, and release procedures. Have them perform a recovery or rollback drill and assign owners and due dates for remaining gaps.
+
+[#palantir]
+
+### 23. How would you tell whether pilot users are getting value from an AI feature?
+
+**Answer**
+
+Track task completion, time saved, quality, and correction rates against a baseline for comparable work. Segment by user and workflow, then follow up on cases where usage or outcomes depart from expectations.
+
+[#openai]
+
+### 24. How would you set up feedback for the first weeks of a deployment?
+
+**Answer**
+
+Provide a clear channel with a case ID, workflow context, and severity guidance. Define who triages feedback, how sensitive context is handled, and how contributors learn when their reports are resolved.
+
+[#anthropic]
+
+### 25. How would you prepare the customer for volume growth after handoff?
+
+**Answer**
+
+Share measured capacity and cost per workload, along with the assumptions behind both. Set alerts for demand, quota, and backlog trends. Agree who approves capacity changes and how the team will test them.
+
+[#databricks]
+
+## How to practice
+
+1. Before you name a date, list the access, data, and approval items that can move it.
+2. Describe the smoke test, the rollback, and the person who decides to continue.
+3. Pair this set with [security and compliance](../16-security-compliance/README.md), [production troubleshooting](../18-production-troubleshooting/README.md), and [customer discovery](../02-customer-discovery/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
