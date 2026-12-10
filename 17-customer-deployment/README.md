@@ -1,3 +1,112 @@
 # Customer deployment
 
 Taking a working build into a customer environment: networking, identity, data access, cutover, training, and the handoff back to the customer's team.
+
+These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+
+## Quick cheatsheet
+
+| Topic | Remember |
+| --- | --- |
+| Date | Name the dependencies, the owners, and which misses move the date or cut the scope. |
+| First milestone | One cohort, one workflow, a quality bar, and a rule for expanding. |
+| Hosting | Compare the data boundary, the network, upgrades, and who answers an incident. |
+| Install | Prove private connectivity, repeat the install with restricted internet, and smoke-test with synthetic data. |
+| Records | Match people and records to the identity system before you import them. |
+| Migration | Reconcile counts and samples before cutover. Keep a backfill off the live path. Make duplicate events safe. |
+| Cutover | Write entry checks, a decision owner, and a rollback that still understands the new data. |
+| Agent writes | Start in shadow or read-only, then a small cohort. Require approval before record changes. |
+| Adoption | Train the people who do the work. Measure whether the outcome changed, not only whether users logged in. |
+| Handoff | The customer can upgrade, roll back, and reach someone. The first weeks of feedback have an owner. |
+
+**Operating habit:** do not announce a go-live date until the rollback and the smoke test have both been run in the target environment.
+
+## Discovery and readiness
+
+### 1. What would you confirm before agreeing to a customer go-live date?
+
+**Answer**
+
+Identify critical dependencies, owners, and lead times for access, environments, networking, testing, and approvals. Set a readiness checkpoint and agree which prerequisites can move the date or reduce launch scope.
+
+[#palantir]
+
+### 2. How would you define the first deployment milestone for an AI workflow?
+
+**Answer**
+
+Choose one user group and one end-to-end workflow with representative inputs. Agree on a quality threshold, safeguards, and how users will report issues. Make expansion conditional on evidence from that first cohort.
+
+[#openai]
+
+### 3. How would you choose between a managed deployment and a customer-hosted deployment?
+
+**Answer**
+
+Compare data boundaries, network requirements, upgrade ownership, incident response, and operational effort. Turn each hard requirement into an acceptance check and document who will own the additional work under each option.
+
+[#anthropic]
+
+### 4. How would you identify production dependencies missing from a staging environment?
+
+**Answer**
+
+Compare dependency inventories for both environments, including identity claims, network rules, data schemas, capacity, and operational ownership. Exercise high-risk differences with scoped synthetic or approved data before cutover.
+
+[#databricks]
+
+### 5. What belongs in a pilot acceptance agreement?
+
+**Answer**
+
+Define the workflow, cohort, data set, exit metrics, evaluation window, and who signs off. Record exclusions, user support arrangements, and the conditions for extending or stopping the pilot.
+
+[#scale-ai]
+
+## Connectivity, access, and installation
+
+### 6. How would you validate connectivity inside a customer network?
+
+**Answer**
+
+Test from the deployment runtime using an approved synthetic request. Check DNS, routing, TLS, and authenticated access to each required service. Record the successful source, destination, and configuration so the customer can repeat the test.
+
+[#palantir]
+
+### 7. How would you deliver a repeatable installation in an environment with restricted internet access?
+
+**Answer**
+
+Package versioned artifacts and dependencies for the approved transfer path. Verify signatures or checksums and rehearse installation, upgrade, and rollback in a comparable environment. Document which steps require the customer's operators.
+
+[#anthropic]
+
+### 8. How would you verify identities before importing customer data?
+
+**Answer**
+
+Test the production workload's authentication and access on a small approved sample. Confirm the role and storage scope, then verify that the destination and retention settings match the deployment plan before enabling the full import.
+
+[#databricks]
+
+### 9. How would you run a production smoke test before opening access to users?
+
+**Answer**
+
+Use a synthetic account with the same role as the launch cohort. Execute the critical workflow and verify the output, latency, permissions, and telemetry. Remove reversible test artifacts and record evidence for the release decision.
+
+[#openai]
+
+### 10. How would you manage customer-specific settings across environments?
+
+**Answer**
+
+Keep a versioned configuration schema, validate it before rollout, and maintain environment-specific values separately. Inject secrets through the approved store and record the effective non-secret configuration in the release evidence.
+
+[#scale-ai]
+
+[#anthropic]: ../20-company-specific/anthropic/README.md
+[#databricks]: ../20-company-specific/databricks/README.md
+[#openai]: ../20-company-specific/openai/README.md
+[#palantir]: ../20-company-specific/palantir/README.md
+[#scale-ai]: ../20-company-specific/scale-ai/README.md
