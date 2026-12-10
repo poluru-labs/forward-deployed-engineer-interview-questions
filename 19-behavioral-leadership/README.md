@@ -2,7 +2,7 @@
 
 Stories interviewers use to test judgment: conflicting stakeholders, a deployment that slipped, pushing back on a bad requirement, and influencing without formal authority.
 
-These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+These are 25 original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
 
 Use the answer outlines to structure examples from your own experience. Describe the situation briefly, make your contribution clear, and share the outcome you can substantiate.
 
@@ -23,6 +23,15 @@ Use the answer outlines to structure examples from your own experience. Describe
 
 **Practice habit:** if you cannot point to your own action and a result, the story is still a team summary.
 
+## Study map
+
+| Questions | Focus |
+| --- | --- |
+| 1–5 | Discovery and customer judgment |
+| 6–10 | Influence and disagreement |
+| 11–15 | Delivery and ownership |
+| 16–20 | Incidents, mistakes, and trust |
+| 21–25 | Team leadership and improvement |
 ## Discovery and customer judgment
 
 ### 1. Tell me about a time the customer's first request differed from what users needed.
@@ -190,6 +199,54 @@ Explain the specific failure that damaged trust and what you heard from the cust
 Describe the possible impact, why the team needed a decision, and what you had already investigated. Explain who took the decision, what options you provided, and how you acted once they decided.
 
 [#anthropic]
+
+## Team leadership and improvement
+
+### 21. Tell me about a customer-specific solution you turned into something other teams could use.
+
+**Answer**
+
+Describe the recurring need, which pieces you generalized, and which settings remained customer-owned. Explain how another team tried the solution and what feedback shaped the next version.
+
+[#palantir]
+
+### 22. Tell me about a time you coached someone through an unfamiliar production problem.
+
+**Answer**
+
+Explain how you set up a safe investigation and helped them form and test hypotheses. Describe what they did independently, what feedback you gave, and how you saw their confidence or performance change.
+
+[#openai]
+
+### 23. Tell me about a time you reduced reliance on a single expert.
+
+**Answer**
+
+Identify the recurring task or decision that depended on one person. Describe how you transferred ownership through pairing, documentation, or drills and how you verified the team could complete it without that expert.
+
+[#databricks]
+
+### 24. Tell me about a time you improved a process based on a small pilot.
+
+**Answer**
+
+Explain the bottleneck, the change you tested, and how you compared results with the prior process. Describe the failure cases you observed and how those cases influenced expansion.
+
+[#scale-ai]
+
+### 25. Tell me about a time you changed how your team made decisions after a difficult project.
+
+**Answer**
+
+Describe where decisions or assumptions went unrecorded and how that affected delivery. Explain the practice you introduced and share evidence from later work that it helped the team make or revisit a decision.
+
+[#anthropic]
+
+## How to practice
+
+1. Answer aloud in under two minutes. Lead with what you did, then the result.
+2. Replace any story where you cannot separate your action from the team's.
+3. Pair this set with [FDE fundamentals](../01-fde-fundamentals/README.md), [customer discovery](../02-customer-discovery/README.md), and [customer deployment](../17-customer-deployment/README.md).
 
 [#anthropic]: ../20-company-specific/anthropic/README.md
 [#databricks]: ../20-company-specific/databricks/README.md
