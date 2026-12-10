@@ -1,3 +1,112 @@
 # Security and compliance
 
 Access control, data residency, audit logs, secrets, SSO, and the compliance constraints that shape what you can deploy for an enterprise customer.
+
+These are original interview practice questions. Company hashtags are study labels that link to the company-specific guides. They are not verified interview questions.
+
+## Quick cheatsheet
+
+| Topic | Remember |
+| --- | --- |
+| Least privilege | Name the actions, resources, and principals. Give each workload its own identity, then prove an allowed call and a denied call. |
+| People and SSO | Map jobs to roles, time-bound contractor access, and test how fast a group removal ends a session. |
+| Service access | Enforce the caller's permissions before a powerful service account runs the query. Record both identities. |
+| Tenant data | Check region, deletion across stores, and what telemetry is allowed to contain. |
+| Secrets | Rotate with an overlap. Prefer workload identity to a stored key. Scope download links and break-glass access. |
+| Egress | Deny by default, allow named destinations, and log what leaves. |
+| Audit | Record who, what, which tenant, and the result. Show that the control operated during the review period. |
+| Exceptions | Write the risk, the expiry, the approver, and the compensating control. |
+| AI boundaries | Treat retrieved text as data. Enforce document permissions at retrieval. Approve consequential tool actions. |
+| Exposure | Contain the path, preserve logs, trace tenant and identity, and verify the fix before you reopen access. |
+
+**Operating habit:** every new permission has an owner, an expiry or a review, and a test that the wrong caller is denied.
+
+## Identity and authorization
+
+### 1. How would you give a new enterprise deployment least-privilege access?
+
+**Answer**
+
+List the actions, resources, and principals each workflow needs. Give each workload its own narrowly scoped identity. In staging, verify the intended action succeeds and unrelated actions fail.
+
+[#palantir]
+
+### 2. How would you model access for employees, contractors, and customer administrators?
+
+**Answer**
+
+Map job functions to roles and use attributes such as tenant or project to limit scope. Give contractors time-bound access, keep administrative roles separate, and define who approves and reviews each assignment.
+
+[#palantir]
+
+### 3. A customer uses single sign-on. How do you keep group access accurate?
+
+**Answer**
+
+Map authoritative identity-provider groups to application roles and assign an owner to each mapping. Use provisioning events where supported, reconcile group membership regularly, and test how quickly removals affect sessions and tokens.
+
+[#databricks]
+
+### 4. An analytics app accesses customer data through a powerful service account. How would you preserve user-level restrictions?
+
+**Answer**
+
+Enforce the caller's tenant and resource permissions at a trusted layer before each query. Prefer delegated credentials or data-layer policies where available, and keep the authenticated user and effective service identity in the audit record.
+
+[#databricks]
+
+### 5. How would you authorize an agent to act on a user's behalf?
+
+**Answer**
+
+Carry the verified caller identity into the tool authorization layer and evaluate the specific action and resource at execution time. Require explicit approval for high-impact actions and bind it to the user, operation, arguments, and expiry.
+
+[#anthropic]
+
+## Tenant isolation and data handling
+
+### 6. How would you verify tenant isolation in a shared application?
+
+**Answer**
+
+Create fixtures for two tenants and test through the same APIs and workers used in production. Cover direct reads, search, exports, and background jobs. Confirm every data access path derives tenant scope from authenticated context.
+
+[#palantir]
+
+### 7. A customer requires data to remain in one region. What would you check?
+
+**Answer**
+
+Draw the data flow for ingestion, inference, storage, backups, telemetry, and support access. Validate where each component processes and stores data, including third-party services and failover, and record any handling the customer must review.
+
+[#openai]
+
+### 8. How would you honor a deletion request when data exists in several systems?
+
+**Answer**
+
+Use lineage to find primary records, replicas, indexes, exports, and backups. Track deletion or expiration for each copy, define how restores respect prior deletions, and verify completion against the agreed retention policy.
+
+[#databricks]
+
+### 9. How would you share examples with a labeling vendor while minimizing exposure?
+
+**Answer**
+
+Agree on permitted fields, access scope, retention, and return or deletion procedures. Replace direct identifiers where possible, check whether free text still identifies people, and share through an auditable channel with scoped access.
+
+[#scale-ai]
+
+### 10. How would you keep sensitive customer content out of application telemetry?
+
+**Answer**
+
+Use structured logs with an explicit field allowlist. Record correlation IDs, timings, and outcomes, and make any approved content sampling scoped and short-lived. Test the logging path with representative sensitive test fixtures.
+
+[#openai]
+
+[#anthropic]: ../20-company-specific/anthropic/README.md
+[#databricks]: ../20-company-specific/databricks/README.md
+[#openai]: ../20-company-specific/openai/README.md
+[#palantir]: ../20-company-specific/palantir/README.md
+[#scale-ai]: ../20-company-specific/scale-ai/README.md
