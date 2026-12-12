@@ -51,8 +51,41 @@ Describe one real integration, its inputs and outputs, the execution path, and h
 
 [Aced OpenAI FDE phone-screen report][aced-phone] and [Aced FDE interview guide][aced-guide]
 
+### 5. Which programming languages do you prefer for building customer solutions?
+
+**Answer**
+
+Name the language you work in most fluently and explain why with a real project. For example, use Python for a service with data and eval tooling and TypeScript for a customer UI with shared API types. Discuss how you would adapt to the customer’s stack and support model.
+
+[Forward Deployed Software Engineer recruiter-screen account][recruiter]
+
+### 6. Design semantic product search that ChatGPT can query over an Amazon product catalog.
+
+**Answer**
+
+Assume an approved catalog feed. Normalize product IDs, attributes, and availability, then offer a bounded search interface backed by lexical and semantic retrieval. Apply explicit constraints such as price and size as filters. Return stable IDs, links, and matched attributes, and evaluate exact lookups, vague discovery, stale listings, and empty results.
+
+[Aced OpenAI FDE take-home report][aced-search]
+
+### 7. How should product-search specificity change with the shopper’s intent?
+
+**Answer**
+
+For an exact model or part number, give priority to identifier and lexical matches. For broad discovery, use semantic retrieval to surface relevant options. Treat a stated budget or required compatibility as a hard constraint, and ask a short follow-up when the missing detail would materially change the result.
+
+[Aced OpenAI FDE take-home report][aced-search]
+
+### 8. In your product-search walkthrough, how would you defend one design decision?
+
+**Answer**
+
+Choose one decision with visible consequences. For instance, explain why you combine lexical and semantic candidates: exact product IDs favor lexical matching, while vague descriptions benefit from semantic similarity. Show the difference on a few representative queries and describe when you would simplify the design.
+
+[Aced OpenAI FDE take-home report][aced-search]
+
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
 [aced-phone]: https://www.aced.io/experiences/openai-forward-deployed-engineer-interview-9a21ff
+[aced-search]: https://www.aced.io/experiences/openai-forward-deployed-engineer-interview-0b9c09
 [aced-guide]: https://www.aced.io/guides/openai-forward-deployed-engineer-interview
