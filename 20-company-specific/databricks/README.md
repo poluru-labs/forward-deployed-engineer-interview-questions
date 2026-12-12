@@ -357,6 +357,32 @@ Pull core logic into testable modules, declare dependencies and tasks, and param
 
 [Databricks Declarative Automation Bundles][bundles]
 
+### 44. A customer’s morning data refresh misses its deadline. How would you recover and communicate?
+
+**Answer**
+
+Find the last successful dataset version and check whether the delay starts at source arrival, scheduling, compute, or processing. Give users the affected reports, last trustworthy refresh time, and the next update. Recover from a known checkpoint and reconcile the final outputs before clearing the incident.
+
+### 45. How would you reduce the cost of a customer workload without breaking its SLA?
+
+**Answer**
+
+Attribute usage to the job or warehouse and measure cost per successful unit of work. Inspect idle time, retries, scans, and skew. Test a change such as better pruning or revised compute sizing on a comparable workload, then verify both the cost and delivery-time distributions.
+
+[Databricks billable usage system table][billing]
+
+### 46. How would you handle an intermittent write failure after a customer deployment?
+
+**Answer**
+
+Correlate failures with release versions, identities, and concurrent writers. Inspect transaction history and verify whether the write actually committed before offering a retry. Reproduce the failure condition using approved staging data, then test that the fix preserves idempotency during partial failure.
+
+### 47. How would you run a parallel cutover from the customer’s legacy job?
+
+**Answer**
+
+Define the system of record for each cutover phase. Run equivalent inputs through both pipelines and reconcile at the business grain, including late data and deletions. Agree on the go-live threshold, the latest safe rollback point, and who decides. Verify downstream consumers after routing changes.
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -378,3 +404,4 @@ Pull core logic into testable modules, declare dependencies and tasks, and param
 [genie]: https://docs.databricks.com/aws/en/genie/
 [app-auth]: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
 [bundles]: https://docs.databricks.com/aws/en/dev-tools/bundles
+[billing]: https://docs.databricks.com/aws/en/admin/system-tables/billing
