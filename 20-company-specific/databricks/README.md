@@ -260,6 +260,31 @@ Choose a source sequence boundary and define which path owns each record around 
 **Answer**
 
 A matching record on the left is repeated for every match on the right. Measure cardinality at the expected reporting grain and find the actual one-to-many relationship. Aggregate the right side to the needed grain or resolve which dimension version applies before joining. Verify totals before and after.
+
+## Applied ML, GenAI, and serving
+
+### 31. How would you avoid point-in-time leakage when building features on Databricks?
+
+**Answer**
+
+Give each training example a prediction timestamp and use only feature values available by then. Join on entity key with point-in-time logic, including any source arrival delay. Test a record with a future feature update and confirm the historical training row keeps the earlier value.
+
+[Databricks point-in-time feature joins][point-in-time]
+
+### 32. What would you log in MLflow before a customer signs off on a model?
+
+**Answer**
+
+Record the data version, features, code and environment versions, parameters, and evaluation cohort definitions. Add slice metrics, the decision threshold, and the model artifact. Make sure another engineer can trace a production version to the exact approved evidence.
+
+### 33. How would you design a retrieval-augmented generation system over customer policy documents?
+
+**Answer**
+
+Maintain versioned chunks and metadata in Delta, then index through Databricks AI Search where it fits the environment. Apply document entitlements at retrieval and test them with identities from different user groups. Return resolvable source citations and measure retrieval recall, answer support, and index freshness separately.
+
+[Databricks AI Search indexes][ai-search]
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -274,3 +299,5 @@ A matching record on the left is repeated for every match on the right. Measure 
 [query-profile]: https://docs.databricks.com/aws/en/sql/user/queries/query-profile
 [clustering]: https://docs.databricks.com/aws/en/tables/clustering
 [checkpoints]: https://docs.databricks.com/aws/en/structured-streaming/checkpoints
+[point-in-time]: https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series
+[ai-search]: https://docs.databricks.com/aws/en/ai-search/create-ai-search
