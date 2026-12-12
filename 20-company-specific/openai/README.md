@@ -179,6 +179,28 @@ Use managed retrieval when the workflow fits its indexing and search behavior an
 
 [OpenAI File Search guide][file-search]
 
+### 18. How would you handle two internal policy sources that give different answers?
+
+**Answer**
+
+Retrieve version and ownership metadata with each passage. Prefer the authoritative source that applies to the user’s jurisdiction and date. If two applicable sources conflict, show the conflict with citations and send the case to the policy owner or a reviewer.
+
+### 19. How would you use prompt caching to improve latency and cost?
+
+**Answer**
+
+Keep stable instructions and tool definitions in a shared leading prefix, with request-specific data later. Check cached-token usage, latency, and cost with a representative request mix. Measure again after prompt or tool-definition changes so an apparent improvement survives real traffic.
+
+[OpenAI prompt caching guide][caching]
+
+### 20. When would you use the Batch API for document extraction?
+
+**Answer**
+
+Group independent, deferrable extraction requests when the available completion window fits the customer’s deadline. Assign stable request IDs, validate each result, and retry only failed items. Use an interactive path for work that needs immediate results or user feedback.
+
+[OpenAI Batch API guide][batch]
+
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
@@ -188,3 +210,5 @@ Use managed retrieval when the workflow fits its indexing and search behavior an
 [function-calling]: https://developers.openai.com/api/docs/guides/function-calling
 [structured]: https://developers.openai.com/api/docs/guides/structured-outputs
 [file-search]: https://developers.openai.com/api/docs/guides/tools-file-search
+[caching]: https://developers.openai.com/api/docs/guides/prompt-caching
+[batch]: https://developers.openai.com/api/docs/guides/batch
