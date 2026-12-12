@@ -307,6 +307,35 @@ Apply per-tenant concurrency and token budgets, reserve capacity for interactive
 
 Treat the result as unknown and look up the operation ID or authoritative record. If the service supports idempotency, retry with the same durable key after checking state. If the outcome remains uncertain and a retry could repeat a write, send the case to an operator.
 
+### 37. How would you design the UI for an assistant that streams results and proposes actions?
+
+**Answer**
+
+Show draft progress and distinguish it from verified results. Render a preview of the exact operation before enabling confirmation, and keep actions disabled while required state is incomplete. Handle cancellation, disconnects, and errors explicitly, using the backend’s operation status after reconnecting.
+
+### 38. How would you release a prompt and tool change together?
+
+**Answer**
+
+Version and test the model configuration, prompt, schema, and tool implementation as a unit. Make compatibility explicit for in-flight requests. Canary the new version with rollback thresholds and keep the previous configuration deployable. Reconcile actions that committed before rollback.
+
+### 39. What telemetry would you use to diagnose a customer-only failure?
+
+**Answer**
+
+Capture request, tenant, and deployment identifiers, dependency timings, model and tool versions, and redacted outcome codes. Compare the affected identity and network path with a working cohort. Use approved fixtures to replay the minimum case while keeping raw requests out of shared logs.
+
+### 40. How would you keep an assistant available when its model provider is degraded?
+
+**Answer**
+
+Isolate interactive capacity from batch traffic and stop retries once the deadline expires. Preserve drafts and offer a manual path or an approved fallback that meets the same data and access requirements. Keep write actions paused if their outcome cannot be confirmed.
+
+### 41. How would you prevent a new index build from disrupting live answers?
+
+**Answer**
+
+Build and validate the new index alongside the active version. Compare retrieval quality, permission checks, and freshness, then switch a small cohort while retaining the prior index. Reconcile writes or deletions near cutover and verify rollback before removing the old version.
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
