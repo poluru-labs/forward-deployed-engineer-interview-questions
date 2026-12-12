@@ -43,6 +43,30 @@ Pick a project with a clear starting problem and a result you can substantiate. 
 
 [Aced FDE candidate report][aced-b]
 
+### 4. Given a case study, which metrics would you look at first?
+
+**Answer**
+
+Identify the decision the metrics should inform and define the unit of analysis, time window, and baseline. For a delivery-delay example, start with late-delivery rate and p90 delay by region and carrier. Check coverage and volume so small or incomplete segments do not dominate the conclusions. The delivery example illustrates the method.
+
+[Aced FDE online assessment report][aced-b]
+
+### 5. How do you decide which trade-offs to prioritize?
+
+**Answer**
+
+Ask which outcome matters most and which constraints are fixed. Compare options on measurable effects such as freshness, cost, or operator effort. For a reversible decision, run a bounded trial. For a change that affects durable data, bring migration and rollback evidence to the person who owns the decision.
+
+[Aced FDE technical interview report][aced-b]
+
+### 6. How would you use city traffic data to improve travel times?
+
+**Answer**
+
+Ask whether the city wants to help a control center intervene or help travelers reroute. For the control center, pilot one corridor. Check coverage and freshness of sensor feeds, aggregate speeds by segment and time, and build an operator view with incident context. Compare p90 travel time and spillover onto nearby roads against matched periods or corridors.
+
+[Aced FDE decomposition interview report][aced-a]
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
