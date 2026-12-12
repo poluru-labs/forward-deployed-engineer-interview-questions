@@ -83,6 +83,75 @@ Choose one decision with visible consequences. For instance, explain why you com
 
 [Aced OpenAI FDE take-home report][aced-search]
 
+### 9. What is the most complex project you led end to end?
+
+**Answer**
+
+Open with the user outcome and the hardest constraint. Walk through the backend request path, data ownership, and failure boundaries, then name the code and decisions you owned. Explain how you rolled it out, what happened in production, and who operated it after handoff.
+
+[Aced OpenAI FDE phone-screen report][aced-phone]
+
+### 10. How did you evaluate the system you built, and which results did you actually measure?
+
+**Answer**
+
+Name the baseline, evaluation data, and acceptance criteria. Give an example of a recorded failure and how it affected your release decision. Separate measured results, such as task completion on a fixed case set, from informal observations and explain how you would collect stronger evidence.
+
+[Candidate-reported project follow-up summarized by Aced][aced-guide]
+
+### 11. How would your existing design hold up if usage increased sharply?
+
+**Answer**
+
+Give the current load and trace where the first bottleneck would appear, such as provider quota, database connections, or the queue. Describe how you would confirm it with a load test and choose the first change. Explain what users would see if capacity ran short.
+
+[Candidate-reported project follow-up summarized by Aced][aced-guide]
+
+## Practice based on reported interview formats
+
+### 12. Given a stream of distinct shipments, how would you calculate each carrier’s on-time delivery rate?
+
+**Answer**
+
+Define the denominator as completed deliveries with a promised deadline and count deliveries at or before that deadline as on time. Keep one pair of counters per carrier, then divide when the stream ends. This takes O(n) time and O(c) space for n rows and c carriers. If input can contain duplicates, clarify where deduplication occurs and how it changes memory use.
+
+This Python example assumes comparable timestamps. It omits carriers that have no eligible deliveries.
+
+```python
+from collections import Counter
+
+
+def on_time_rates(shipments):
+    totals = Counter()
+    on_time = Counter()
+
+    for carrier, promised_at, delivered_at in shipments:
+        if promised_at is None or delivered_at is None:
+            continue
+        totals[carrier] += 1
+        if delivered_at <= promised_at:
+            on_time[carrier] += 1
+
+    return {carrier: on_time[carrier] / count for carrier, count in totals.items()}
+```
+
+An FDE candidate described a live coding exercise involving delivery rates and complexity follow-ups. This shipment exercise is original. [Aced OpenAI FDE coding-screen report][aced-search]
+
+### 13. How would you prove a take-home retrieval app is ready for a live walkthrough?
+
+**Answer**
+
+Use a documented build with reproducible sample data and exercise the deployed app as a user. Demo an exact match, a broad query, and a case with no trustworthy result. Prepare one result that explains a design trade-off and identify what you would instrument in production.
+
+An FDE candidate reported delivering a working search app and discussing it live. [Aced OpenAI FDE take-home report][aced-search]
+
+### 14. How would you run the first ten minutes of a solution-design interview for a vague support-automation request?
+
+**Answer**
+
+Ask the interviewer to name the operator, target workflow, and most costly mistakes. Baseline handle time and resolution quality, then agree on a narrow first version such as drafting a reply with review. Restate the inputs, exclusions, and acceptance criteria before drawing the architecture.
+
+This is an original scenario for the open-ended customer design format described by Aced. [Aced FDE solution-design guide][aced-guide]
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
