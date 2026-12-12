@@ -332,6 +332,31 @@ Start with one business domain, approved tables, metric definitions, and example
 **Answer**
 
 Give the execution service a narrow tool set and check the end user’s allowed resources and actions server side. Require confirmation for consequential writes and tie approval to the exact proposed change. Log the actor, operation, and outcome, and test safe behavior when permission or approval is missing.
+
+## Customer deployment and ownership
+
+### 41. A customer asks you to put an operations dashboard on Databricks in four weeks. What do you scope first?
+
+**Answer**
+
+Identify the operator’s decision, the freshness it needs, and the source owner. Trace one metric through a thin end-to-end build with representative data. Agree to acceptance criteria for accuracy, freshness, and access, then stage extra metrics behind the first delivery milestone.
+
+### 42. How would you choose an identity model for a Databricks App?
+
+**Answer**
+
+Use the app’s identity for narrowly scoped shared resources where every authorized app user may see the same result. Use delegated user authorization where results must reflect the individual’s grants. Test with two users who have different access and verify how the specific app and compute path enforce it.
+
+[Databricks Apps authorization][app-auth]
+
+### 43. How would you promote a notebook prototype into a maintainable production workflow?
+
+**Answer**
+
+Pull core logic into testable modules, declare dependencies and tasks, and parameterize environment references. Version the deployment configuration in source control and use Declarative Automation Bundles where appropriate. Run a small staging job and verify execution permissions before enabling the production schedule.
+
+[Databricks Declarative Automation Bundles][bundles]
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -351,3 +376,5 @@ Give the execution service a narrow tool set and check the end user’s allowed 
 [mlflow]: https://mlflow.org/docs/latest/api_reference/python_api/mlflow.genai.html
 [model-serving]: https://docs.databricks.com/aws/en/machine-learning/model-serving/
 [genie]: https://docs.databricks.com/aws/en/genie/
+[app-auth]: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth
+[bundles]: https://docs.databricks.com/aws/en/dev-tools/bundles
