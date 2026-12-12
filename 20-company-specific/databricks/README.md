@@ -383,6 +383,24 @@ Correlate failures with release versions, identities, and concurrent writers. In
 
 Define the system of record for each cutover phase. Run equivalent inputs through both pipelines and reconcile at the business grain, including late data and deletions. Agree on the go-live threshold, the latest safe rollback point, and who decides. Verify downstream consumers after routing changes.
 
+### 48. What would you hand over so a customer can operate a Databricks deployment independently?
+
+**Answer**
+
+Give the customer owners for code, data contracts, alerts, permissions, and release approvals. Include runbooks, architecture, known failure modes, and a recovery procedure. Observe their on-call engineer diagnose a test alert and rerun a failed job before closing the handoff.
+
+### 49. How would you push back if a sponsor asks you to bypass Unity Catalog controls for a demo?
+
+**Answer**
+
+Ask what the demo needs to prove and identify the specific data or operation blocked. Offer a scoped view, approved synthetic data, or a controlled demonstration run by an authorized user. Record any formal exception with the accountable owner and expiry before using it.
+
+### 50. How would you turn a one-off deployment lesson into something useful across Databricks customer teams?
+
+**Answer**
+
+Capture the recurring problem, a de-identified reproduction, and the observed cost to delivery. Document the supported pattern and its assumptions, then validate it with a second customer scenario. Share product gaps with the owning team and use adoption or time saved to judge whether the artifact helps.
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
