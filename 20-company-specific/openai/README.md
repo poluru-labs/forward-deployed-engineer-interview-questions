@@ -152,9 +152,39 @@ An FDE candidate reported delivering a working search app and discussing it live
 Ask the interviewer to name the operator, target workflow, and most costly mistakes. Baseline handle time and resolution quality, then agree on a narrow first version such as drafting a reply with review. Restate the inputs, exclusions, and acceptance criteria before drawing the architecture.
 
 This is an original scenario for the open-ended customer design format described by Aced. [Aced FDE solution-design guide][aced-guide]
+
+## OpenAI API, retrieval, and tool use
+
+### 15. How does a custom function call work in the Responses API?
+
+**Answer**
+
+Describe the function and its input schema on the request. When the model emits a `function_call`, validate its arguments against both the schema and the caller’s authority, then execute the allowed function. Send a `function_call_output` with the matching `call_id` and continue until the task finishes or reaches its budget.
+
+[OpenAI function calling guide][function-calling]
+
+### 16. What does Structured Outputs guarantee, and what still needs checking?
+
+**Answer**
+
+On a completed, non-refusal response using a supported schema, Structured Outputs constrains the shape of the result. Handle refusals, incomplete responses, and API errors separately. Check business rules in application code, such as whether an invoice subtotal matches the line items.
+
+[OpenAI Structured Outputs guide][structured]
+
+### 17. When would you choose OpenAI File Search for an enterprise assistant?
+
+**Answer**
+
+Use managed retrieval when the workflow fits its indexing and search behavior and the required access boundaries can be enforced. Test candidate documents, metadata filters, and update freshness. Consider customer-managed retrieval if the use case requires a specific ACL model, ranking algorithm, or index lifecycle.
+
+[OpenAI File Search guide][file-search]
+
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
 [aced-phone]: https://www.aced.io/experiences/openai-forward-deployed-engineer-interview-9a21ff
 [aced-search]: https://www.aced.io/experiences/openai-forward-deployed-engineer-interview-0b9c09
 [aced-guide]: https://www.aced.io/guides/openai-forward-deployed-engineer-interview
+[function-calling]: https://developers.openai.com/api/docs/guides/function-calling
+[structured]: https://developers.openai.com/api/docs/guides/structured-outputs
+[file-search]: https://developers.openai.com/api/docs/guides/tools-file-search
