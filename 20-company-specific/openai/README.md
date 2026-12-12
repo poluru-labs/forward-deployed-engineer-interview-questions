@@ -261,6 +261,23 @@ Map inputs, outputs, files, traces, and state for each endpoint and feature. Ver
 
 [OpenAI API data controls][data-controls]
 
+### 30. How would you defend a retrieved-document workflow against prompt injection?
+
+**Answer**
+
+Treat document and tool content as untrusted data. Limit available tools, require server-side authorization for each effect, and require a confirmation for sensitive actions. Test benign adversarial fixtures that verify a document cannot expand permissions or cause an unauthorized write.
+
+### 31. How would you validate that a cited answer is actually supported?
+
+**Answer**
+
+Resolve each citation to the source version and passage, then check whether the passage supports its associated claim. Evaluate citation completeness and correctness separately. Include contradictory evidence and cases where no source supports an answer, and require abstention on the unsupported cases.
+
+### 32. How would you detect degradation after launch when outcomes arrive days later?
+
+**Answer**
+
+Track early signals such as retrieval misses, invalid outputs, and overrides. Join delayed outcomes back to the original model and workflow versions, and compare comparable cohorts as labels arrive. Use human review for a small high-risk sample while waiting for complete outcomes.
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
