@@ -278,6 +278,35 @@ Resolve each citation to the source version and passage, then check whether the 
 **Answer**
 
 Track early signals such as retrieval misses, invalid outputs, and overrides. Join delayed outcomes back to the original model and workflow versions, and compare comparable cohorts as labels arrive. Use human review for a small high-risk sample while waiting for complete outcomes.
+
+## Production architecture and reliability
+
+### 33. Design a support copilot that drafts replies but leaves final approval with the operator.
+
+**Answer**
+
+Authenticate the operator, load the ticket and permitted policy context, and generate a draft with citations. Put it in an existing review surface where the operator can edit and send. Record approval and the exact sent payload, then evaluate handle time, reopened cases, and policy violations.
+
+### 34. An OpenAI-powered feature’s p95 latency doubles. How would you isolate the cause?
+
+**Answer**
+
+Compare slow and normal traces for the same request class and release. Split time into queuing, retrieval, provider time to first output, generation, and tool execution. Check prompt size and number of turns. Validate one targeted change against p95 and task success before expanding it.
+
+### 35. How would you handle an API rate limit when many customers share one application?
+
+**Answer**
+
+Apply per-tenant concurrency and token budgets, reserve capacity for interactive work, and queue background requests. Use bounded backoff with jitter for retryable responses and surface persistent quota or configuration errors. Track queue age and completion by tenant to expose starvation.
+
+[OpenAI rate limits guide][rate-limits]
+
+### 36. A record-update tool times out just after sending its request. How do you recover safely?
+
+**Answer**
+
+Treat the result as unknown and look up the operation ID or authoritative record. If the service supports idempotency, retry with the same durable key after checking state. If the outcome remains uncertain and a retry could repeat a write, send the case to an operator.
+
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
@@ -291,3 +320,4 @@ Track early signals such as retrieval misses, invalid outputs, and overrides. Jo
 [batch]: https://developers.openai.com/api/docs/guides/batch
 [evals]: https://developers.openai.com/api/docs/guides/evaluation-best-practices
 [data-controls]: https://developers.openai.com/api/docs/guides/your-data
+[rate-limits]: https://developers.openai.com/api/docs/guides/rate-limits
