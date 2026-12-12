@@ -336,6 +336,33 @@ Isolate interactive capacity from batch traffic and stop retries once the deadli
 **Answer**
 
 Build and validate the new index alongside the active version. Compare retrieval quality, permission checks, and freshness, then switch a small cohort while retaining the prior index. Reconcile writes or deletions near cutover and verify rollback before removing the old version.
+
+## Customer delivery and leadership
+
+### 42. How would you choose a first workflow for a customer asking to use AI everywhere?
+
+**Answer**
+
+Compare candidate workflows on user value, case volume, data access, error cost, and time to verify an outcome. Choose one with an engaged owner and a repeatable baseline. Define the test cohort and the evidence that would justify extending to another workflow.
+
+### 43. An executive says the demo was impressive and wants immediate production access. What would you say?
+
+**Answer**
+
+Acknowledge the outcome they want and name the launch risks that the demo left untested. Offer a scoped pilot on approved data with an explicit review step, a small cohort, and a rollback path. Agree on the evidence and owner for an expansion decision.
+
+### 44. How would you measure business impact when users claim an assistant saves time?
+
+**Answer**
+
+Measure comparable work before and after rollout, including time spent reviewing, correcting, and responding to escalations. Segment by case type and compare completion, quality, and repeat use. Explain sampling limits and confounders such as case mix or concurrent process changes.
+
+### 45. How would you communicate a rollout delay caused by customer identity integration?
+
+**Answer**
+
+Describe which workflow or user group is blocked, what the team has verified, and the owner of the remaining dependency. Explain what can proceed safely, present an updated milestone, and agree on the next decision point and who will confirm readiness.
+
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
