@@ -201,6 +201,23 @@ Group independent, deferrable extraction requests when the available completion 
 
 [OpenAI Batch API guide][batch]
 
+### 21. What belongs in deterministic code when the model can pick the next action?
+
+**Answer**
+
+Keep permissions, mandatory approvals, state transitions, and financial or quota limits in application code. Let the model choose among allowed steps when context changes. Validate its choice against current state, and record the model’s proposal and the actual effect separately.
+
+### 22. How would you limit a tool-using workflow that keeps repeating itself?
+
+**Answer**
+
+Propagate a deadline and limit both model turns and tool calls. Detect repeated calls where the inputs and relevant state have not changed. End with the verified work completed so far or route the case for review, then add a regression fixture that previously got stuck.
+
+### 23. How would you choose a default model and when to escalate to a stronger one?
+
+**Answer**
+
+Measure task success, latency, and cost per accepted result on representative cases. Start with the lowest-cost configuration that meets the agreed threshold. Route high-risk or difficult cases using observable signals such as missing evidence or a failed validator, and evaluate the routing policy end to end.
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
