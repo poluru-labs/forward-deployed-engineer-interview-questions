@@ -235,6 +235,31 @@ Check the query profile for scan bytes and file pruning. Verify filter types, re
 
 [Databricks SQL query profile][query-profile] and [liquid clustering][clustering]
 
+### 27. How would you handle late and duplicate events in Structured Streaming?
+
+**Answer**
+
+Measure event lateness and agree on a window the business can tolerate. Define a stable event key, keep deduplication state bounded where appropriate, and retain source events for repair. Route arrivals outside the real-time correction policy through a tested backfill path.
+
+### 28. What does a Structured Streaming checkpoint protect, and does it make external writes exactly once?
+
+**Answer**
+
+A checkpoint tracks query progress and stores state used by stateful operations. Keep a durable location per query and check which changes can reuse it. For external writes, verify the sink’s guarantees and use a durable idempotency key or transactional commit so retries of a batch do not repeat its effects.
+
+[Databricks Structured Streaming checkpoints][checkpoints]
+
+### 29. How would you combine a historical backfill with a live pipeline?
+
+**Answer**
+
+Choose a source sequence boundary and define which path owns each record around it. Run the backfill with bounded capacity and merge using stable keys and versions. Reconcile overlap, gaps, and deletions before switching consumers to the unified result.
+
+### 30. Why can a left join inflate a dashboard metric, and how would you fix it?
+
+**Answer**
+
+A matching record on the left is repeated for every match on the right. Measure cardinality at the expected reporting grain and find the actual one-to-many relationship. Aggregate the right side to the needed grain or resolve which dimension version applies before joining. Verify totals before and after.
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -248,3 +273,4 @@ Check the query profile for scan bytes and file pruning. Verify filter types, re
 [aqe]: https://docs.databricks.com/aws/en/optimizations/aqe
 [query-profile]: https://docs.databricks.com/aws/en/sql/user/queries/query-profile
 [clustering]: https://docs.databricks.com/aws/en/tables/clustering
+[checkpoints]: https://docs.databricks.com/aws/en/structured-streaming/checkpoints
