@@ -204,6 +204,37 @@ Inventory queries, data dependencies, permissions, and dashboard service levels.
 **Answer**
 
 Define the grain and enforce required keys, expected freshness, and reconciliation to the approved source. Check totals by currency and period so conversion or late-record errors remain visible. Fail the publish step for material mismatches and route exceptions to a named owner.
+
+## Spark, SQL, and streaming
+
+### 23. A Spark join that used to finish in minutes now takes an hour. Where do you start?
+
+**Answer**
+
+Compare input volumes and execution plans, then inspect task duration, shuffle reads, spills, and key distribution in the slow stage. Determine whether the bottleneck is skew, a changed join strategy, or extra data. Test one targeted fix on a representative run and compare both runtime and cost.
+
+### 24. When would you broadcast a Spark join input?
+
+**Answer**
+
+Broadcast a reliably small side when sending it to executors is cheaper than shuffling both sides. Check the post-filter size, expected memory overhead, and plan. Re-evaluate once the dimension grows or if the join type restricts which side can be broadcast.
+
+### 25. What is Adaptive Query Execution, and how would you verify its impact?
+
+**Answer**
+
+Spark can use statistics collected during execution to revise parts of a query plan. Compare the final physical plan and stage metrics for representative data. Look for changes in shuffle partition sizes, join strategy, or skew handling and verify the measured runtime improvement.
+
+[Databricks Adaptive Query Execution][aqe]
+
+### 26. A Delta query reads a large fraction of the table for a selective predicate. How would you investigate?
+
+**Answer**
+
+Check the query profile for scan bytes and file pruning. Verify filter types, relevant statistics, and file layout. If common filters justify changing the layout, benchmark liquid clustering on representative requests and include the maintenance cost in the decision.
+
+[Databricks SQL query profile][query-profile] and [liquid clustering][clustering]
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -214,3 +245,6 @@ Define the grain and enforce required keys, expected freshness, and reconciliati
 [auto-loader]: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
 [filters]: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
 [lineage]: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage
+[aqe]: https://docs.databricks.com/aws/en/optimizations/aqe
+[query-profile]: https://docs.databricks.com/aws/en/sql/user/queries/query-profile
+[clustering]: https://docs.databricks.com/aws/en/tables/clustering
