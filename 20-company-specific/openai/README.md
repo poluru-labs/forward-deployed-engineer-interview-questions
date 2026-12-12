@@ -218,6 +218,49 @@ Propagate a deadline and limit both model turns and tool calls. Detect repeated 
 **Answer**
 
 Measure task success, latency, and cost per accepted result on representative cases. Start with the lowest-cost configuration that meets the agreed threshold. Route high-risk or difficult cases using observable signals such as missing evidence or a failed validator, and evaluate the routing policy end to end.
+
+## Evaluations, safety, and data handling
+
+### 24. How would you build the first evaluation set for an enterprise assistant?
+
+**Answer**
+
+Use approved real examples across common tasks, tricky requests, and cases where the assistant should abstain. Record the expected outcome, evidence, and severity of mistakes. Establish a baseline and keep a separate holdout for the release decision.
+
+[OpenAI evaluation best practices][evals]
+
+### 25. How do you separate a retrieval failure from a generation failure?
+
+**Answer**
+
+Check whether the authoritative passage was indexed, retrieved, and placed in the model’s context. If it reached the model, inspect whether the answer used it accurately. Replay with a verified reference passage to test generation on its own and fix the earliest stage that fails.
+
+### 26. How would you test whether an automated grader agrees with domain experts?
+
+**Answer**
+
+Have experts independently score a stratified sample and adjudicate disagreements. Compare grader and reviewer decisions on each failure class, including critical false passes. Revise the rubric and retest on held-out cases before letting the grader influence rollout.
+
+### 27. How would you evaluate an assistant that can change a support record?
+
+**Answer**
+
+In a sandbox, verify both the final record state and constraints such as authorization, approval, and duplicate effects. Include rejected, retried, and timed-out operations. Grade the trace for decision quality and confirm the final state in the authoritative store.
+
+### 28. Which signals should block a model or prompt rollout?
+
+**Answer**
+
+Set thresholds before reviewing results. Block on severe outcomes such as unauthorized disclosure or an unapproved record change, then require acceptable quality, latency, and cost across key slices. Pin versions and retain evaluation evidence so another owner can reproduce the release decision.
+
+### 29. How would you keep customer data out of unapproved OpenAI API paths?
+
+**Answer**
+
+Map inputs, outputs, files, traces, and state for each endpoint and feature. Verify the organization’s approved retention controls and feature eligibility, and enforce data minimization before sending requests. Test that restricted fields and raw content do not appear in shared diagnostic logs.
+
+[OpenAI API data controls][data-controls]
+
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
@@ -229,3 +272,5 @@ Measure task success, latency, and cost per accepted result on representative ca
 [file-search]: https://developers.openai.com/api/docs/guides/tools-file-search
 [caching]: https://developers.openai.com/api/docs/guides/prompt-caching
 [batch]: https://developers.openai.com/api/docs/guides/batch
+[evals]: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+[data-controls]: https://developers.openai.com/api/docs/guides/your-data
