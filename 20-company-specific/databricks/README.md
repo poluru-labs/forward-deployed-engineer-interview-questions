@@ -185,6 +185,25 @@ Use governed views or Unity Catalog row filters and column masks supported by th
 
 [Unity Catalog row filters and column masks][filters]
 
+### 20. How would you find which reports a breaking column change would affect?
+
+**Answer**
+
+Trace column and table lineage to downstream datasets, jobs, and dashboards. Check scheduled exports and external consumers separately where lineage capture is incomplete. Ask owners to validate the inventory and run old and new contracts in parallel before removing the original column.
+
+[Unity Catalog lineage][lineage]
+
+### 21. How would you migrate a customer’s existing warehouse workload to Databricks SQL?
+
+**Answer**
+
+Inventory queries, data dependencies, permissions, and dashboard service levels. Move a representative slice first, including a complex report and a high-volume transformation. Compare results and performance under equivalent workload conditions, then phase cutover with a reconciliation check and a rollback path.
+
+### 22. What checks would you put on a gold revenue table?
+
+**Answer**
+
+Define the grain and enforce required keys, expected freshness, and reconciliation to the approved source. Check totals by currency and period so conversion or late-record errors remain visible. Fail the publish step for material mismatches and route exceptions to a named owner.
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -194,3 +213,4 @@ Use governed views or Unity Catalog row filters and column masks supported by th
 [merge]: https://docs.databricks.com/aws/en/delta/merge
 [auto-loader]: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
 [filters]: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+[lineage]: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage
