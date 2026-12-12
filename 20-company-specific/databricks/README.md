@@ -90,7 +90,50 @@ Walk through discovery, design, implementation, rollout, and handoff. Name the p
 Name the deadline, why it mattered, and what you removed from scope. Explain the safeguards you kept, such as reconciliation on critical data or a reversible cutover. State what shipped, what users could do with it, and how the team handled what was deferred.
 
 [Aced FDE final-round report][aced-a]
+
+## Practice based on reported interview formats
+
+### 10. How would you write SQL to return the latest valid order event for each order?
+
+**Answer**
+
+Filter invalid rows before ranking, then use `ROW_NUMBER()` partitioned by `order_id` and ordered by event time with stable tie-breakers. Clarify whether any event can supersede another and how equal timestamps are resolved. The query below assumes non-null timestamps, non-null and unique event IDs within each order, and that a greater event ID wins any remaining tie.
+
+```sql
+WITH ranked_events AS (
+  SELECT order_id, event_id, event_at, ingested_at,
+         ROW_NUMBER() OVER (
+           PARTITION BY order_id
+           ORDER BY event_at DESC, ingested_at DESC, event_id DESC
+         ) AS row_num
+  FROM order_events
+  WHERE is_valid = TRUE
+)
+SELECT order_id, event_id, event_at, ingested_at
+FROM ranked_events
+WHERE row_num = 1
+ORDER BY order_id
+```
+
+An FDE candidate described a short SQL screen. The order-event problem is original. [Aced FDE technical screen report][aced-a]
+
+### 11. In a notebook, how would you count valid events per device when files contain duplicates?
+
+**Answer**
+
+Clarify the expected output and the identity of a duplicate. For a small fixture, validate mandatory fields, use a set of `(device_id, event_id)` pairs and a dictionary of counts, and report invalid records separately. Test empty input, missing fields, duplicate pairs, and the same event ID on different devices. For larger inputs, use a distributed deduplication and aggregation.
+
+An FDE candidate described practical notebook coding without sharing the underlying task. [Aced FDE coding report][aced-a]
+
+### 12. How would you build and evaluate a first churn model in a live coding exercise?
+
+**Answer**
+
+Define churn and the time the prediction will be made. Split chronologically, build all features from information available at prediction time, and fit a simple logistic-regression baseline. Report precision and recall at the contact capacity the business can handle. Keep a later cohort untouched until final evaluation.
+
+An AI FDE applicant reported being briefed on applied data science and traditional ML. This is an original exercise. [AI FDE applicant account][ai-report]
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
 [aced-b]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-b8b38c
+[ai-report]: https://www.reddit.com/r/cscareerquestionsuk/comments/1vhctj7/anyone_been_through_interviews_for_ai_fde_at/
