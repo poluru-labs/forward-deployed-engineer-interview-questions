@@ -67,6 +67,29 @@ Ask whether the city wants to help a control center intervene or help travelers 
 
 [Aced FDE decomposition interview report][aced-a]
 
+### 7. Describe a customer-facing project and how you acted on user feedback.
+
+**Answer**
+
+Explain what users were trying to do, what they showed you during a demo or field visit, and which change you made as a result. Include feedback you deferred and how you explained that decision. Close with what users did differently and the evidence you have.
+
+[Aced FDE final-round report][aced-a]
+
+### 8. Tell me about a system you owned from discovery through production.
+
+**Answer**
+
+Walk through discovery, design, implementation, rollout, and handoff. Name the parts you drove and where partners owned decisions. Use one production issue to show how you stayed accountable after launch. Finish with adoption or reliability evidence and who operates it today.
+
+[Aced FDE final-round report][aced-a]
+
+### 9. When did you have to deliver very quickly, and how did you protect quality?
+
+**Answer**
+
+Name the deadline, why it mattered, and what you removed from scope. Explain the safeguards you kept, such as reconciliation on critical data or a reversible cutover. State what shipped, what users could do with it, and how the team handled what was deferred.
+
+[Aced FDE final-round report][aced-a]
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
