@@ -313,6 +313,25 @@ Pin the serving artifacts and compare old and new models on representative input
 
 [Databricks Model Serving][model-serving]
 
+### 38. How would you debug a model that looks good offline but deteriorates after deployment?
+
+**Answer**
+
+Compare online inputs, predictions, and eventual labels with the training and evaluation cohorts. Check feature freshness, preprocessing differences, and changes in how users select cases. Reproduce an affected request from approved telemetry, then correct the failing component and validate on the impacted slice.
+
+### 39. How would you pilot a governed natural-language-to-SQL experience with Databricks Genie?
+
+**Answer**
+
+Start with one business domain, approved tables, metric definitions, and example queries. Test on representative questions against validated SQL results, including ambiguous wording and requests outside the user’s permissions. Use review feedback to improve business rules before broadening access.
+
+[Databricks Genie documentation][genie]
+
+### 40. How would you authorize actions exposed by a Databricks-backed agent?
+
+**Answer**
+
+Give the execution service a narrow tool set and check the end user’s allowed resources and actions server side. Require confirmation for consequential writes and tie approval to the exact proposed change. Log the actor, operation, and outcome, and test safe behavior when permission or approval is missing.
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -331,3 +350,4 @@ Pin the serving artifacts and compare old and new models on representative input
 [ai-search]: https://docs.databricks.com/aws/en/ai-search/create-ai-search
 [mlflow]: https://mlflow.org/docs/latest/api_reference/python_api/mlflow.genai.html
 [model-serving]: https://docs.databricks.com/aws/en/machine-learning/model-serving/
+[genie]: https://docs.databricks.com/aws/en/genie/
