@@ -132,8 +132,41 @@ An FDE candidate described practical notebook coding without sharing the underly
 Define churn and the time the prediction will be made. Split chronologically, build all features from information available at prediction time, and fit a simple logistic-regression baseline. Report precision and recall at the contact capacity the business can handle. Keep a later cohort untouched until final evaluation.
 
 An AI FDE applicant reported being briefed on applied data science and traditional ML. This is an original exercise. [AI FDE applicant account][ai-report]
+
+## Lakehouse design and data governance
+
+### 13. How would you explain the Databricks lakehouse to a customer with separate BI and ML stacks?
+
+**Answer**
+
+Draw the path from sources to shared governed tables, then show how SQL users, pipelines, and ML jobs consume them with compute sized for each workload. Use one example, such as order history feeding BI and a forecasting model. Explain which copies and access policies the proposed design could consolidate.
+
+### 14. When would you use bronze, silver, and gold layers?
+
+**Answer**
+
+Keep source-shaped records and ingestion metadata in bronze for replay, enforce types and deduplicate in silver, and publish business-facing tables in gold. Document freshness and ownership at each boundary. For a small workflow, create a separate layer only when it protects a distinct data contract.
+
+### 15. What does Delta Lake’s transaction log give you during a deployment?
+
+**Answer**
+
+It records table changes and lets readers work from a consistent snapshot while writers commit new versions. Use table history to identify which write changed the data and time travel to compare available versions. Check retention and recovery requirements before relying on any older snapshot.
+
+[Delta table history][history]
+
+### 16. How would you make a Delta `MERGE` safe to rerun?
+
+**Answer**
+
+Deduplicate the source to one authoritative change per target key. Compare source version or sequence to the target before applying updates and handle deletions explicitly. Reapply the identical batch and verify there is no second business effect. Persist sequence information for deleted keys if stale events can arrive afterward.
+
+[Delta `MERGE` documentation][merge]
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
 [aced-b]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-b8b38c
 [ai-report]: https://www.reddit.com/r/cscareerquestionsuk/comments/1vhctj7/anyone_been_through_interviews_for_ai_fde_at/
+[history]: https://docs.databricks.com/aws/en/tables/history
+[merge]: https://docs.databricks.com/aws/en/delta/merge
