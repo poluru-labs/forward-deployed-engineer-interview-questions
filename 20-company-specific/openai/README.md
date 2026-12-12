@@ -363,6 +363,36 @@ Measure comparable work before and after rollout, including time spent reviewing
 
 Describe which workflow or user group is blocked, what the team has verified, and the owner of the remaining dependency. Explain what can proceed safely, present an updated milestone, and agree on the next decision point and who will confirm readiness.
 
+### 46. What would you send to OpenAI Product or Research about a recurring model failure?
+
+**Answer**
+
+Send an approved, minimal reproduction with the model and configuration versions, expected and actual behavior, and a representative failure rate. Explain what the failure costs the customer, the workaround, and evidence that it recurs in other deployments. Include only data approved for sharing.
+
+### 47. How would you turn a one-customer deployment into a reusable implementation?
+
+**Answer**
+
+Identify the pieces that recur, such as evaluation fixtures, release checks, or tool contracts. Keep customer policies and integrations configurable. Try the pattern on a second engagement and measure build time, defect rate, or ease of handoff before standardizing it.
+
+### 48. Tell me about a time you reversed an architectural decision after getting new evidence.
+
+**Answer**
+
+Use a real example. Explain why the initial decision made sense, what observation challenged it, and how you compared options. Describe how you changed the system while protecting users, then share the outcome and the signal you would collect earlier next time.
+
+### 49. How would you hand off a production assistant to a customer’s engineering team?
+
+**Answer**
+
+Transfer responsibility for deployments, access, incident response, eval maintenance, and cost monitoring. Have their operator run a smoke test, investigate a failing case, and practice rollback from the runbook. Assign the remaining work and record who accepts the operational handoff.
+
+### 50. How would you handle a stakeholder who wants to prioritize adoption over a known safety issue?
+
+**Answer**
+
+Show a concrete failure and describe who would be affected. Quantify the effect where possible, state the release constraint, and offer a lower-risk workflow that still addresses the business need. Escalate the decision with documented evidence and criteria for revisiting it.
+
 [role]: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
 [interview-guide]: https://openai.com/interview-guide/
 [recruiter]: https://www.reddit.com/r/leetcode/comments/1itqib8/openai_forward_deployed_software_engineer/
