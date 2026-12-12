@@ -163,6 +163,28 @@ Deduplicate the source to one authoritative change per target key. Compare sourc
 
 [Delta `MERGE` documentation][merge]
 
+### 17. How would you handle an upstream schema change during ingestion?
+
+**Answer**
+
+Agree on additive and breaking changes at the ingestion boundary. With Auto Loader, choose a schema evolution mode deliberately and monitor the rescued data column when configured. Version downstream mappings for breaking changes, replay held records, and reconcile counts and key fields before publishing.
+
+[Auto Loader schema evolution][auto-loader]
+
+### 18. How would you design Unity Catalog permissions for engineering, analytics, and production jobs?
+
+**Answer**
+
+Assign access through groups and workload identities. Separate environments and give workloads only the catalog, schema, and object privileges needed for their tasks. Provide analytics access via approved tables or views, and verify grants using representative user and runner identities.
+
+### 19. How would you let regional analysts query one table without exposing other regions or sensitive fields?
+
+**Answer**
+
+Use governed views or Unity Catalog row filters and column masks supported by the chosen compute and access pattern. Base the policy on authoritative group membership or an entitlement table. Test denied rows, redacted fields, and service-account access through the actual consumption paths.
+
+[Unity Catalog row filters and column masks][filters]
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -170,3 +192,5 @@ Deduplicate the source to one authoritative change per target key. Compare sourc
 [ai-report]: https://www.reddit.com/r/cscareerquestionsuk/comments/1vhctj7/anyone_been_through_interviews_for_ai_fde_at/
 [history]: https://docs.databricks.com/aws/en/tables/history
 [merge]: https://docs.databricks.com/aws/en/delta/merge
+[auto-loader]: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
+[filters]: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
