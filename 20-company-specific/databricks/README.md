@@ -285,6 +285,34 @@ Maintain versioned chunks and metadata in Delta, then index through Databricks A
 
 [Databricks AI Search indexes][ai-search]
 
+### 34. How do you decide between retrieval, prompt changes, and fine-tuning?
+
+**Answer**
+
+Look at failure cases with the evidence shown to the model. Improve retrieval for missing or stale facts, change instructions when the contract is unclear, and evaluate fine-tuning when a repeatable behavior still fails in the presence of correct context. Compare each change on the same held-out cases.
+
+### 35. What would you measure before releasing an MLflow-evaluated customer assistant?
+
+**Answer**
+
+Use approved cases with expected outputs or sources, and track groundedness, task success, escalation, latency, and cost. Use deterministic checks for hard constraints and calibrate subjective scorers on human-reviewed examples. Gate release on critical failures and inspect meaningful slices separately.
+
+[MLflow GenAI evaluation API][mlflow]
+
+### 36. How would you use a trace to diagnose a wrong answer in a RAG application?
+
+**Answer**
+
+Follow the request through query construction, retrieval, reranking, context assembly, and generation. Identify the first point where the supporting evidence was lost, or confirm that the model ignored evidence still present. Add a regression case for that stage and rerun the end-to-end check.
+
+### 37. How would you roll out a new model on a serving endpoint?
+
+**Answer**
+
+Pin the serving artifacts and compare old and new models on representative inputs. Where the endpoint and workflow support it, use bounded live traffic and monitor quality, latency, errors, and cost. Keep the previous model deployable and rehearse a traffic rollback.
+
+[Databricks Model Serving][model-serving]
+
 [role]: https://www.databricks.com/company/careers/professional-services-operations/senior-forward-deployed-engineer-sr-fde-8876680002
 [ai-role]: https://www.databricks.com/company/careers/professional-services-operations/-ai-forward-deployed-engineer---germany-8930374002
 [aced-a]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
@@ -301,3 +329,5 @@ Maintain versioned chunks and metadata in Delta, then index through Databricks A
 [checkpoints]: https://docs.databricks.com/aws/en/structured-streaming/checkpoints
 [point-in-time]: https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series
 [ai-search]: https://docs.databricks.com/aws/en/ai-search/create-ai-search
+[mlflow]: https://mlflow.org/docs/latest/api_reference/python_api/mlflow.genai.html
+[model-serving]: https://docs.databricks.com/aws/en/machine-learning/model-serving/
