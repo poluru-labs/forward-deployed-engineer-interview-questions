@@ -326,6 +326,151 @@ def count_subarrays(values, k):
 ```
 
 [FastPrep · internship reports][intern]
+
+## SQL and paginated APIs
+
+### 36. How would you return employees with at least one access record in SQL?
+
+**Answer**
+
+Use a correlated existence check. `SELECT e.name FROM employees e WHERE EXISTS (SELECT 1 FROM access_log a WHERE a.employee_id = e.id)` returns one row per employee even after repeated visits. Two employees with the same name still produce two rows.
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 37. How would you label each device by its benchmark score and order results by ID?
+
+**Answer**
+
+Use a descending `CASE` expression so the first matching threshold wins. Assuming non-null scores, a score of 60 is B and 59 is C. The query below uses PostgreSQL syntax.
+
+```sql
+SELECT CONCAT('Device ', id, ' has class: ',
+              CASE WHEN score >= 80 THEN 'A'
+                   WHEN score >= 60 THEN 'B'
+                   WHEN score >= 40 THEN 'C'
+                   WHEN score >= 20 THEN 'D'
+                   ELSE 'F' END) AS device
+FROM devices
+ORDER BY id;
+```
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 38. How would you find the ten highest-scoring verified freelancers with scores of at least 90?
+
+**Answer**
+
+Join profiles to stats by profile ID, filter before limiting and sort ties by first name and last name. Use ID as a final tie-breaker. The query assumes one stats row per profile. If stats are historical, select the latest row per profile first.
+
+```sql
+SELECT p.first_name, p.last_name, p.email, s.job_success_score
+FROM profiles AS p
+JOIN stats AS s ON s.profile_id = p.id
+WHERE p.verified = TRUE AND s.job_success_score >= 90
+ORDER BY s.job_success_score DESC, p.first_name, p.last_name, p.id
+LIMIT 10;
+```
+
+[FastPrep · internship reports][intern]
+
+### 39. How would you count records in an inclusive numeric range across a paginated API?
+
+**Answer**
+
+Fetch page one, read the page count and process that first page once. For each remaining page, count valid values satisfying `low <= value <= high`. Add each page’s subtotal only after the page succeeds. Report a failed page explicitly so the caller can distinguish a partial count from a complete one.
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 40. How would you compute average pulse for records matching both a doctor and a diagnosis?
+
+**Answer**
+
+Visit every page and keep a running sum and count for records matching both fields with a valid pulse. Divide once at the end and truncate as requested. Averaging page averages would overweight small pages. Confirm the expected result for zero matches before dividing.
+
+[FastPrep · internship reports][intern]
+
+## Learning and debugging
+
+### 41. How would you explain an unfamiliar API that maps and accumulates values?
+
+**Answer**
+
+Trace two records by hand and write down the input and output type of each operation. For example, mapping orders to quantities might yield `[3, 5]`. Accumulating with addition from zero yields 8. Check whether the accumulator mutates state and what an empty input returns.
+
+[FastPrep · new graduate interviews][grad]
+
+### 42. How would you solve a join and aggregation task in a new query language?
+
+**Answer**
+
+Identify the output grain first. For one row per customer, join customers to orders by customer ID, group by that ID and count order IDs. If customers with no orders must appear, use a left join. Verify the API’s null handling with one customer who has two orders and one who has none.
+
+[FastPrep · experienced FDSE interviews][exp]
+
+### 43. How would you implement a function using only a schema and API documentation?
+
+**Answer**
+
+Write a tiny input and its expected output. Locate the documented methods for each step and check return types before chaining calls. For a lookup by ID, verify whether a missing record returns null, an empty collection or an exception. Implement the smallest working case and then test that missing record.
+
+[FastPrep · FDSE screens and interviews][loop]
+
+### 44. What might be wrong with concurrent code that fetches packages from several repositories?
+
+**Answer**
+
+Trace submission and waiting separately. If each task is submitted and immediately awaited inside the same loop, later requests cannot overlap earlier ones. Confirm with start and finish timestamps. I’d also check whether one failure prevents collection of the remaining results.
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 45. How could you speed up the package fetcher without changing its asymptotic work?
+
+**Answer**
+
+Submit independent requests to a bounded worker pool, then collect results by repository. With four independent 100 ms calls and four workers, elapsed time could approach 100 ms plus overhead instead of 400 ms. The program still performs four requests.
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 46. When might the original sequential implementation be faster?
+
+**Answer**
+
+For a few local cache hits, creating workers and coordinating results may cost more than the reads. A remote service that throttles concurrent requests can also make parallel execution slower. Benchmark both versions on the same workload with cold and warm caches.
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 47. How would you reduce repeated calls to an API in an existing function?
+
+**Answer**
+
+Use a request-scoped dictionary keyed by every input that affects the response, including access context. Fetch each distinct key once and reconstruct the original order. For inputs `[A, B, A]`, make two calls and reuse A’s result. Avoid caching transient failures as successful responses.
+
+[FastPrep · internship reports][intern]
+
+### 48. How would you explain the time and memory trade-off of that change in plain language?
+
+**Answer**
+
+If 1,000 rows refer to 40 customers, we can fetch 40 profiles and reuse them, saving 960 calls. We keep those 40 profiles in memory until the request ends. If every row has a unique customer, the dictionary costs memory and saves no calls.
+
+[FastPrep · internship reports][intern]
+
+### 49. How would you debug an ownership graph that calculates the wrong indirect shares?
+
+**Answer**
+
+Start with a small acyclic graph. If A owns 50% of B and B owns 40% of C, A indirectly owns 20% of C. Add a direct 10% stake and expect 30%. A global visited flag can discard a second contribution. For an acyclic graph, accumulate weighted contributions in topological order.
+
+[FastPrep · FDSE interviews including London internship][karat]
+
+### 50. What changes if the ownership graph contains cycles?
+
+**Answer**
+
+Detect a back edge on the current traversal path or find strongly connected components. Flag circular groups and ask how the business defines ownership inside them. If the agreed model uses simultaneous equations, solve each group under that model and report cases without a unique solution. Simply skipping revisits can undercount shares.
+
+[FastPrep · FDSE interviews including London internship][karat]
+
 [screen]: https://www.interviewquery.com/guides/palantir-technologies-forward-deployed-engineer/experiences/39726
 [us]: https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-united-states-november-9-2025-no-offer-negative-a89581e3/
 [fit]: https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-new-grad-united-states-february-16-2026-accepted-offer-positive-efa999a7/
