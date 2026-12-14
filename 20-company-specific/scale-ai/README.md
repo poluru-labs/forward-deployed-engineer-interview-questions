@@ -92,5 +92,78 @@ A sponsor wanted to skip review to clear a backlog. I showed two cases where the
 
 The [Aced account][aced] mentions algorithms and debugging in a large repository. The exercises below use original data-processing scenarios.
 
+### 13. How would you start debugging a failing test in a large unfamiliar repository?
+
+**Answer**
+
+Run the smallest failing test and write down the first unexpected value. Trace one input from the test fixture through the public entry point. Compare it with a nearby passing case, change one variable and repeat. Add a regression test at the boundary where the behavior diverges.
+
+### 14. A job says it processed 10,000 rows, but reviewers see 9,800. Where do you look?
+
+**Answer**
+
+Compare distinct IDs at ingestion, validation, persistence and display using the same snapshot and permissions. If 150 rows repeat existing IDs and 50 failed validation, the counts reconcile. If all 10,000 persisted, inspect queue filters and pagination before replaying anything.
+
+### 15. Given timestamped annotations, how do you keep the latest revision per task and reviewer?
+
+**Answer**
+
+Use a dictionary keyed by task and reviewer. Compare UTC timestamps and use a numeric revision as the tie-breaker. Assume each revision identifies one immutable record. One pass takes expected O(n) time and O(k) memory for k distinct pairs.
+
+```python
+def latest_reviews(rows):
+    latest = {}
+    for row in rows:
+        key = (row["task_id"], row["reviewer_id"])
+        version = (row["timestamp"], row["revision"])
+        if key not in latest or version > latest[key][0]:
+            latest[key] = (version, row)
+    return {key: row for key, (_, row) in latest.items()}
+```
+
+### 16. How would you merge overlapping reviewer activity intervals?
+
+**Answer**
+
+Sort intervals by start time. Extend the current end when the next interval overlaps, otherwise emit the current interval and start another. For [1, 5], [3, 7] and [9, 10], the total active duration is seven time units. Sorting dominates at O(n log n).
+
+### 17. How would you sample 100 records uniformly from a stream of unknown length?
+
+**Answer**
+
+Keep the first 100 records. For record i, counting from one, draw an integer uniformly from 1 through i. If it is at most 100, replace that slot. Each record has probability 100/i of being retained after i ≥ 100 records. For a shorter stream, return every record.
+
+### 18. How would you find tasks that have fewer than two independent reviews in SQL?
+
+**Answer**
+
+Start from tasks so unreviewed items survive. Join only completed reviews and count distinct reviewers. A second submission from the same person must still count as one.
+
+```sql
+SELECT t.id
+FROM tasks AS t
+LEFT JOIN reviews AS r
+  ON r.task_id = t.id AND r.status = 'completed'
+GROUP BY t.id
+HAVING COUNT(DISTINCT r.reviewer_id) < 2;
+```
+
+### 19. How do you prevent two reviewers from claiming the same exclusive task?
+
+**Answer**
+
+Use one conditional update that assigns the reviewer only if the task is available. Check the affected row count. If it is zero, request another task. For abandoned work, use an expiring lease and require its current token when submitting a result.
+
+### 20. A queue receives 120 tasks per minute and processes 100. How much capacity clears an hour of backlog in 30 minutes?
+
+**Answer**
+
+The backlog grows by 20 per minute, reaching 1,200 tasks. Clearing it in 30 minutes requires 40 extra completions per minute above incoming traffic. Target at least 160 per minute, then allow headroom for retries and uneven arrivals.
+
+## Data quality and expert review practice
+
+[Scale’s enterprise evaluation overview][eval] describes combining automated checks with human evaluation. These exercises focus on how to collect and maintain reliable human judgments.
+
 [aced]: https://www.aced.io/experiences/scale-ai-forward-deployed-engineer-interview-f232b4?returnPath=%2Fguides%2Fscale-ai-forward-deployed-engineer-interview%2Fexperiences
 [frontend]: https://www.frontend101.com/blog/scale-ai-forward-deployed-engineer-interview-experience
+[eval]: https://scale.com/evaluation/enterprise
