@@ -136,9 +136,85 @@ We had one week before a pilot. I agreed with the sponsor to support one site an
 Give your actual availability. For example, “I can travel two weeks a month with a week’s notice. I’d prioritize being onsite for discovery and the first rollout. How often does this team travel, and how long does a typical visit last?”
 
 [FastPrep · new graduate interviews][grad]
+
+## Shared interests and employee introductions
+
+### 16. How would you design an app for people who share interests?
+
+**Answer**
+
+First ask whether success means introductions or actual meetings. For introductions, let users opt in, select interests, browse compatible people and send invitations. Store users, interests, memberships and invitations separately. Show only shared public interests and measure accepted introductions per active user.
+
+[Candidate account · decomposition and search][match]
+
+### 17. How would you implement `search(user_id, users)`?
+
+**Answer**
+
+Assume a dictionary keyed by unique ID and a match on any common interest. Build a set of the requester’s interests, skip the requester and return each candidate ID once if any tag matches. For repeated searches, maintain an index from tag to user IDs and union the relevant sets. Test empty tags and duplicate tags.
+
+```python
+def search(user_id, users):
+    interests = set(users[user_id].interests)
+    return [
+        uid for uid, user in users.items()
+        if uid != user_id and not interests.isdisjoint(user.interests)
+    ]
+```
+
+[Candidate account · decomposition and search][match]
+
+### 18. How would you speed up meeting-history lookups?
+
+**Answer**
+
+For “have these two people met?”, key a hash map by the sorted pair of IDs and store the latest meeting time. Membership takes expected O(1) time. For “who did I meet last week?”, maintain a separate time-ordered index per user.
+
+[Candidate account · decomposition and search][match]
+
+### 19. How would you search interests faster if they must stay in an array?
+
+**Answer**
+
+Normalize and sort the full strings once. Binary search for exact membership in O(log n) time. For prefixes, find the first entry at least as large as the prefix and scan until the prefix stops matching. Searching by first letter alone misses distinctions such as art and astronomy.
+
+[Candidate account · decomposition and search][match]
+
+### 20. What other functions would the app need?
+
+**Answer**
+
+I’d add `invite`, `respond` and `block`. Only the recipient can accept a pending invitation. Repeated accepts return the existing result, and blocking removes both people from each other’s results. I’d test a block arriving between search and invite.
+
+[Candidate account · decomposition and search][match]
+
+### 21. How would you let users with mutual interests chat?
+
+**Answer**
+
+Clarify whether a shared tag alone permits contact. I’d require both users to agree, create a single conversation per pair and verify membership on every read and send. A client message ID prevents duplicate messages after a retry.
+
+[FastPrep · experienced FDSE interviews][exp]
+
+### 22. How could a treasure hunt help employees meet coworkers?
+
+**Answer**
+
+Give each participant a different clue so completing a task requires conversation. Mix departments, offer a remote option and avoid mandatory participation. Compare how many participants make a new cross-team contact with a regular social event.
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 23. What would the first version of that employee event include?
+
+**Answer**
+
+Pilot one office with a fixed start time. Collect signups, assign groups, distribute clues and accept a team submission. Give the organizer a way to rebalance teams after no-shows. Defer leaderboards until the pilot shows that people actually meet.
+
+[FastPrep · new graduate assessments and interviews][oa]
 [screen]: https://www.interviewquery.com/guides/palantir-technologies-forward-deployed-engineer/experiences/39726
 [us]: https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-united-states-november-9-2025-no-offer-negative-a89581e3/
 [fit]: https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-new-grad-united-states-february-16-2026-accepted-offer-positive-efa999a7/
+[match]: https://www.reddit.com/r/csMajors/comments/1j99s3z/palantir_fdse_interview_experience_rejection/
 [exp]: https://www.fastprep.io/experience/palantir-fdse-experienced-hire-interviews-5-experiences-34lvzhaw93
 [loop]: https://www.fastprep.io/experience/palantir-fdse-oa-and-interviews-16-experiences-part-1-of-2-12cmtor2ts
 [oa]: https://www.fastprep.io/experience/palantir-fdse-new-grad-oa-questions-6-experiences-part-2-of-2-tovbw6v07q
