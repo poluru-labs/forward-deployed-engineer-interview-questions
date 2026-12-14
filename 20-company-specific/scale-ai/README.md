@@ -164,6 +164,71 @@ The backlog grows by 20 per minute, reaching 1,200 tasks. Clearing it in 30 minu
 
 [Scale’s enterprise evaluation overview][eval] describes combining automated checks with human evaluation. These exercises focus on how to collect and maintain reliable human judgments.
 
+### 21. How would you translate “helpful answer” into a labeling rubric?
+
+**Answer**
+
+Ask experts for an excellent answer, a misleading one and a borderline one. Separate factual support, completeness and clarity. Define an observable test for each. For a return request, an answer must state eligibility and the next step. A friendly answer with a fabricated deadline fails factual support.
+
+### 22. How would you choose between a preference comparison and an absolute score?
+
+**Answer**
+
+Use a blinded pairwise comparison to decide which draft reviewers prefer. Use an absolute rubric to decide if either draft is safe to send. Include a tie option and a separate acceptability flag so the better of two poor drafts still fails the release check.
+
+### 23. How do you onboard subject-matter experts to a new labeling project?
+
+**Answer**
+
+Have experts independently label the same small batch, including ambiguous cases. Compare justifications before revealing the reference decisions. Revise unclear instructions and repeat on unseen examples. Track performance separately for ordinary cases and expensive mistakes.
+
+### 24. Two experts disagree on the correct label. Who decides?
+
+**Answer**
+
+Check whether both saw the same evidence and policy version. If the policy is clear, a designated adjudicator records a decision and rationale. If the policy is silent, mark the case unresolved and ask the policy owner. Keep the original votes for later analysis.
+
+### 25. Can 95% reviewer agreement still indicate poor labels?
+
+**Answer**
+
+Yes. If 95 of 100 examples are routine, a reviewer who always picks routine agrees with a perfect reviewer 95% of the time and misses every exception. Inspect agreement by class and measure exception recall against independently adjudicated examples.
+
+### 26. How would you build a reference set for quality checks?
+
+**Answer**
+
+Sample across languages, task types and difficulty levels. Have experts resolve each item with evidence and record the policy version. Keep a private audit subset separate from training examples. Retire ambiguous or outdated items and version replacements so scores remain interpretable.
+
+### 27. How would you spend a limited expert review budget?
+
+**Answer**
+
+Reserve a random sample for estimating overall quality. Spend the remaining budget on high-impact errors, new categories and model disagreements. Report those groups separately. A high error rate in the targeted queue does not estimate the error rate across all traffic.
+
+### 28. What if a reviewer suddenly starts completing tasks twice as fast?
+
+**Answer**
+
+Compare task mix, input length and UI changes before interpreting the speed increase. Blindly audit a sample from both periods. If quality held steady, identify what helped. If a specific error increased, isolate the affected batch and recalibrate on that error.
+
+### 29. A policy change invalidates old labels. Would you relabel everything?
+
+**Answer**
+
+Identify the changed rule and query for cases where it could affect the decision. Relabel those cases under the new version and audit a random sample of excluded cases for misses. Preserve the old labels so historical evaluations can still be reproduced.
+
+### 30. How do you stop near-duplicate examples from leaking into evaluation?
+
+**Answer**
+
+Group records by source document, conversation or customer case before splitting. Check for copied templates and paraphrases across groups. Assign each cluster to a single split, then audit the closest cross-split pairs. Keep later production examples for a separate time-based check.
+
+## Model and agent evaluation practice
+
+These exercises draw on [Scale’s enterprise evaluation approach][eval] and [ToolComp][tools], a benchmark for tasks that require multiple dependent tool calls.
+
 [aced]: https://www.aced.io/experiences/scale-ai-forward-deployed-engineer-interview-f232b4?returnPath=%2Fguides%2Fscale-ai-forward-deployed-engineer-interview%2Fexperiences
 [frontend]: https://www.frontend101.com/blog/scale-ai-forward-deployed-engineer-interview-experience
 [eval]: https://scale.com/evaluation/enterprise
+[tools]: https://labs.scale.com/leaderboard/tool_use_enterprise
