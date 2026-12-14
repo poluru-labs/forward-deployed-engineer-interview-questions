@@ -211,9 +211,125 @@ Give each participant a different clue so completing a task requires conversatio
 Pilot one office with a fixed start time. Collect signups, assign groups, distribute clues and accept a team submission. Give the organizer a way to rebalance teams after no-shows. Defer leaderboards until the pilot shows that people actually meet.
 
 [FastPrep · new graduate assessments and interviews][oa]
+
+## Decomposition and system design
+
+### 24. How would you improve medicine distribution in a region with limited resources?
+
+**Answer**
+
+Ask local coordinators whether shortages arise from supply, transport or missing inventory records. If visibility is the bottleneck, pilot a daily stock report at a few clinics. Queue updates offline, show when counts were last verified and let coordinators confirm deliveries. Track stockout days per clinic.
+
+[FastPrep · experienced FDSE interviews][exp]
+
+### 25. Design a music recommendation service. What tables and endpoints would you use?
+
+**Answer**
+
+Store tracks, artists and timestamped listening events keyed by user and track. Record plays and skips through `POST /events`. For `GET /recommendations`, rank tracks from frequently completed artists, mix in new artists and exclude recent repeats. Start new users with popular picks and evaluate skips alongside saves.
+
+[FastPrep · experienced FDSE interviews][exp]
+
+### 26. How would you reduce driver delays in a ride-hailing service?
+
+**Answer**
+
+Separate time spent idle, driving to pickup and waiting at pickup. If pickup travel dominates, compare nearby drivers by road travel time and offer the trip to the best feasible driver. Expire unanswered offers and track passenger wait as well as driver time.
+
+[FastPrep · experienced FDSE interviews][exp]
+
+### 27. How would you optimize an existing scheduling system?
+
+**Answer**
+
+Agree on the objective, such as fewer overdue jobs. Keep availability and skill requirements as hard constraints. Replay last week’s jobs using earliest deadline first, then compare missed deadlines and overtime against the actual schedule. Inspect where a scarce skill caused a bottleneck.
+
+[Taro · Denver FDSE interview][denver]
+
+### 28. A plane is five hours late. How would you reassign flights and update departure times?
+
+**Answer**
+
+Find compatible aircraft at the departure airport and check their next commitments. Earliest departure is the later of scheduled departure and aircraft readiness after turnaround. Propagate changes through each affected rotation. A spare ready at 10:30 can cover a 10:00 flight with 30 minutes of delay if all other requirements hold.
+
+[FastPrep · internship reports][intern]
+
+### 29. How would you match analysts to investigations given expertise and availability?
+
+**Answer**
+
+Filter by required skills, access and remaining capacity. Rank eligible analysts by relevant experience and workload, then let a lead confirm. Reserve capacity atomically. If two cases need the same specialist, prioritize the case with no other qualified analyst.
+
+[FastPrep · FDSE screens and interviews][loop]
+
+### 30. How would you design a recipe app that also lets users book a cook?
+
+**Answer**
+
+Store recipes with required ingredients and quantities, and connect cooks to recipes they offer. Show feasible recipes, available cooks and open slots. Reserve a slot with a unique constraint on cook and fixed time slot so simultaneous bookings cannot both succeed.
+
+[FastPrep · FDSE interviews including London internship][karat]
+
+## Coding and algorithms
+
+### 31. How would you implement recipe selection from available ingredients?
+
+**Answer**
+
+Assume a recipe qualifies only if every required quantity is available. Convert compatible units and sum duplicate entries by ingredient. For each recipe, compare each requirement with the pantry map, treating absent items as zero. Two separate 100 g flour requirements fail against a 150 g supply.
+
+[FastPrep · FDSE interviews including London internship][karat]
+
+### 32. How would you simulate the card game War for multiple players?
+
+**Answer**
+
+Give each player a queue. Move one card from each active player into a common pot. If the highest rank ties, only tied players contribute three face-down cards and another face-up card. Repeat until one player wins the pot. Clarify card return order, insufficient cards and how to handle repeated game states.
+
+[FastPrep · FDSE interviews including London internship][karat]
+
+### 33. How do you merge one row left in 2048?
+
+**Answer**
+
+Remove zeros, then scan left to right. When adjacent values match, emit their double and advance two positions. Otherwise emit one value and advance one. Pad with zeros to the original length. For example, `[2, 0, 2, 4]` becomes `[4, 4, 0, 0]` because a new tile cannot merge again on this move.
+
+[FastPrep · FDSE screens and interviews][loop]
+
+### 34. How many disjoint consecutive groups can meet both a minimum size and a minimum total speed?
+
+**Answer**
+
+For positive speeds, accumulate count and sum until both thresholds hold. Close the group immediately and reset both counters. No feasible first group ends earlier, so replacing any optimal first group with this one leaves at least as much room for the rest. The scan takes O(n) time and O(1) extra space. Use a 64-bit sum.
+
+[FastPrep · new graduate assessments and interviews][oa]
+
+### 35. How do you count contiguous subarrays of positive integers with product at most k?
+
+**Answer**
+
+Return zero for k below one. Extend a window to the right, multiplying in the new number. While the product exceeds k, divide out the leftmost number and advance the left boundary. Add `right - left + 1` for each endpoint. With `[2, 3, 4]` and k = 6, the three singletons and `[2, 3]` qualify. Use a 64-bit count.
+
+```python
+def count_subarrays(values, k):
+    if k < 1:
+        return 0
+    left = total = 0
+    product = 1
+    for right, value in enumerate(values):
+        product *= value
+        while product > k:
+            product //= values[left]
+            left += 1
+        total += right - left + 1
+    return total
+```
+
+[FastPrep · internship reports][intern]
 [screen]: https://www.interviewquery.com/guides/palantir-technologies-forward-deployed-engineer/experiences/39726
 [us]: https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-united-states-november-9-2025-no-offer-negative-a89581e3/
 [fit]: https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-new-grad-united-states-february-16-2026-accepted-offer-positive-efa999a7/
+[denver]: https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-denver-co-march-1-2025-accepted-offer-positive-92cad6d6/
 [match]: https://www.reddit.com/r/csMajors/comments/1j99s3z/palantir_fdse_interview_experience_rejection/
 [exp]: https://www.fastprep.io/experience/palantir-fdse-experienced-hire-interviews-5-experiences-34lvzhaw93
 [loop]: https://www.fastprep.io/experience/palantir-fdse-oa-and-interviews-16-experiences-part-1-of-2-12cmtor2ts
