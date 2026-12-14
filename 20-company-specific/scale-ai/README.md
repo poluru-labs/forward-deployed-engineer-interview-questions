@@ -228,7 +228,132 @@ Group records by source document, conversation or customer case before splitting
 
 These exercises draw on [Scale’s enterprise evaluation approach][eval] and [ToolComp][tools], a benchmark for tasks that require multiple dependent tool calls.
 
+### 31. How would you evaluate a support assistant before deployment?
+
+**Answer**
+
+Replay representative tickets against the current workflow and the assistant. Score policy correctness, evidence support and whether an agent could use the draft. Time the entire review, including corrections. Agree on a maximum critical error rate and a minimum time saving before seeing results.
+
+### 32. How do you distinguish retrieval failures from generation failures?
+
+**Answer**
+
+For each failed answer, check whether the necessary evidence appeared in the retrieved passages. Rerun with an expert-selected passage. If the answer improves, investigate indexing and ranking. If it still fails, inspect conflicting context, instructions and how the model used the evidence.
+
+### 33. What is the difference between retrieval hit rate and recall at five?
+
+**Answer**
+
+Hit rate asks whether the first five results contain any relevant passage. Recall asks what fraction of all relevant passages they contain. If a question needs three passages and the top five include one, that query scores a hit and one-third recall.
+
+### 34. How do you check whether a citation supports an answer?
+
+**Answer**
+
+Split the answer into factual claims and open each cited passage. Check dates, conditions and exceptions. A policy allowing a refund within 30 days for unopened products does not support an unconditional 30-day refund promise. Mark unsupported claims even when the citation points to the right document.
+
+### 35. When would you trust an automated model grader?
+
+**Answer**
+
+Compare its decisions with blinded expert labels on a held-out set. Break disagreements down by language, answer length and severity. Swap answer order in pairwise tests to measure position bias. Use the grader for cases where it meets the agreed error tolerance and route uncertain cases to people.
+
+### 36. A model wins 54 of 100 comparisons. Would you ship it?
+
+**Answer**
+
+Assuming independent comparisons with no ties, an approximate 95% interval for the win rate is 44% to 64%. That leaves substantial uncertainty about whether it beats the baseline. Review critical failures and collect more representative comparisons before making a preference-based launch decision.
+
+### 37. Overall accuracy improves while a small language group gets worse. What do you do?
+
+**Answer**
+
+Check sample sizes and review the newly failed cases with fluent experts. If the regression is material, keep that group on the previous version while fixing it. Publish both traffic-weighted results and results per language so the largest group cannot hide the decline.
+
+### 38. How would you test a workflow that needs several dependent tool calls?
+
+**Answer**
+
+Create a fixture where a customer lookup returns an account ID needed to retrieve orders. Check that the selected order belongs to that account and that the final answer reflects its status. Accept equivalent valid call sequences. Include missing accounts and multiple matching orders.
+
+### 39. An agent gives the right answer after taking the wrong action. How should it score?
+
+**Answer**
+
+Score the final response and side effects separately. If the task was to preview a change and the agent committed it, fail the task even if the preview text is accurate. Compare the system state before and after execution and retain the tool trace for diagnosis.
+
+### 40. How do you turn production feedback into a reliable regression suite?
+
+**Answer**
+
+Capture the failing input, relevant context and expected outcome after removing unnecessary customer data. Have an expert confirm the error, add a minimal reproducer and tag the failure category. Keep a separate untouched test set for measuring generalization after repeated fixes.
+
+## Customer deployment and ownership practice
+
+[Scale’s forward deployed engineering role][role] includes integrating agents with enterprise systems and operating them in production. These questions explore decisions an engineer might face during a deployment.
+
+### 41. Why Scale AI for forward deployed engineering?
+
+**Answer**
+
+I want to work where expert judgment changes what software does in production. At Scale, the combination of enterprise integrations and evaluation interests me. I’d like to take a recurring customer complaint, turn it into a measurable test and own the engineering change through rollout.
+
+### 42. When would you use a deterministic workflow instead of an agent?
+
+**Answer**
+
+Use ordinary code for fixed rules such as checking a return window. Use a model where the input requires interpretation, such as extracting a reason from a long message. Validate the extracted fields and let the rules engine decide eligibility. Route ambiguous cases to an operator.
+
+### 43. How do you keep enterprise search results within a user’s permissions?
+
+**Answer**
+
+Resolve the signed-in user and tenant on the server. Restrict retrieval to authorized records before supplying context to the model. Include permission scope in cache keys and invalidate stale access decisions. Test with two users asking the same question before and after access changes.
+
+### 44. How would you handle a timeout after an agent submits a write?
+
+**Answer**
+
+Treat the outcome as unknown. Look up the original operation using a stable request ID. If the service supports idempotency, retry with that same key. Otherwise reconcile with the destination or request human review before resubmitting. Tell the user that confirmation is pending.
+
+### 45. How would you keep model costs under control without sacrificing quality?
+
+**Answer**
+
+Measure cost per accepted result, including retries and human correction. If a $100 run yields 80 accepted outputs, the unit cost is $1.25. Compare a cheaper routing strategy on the same cases and check whether extra review time or critical errors erase the savings.
+
+### 46. What would you monitor after launching a customer-facing agent?
+
+**Answer**
+
+Track completion rate, human overrides, tool errors, data freshness, tail latency and cost per successful task. Segment by workflow and deployed version. Pair operational alerts with sampled expert review because an agent can return fast, successful responses containing incorrect decisions.
+
+### 47. A new release doubles response time. How do you find the cause?
+
+**Answer**
+
+Compare traces for similar inputs before and after release. Separate queue time, retrieval, model generation and tool calls. If tool calls rose from two to six, check for repeated lookups or retry loops. Roll back the affected change and verify that both latency and answer quality recover.
+
+### 48. How would you roll out a new model to a risk-sensitive customer?
+
+**Answer**
+
+Replay past cases, then run the candidate in shadow mode with writes disabled. Compare outputs with the current version before exposing a small supervised group. Agree on stop conditions, retain the prior configuration and rehearse rollback with the customer’s operator.
+
+### 49. The pilot scores well, but agents rarely use it. What would you investigate?
+
+**Answer**
+
+Observe a full shift and measure where users abandon the workflow. If they must copy ticket IDs between screens, embed the draft in their existing queue. Compare repeat use and handling time for eligible tickets, and interview agents who still bypass the feature.
+
+### 50. How do you decide what to hand off to Scale’s product team after a deployment?
+
+**Answer**
+
+Separate customer-specific rules from reusable capabilities. Keep a customer’s escalation policy in configuration. If several deployments need replayable tool traces, provide a minimal example, frequency, operational cost and acceptance tests to the product team. Document ownership and support procedures for the live deployment.
+
 [aced]: https://www.aced.io/experiences/scale-ai-forward-deployed-engineer-interview-f232b4?returnPath=%2Fguides%2Fscale-ai-forward-deployed-engineer-interview%2Fexperiences
 [frontend]: https://www.frontend101.com/blog/scale-ai-forward-deployed-engineer-interview-experience
 [eval]: https://scale.com/evaluation/enterprise
 [tools]: https://labs.scale.com/leaderboard/tool_use_enterprise
+[role]: https://scale.com/careers/4694861005
