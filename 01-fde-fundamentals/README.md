@@ -551,3 +551,207 @@ I prioritize clear module boundaries, readable code, documented contracts, autom
 I avoid unnecessary abstractions and customer-specific branching.
 
 Maintainability also requires a receiving team that understands the architecture and has the access, documentation, and skills necessary to support it.
+
+## Data and integration fundamentals (41–50)
+
+### 41. What do you check before integrating with a customer system?
+
+**Answer**
+
+I verify approved access, authentication, authorization, network connectivity, API capabilities, schemas, quotas, and representative data.
+
+I identify system owners, sandbox availability, change processes, and operational support contacts.
+
+I also investigate failure behavior, timeout expectations, data consistency, and reconciliation requirements.
+
+### 42. What is the difference between authentication and authorization?
+
+**Answer**
+
+Authentication establishes the identity of a user, service, or workload.
+
+Authorization determines which resources and actions that identity can access.
+
+A valid identity does not automatically grant permission to access every customer resource. Authorization must enforce applicable tenant, resource, and action boundaries.
+
+### 43. How do you handle poor data quality?
+
+**Answer**
+
+I profile the data for missing values, duplicates, invalid formats, inconsistent meanings, and unexpected distributions.
+
+I agree on validation and remediation rules with the data owner.
+
+I preserve provenance, report rejected records, and avoid silently modifying data in ways that change business meaning.
+
+### 44. What is a source of truth?
+
+**Answer**
+
+A source of truth is the authoritative system or business rule for a particular piece of information.
+
+Different fields or business entities may have different authoritative owners.
+
+I document ownership, update propagation, conflict resolution, and synchronization behavior before introducing additional copies of customer data.
+
+### 45. How do you handle schema changes?
+
+**Answer**
+
+I establish compatibility expectations, validate incoming data, and monitor unexpected changes.
+
+I prefer additive changes and coordinated migrations before removing or redefining existing fields.
+
+Contract tests, versioned interfaces, schema registries where appropriate, and replayable processing can reduce disruption.
+
+### 46. When would you use batch versus streaming data processing?
+
+**Answer**
+
+Batch processing is appropriate when periodic updates satisfy the business requirement.
+
+Streaming is useful when fresher information materially improves decisions or enables time-sensitive workflows.
+
+I evaluate freshness, throughput, infrastructure cost, ordering, late events, duplicate processing, and recovery requirements.
+
+### 47. How do you choose between webhooks and polling?
+
+**Answer**
+
+Webhooks provide event-driven updates when the source system supports reliable delivery.
+
+Polling may be simpler or necessary when event notifications are unavailable.
+
+Both approaches require consideration of rate limits, missed updates, duplicates, and reconciliation. Webhooks also require authenticity verification and replay protection.
+
+### 48. How do you work when production data access is unavailable?
+
+**Answer**
+
+I request approved synthetic, masked, or representative data and document its limitations.
+
+I develop against agreed contracts while pursuing the appropriate access process.
+
+Before rollout, I validate the implementation in an approved environment because test fixtures may not capture real production data characteristics.
+
+### 49. How do you reconcile data between systems?
+
+**Answer**
+
+I compare records using stable identifiers, expected totals, timestamps, and business invariants.
+
+I account for expected processing delays, transformations, deletions, and eventual consistency.
+
+Mismatches should be investigated and corrected through controlled, auditable procedures.
+
+### 50. How do you migrate customer data safely?
+
+**Answer**
+
+I map data structures, validate transformations, rehearse migrations, and define cutover and recovery plans.
+
+I verify record counts, relationships, and business-level correctness.
+
+I also plan for concurrent writes, access restrictions, reconciliation, retention, and irreversible changes.
+
+## Delivery, deployment, and reliability (51–60)
+
+### 51. What separates a prototype from a production system?
+
+**Answer**
+
+A prototype validates feasibility, usability, or a technical hypothesis.
+
+A production system requires appropriate security, scalability, reliability, observability, automated deployment, recovery procedures, and operational ownership.
+
+I maintain a clear production-readiness checklist so stakeholders do not confuse a successful demonstration with a deployable enterprise solution.
+
+### 52. How do you define done?
+
+**Answer**
+
+Done means satisfying the agreed acceptance criteria and operational requirements for the release.
+
+Depending on the deployment, this includes automated testing, security validation, deployment, monitoring, documentation, user training, and support ownership.
+
+The customer must be able to complete the intended workflow under the agreed operating conditions.
+
+### 53. What tests should an FDE prioritize?
+
+**Answer**
+
+I prioritize critical business workflows, authorization boundaries, integration contracts, data transformations, and high-impact failure scenarios.
+
+I include unit, integration, end-to-end, and deployment smoke tests where appropriate.
+
+Test depth should reflect the consequences of failure rather than an arbitrary coverage target.
+
+### 54. How do you deploy a change safely?
+
+**Answer**
+
+I validate prerequisites, use repeatable deployment processes, and select a rollout strategy appropriate to the risk.
+
+I define health checks, business metrics, stop conditions, and recovery procedures before release.
+
+Feature flags, canary deployments, and staged rollouts can reduce exposure when supported by the environment.
+
+### 55. What is the difference between rollback and roll-forward?
+
+**Answer**
+
+Rollback restores an earlier application version or configuration.
+
+Roll-forward introduces a new change that corrects the problem.
+
+The decision depends on recovery time, compatibility, database changes, and external side effects. Reverting application code does not necessarily reverse business transactions.
+
+### 56. What should you monitor after launch?
+
+**Answer**
+
+I monitor task success, error rates, latency, traffic, resource utilization, dependency health, and workflow-specific indicators.
+
+For asynchronous systems, I also monitor queue depth, processing delays, failed jobs, and reconciliation errors.
+
+Alerts should identify actionable conditions and have clearly assigned response ownership.
+
+### 57. What is the difference between an SLI, SLO, and SLA?
+
+**Answer**
+
+An SLI is a measured service indicator, such as successful request rate or latency.
+
+An SLO is the target for that indicator over a defined period.
+
+An SLA is a formal agreement that may include service commitments and consequences. I verify the actual agreement before communicating contractual expectations.
+
+### 58. What do you do first during a production incident?
+
+**Answer**
+
+I establish the impact, affected users, severity, and available mitigation options.
+
+I prioritize restoring safe service through measures such as disabling a faulty capability, reverting a release, or activating a fallback.
+
+I preserve evidence, communicate status, and investigate the root cause after stabilization.
+
+### 59. What belongs in a useful runbook?
+
+**Answer**
+
+A runbook should describe the system, dependencies, dashboards, common failure symptoms, diagnostic procedures, recovery steps, and escalation contacts.
+
+It should identify which actions are safe under particular conditions and which require additional approval.
+
+I validate runbooks with engineers who did not originally build the system.
+
+### 60. How do you conduct an operational handoff?
+
+**Answer**
+
+I transfer architecture context, deployment procedures, configuration ownership, access responsibilities, monitoring, known limitations, and support procedures.
+
+I walk the receiving team through routine operations and representative failure scenarios.
+
+The handoff is complete when ownership is explicit and the receiving team can operate the solution independently within the agreed support model.
