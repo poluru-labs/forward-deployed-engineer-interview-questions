@@ -1371,3 +1371,520 @@ Context engineering is the discipline of determining which information, instruct
 It includes retrieval, context selection, memory management, tool definitions, conversation state, and token-budget management.
 
 The objective is to provide relevant and authorized information without overwhelming the model with unnecessary context.
+
+## Cloud, infrastructure, and enterprise deployment (121–130)
+
+### 121. What cloud skills should a Forward Deployed Engineer possess?
+
+**Answer**
+
+An FDE should understand compute, storage, networking, identity, databases, messaging, containers, monitoring, and deployment automation.
+
+The engineer should be able to investigate application behavior across infrastructure boundaries.
+
+Deep expertise in every cloud service is unnecessary, but the ability to understand unfamiliar environments and collaborate with infrastructure specialists is essential.
+
+### 122. What is Infrastructure as Code?
+
+**Answer**
+
+Infrastructure as Code defines infrastructure through version-controlled, machine-readable configuration.
+
+It supports repeatable environments, reviewable changes, automation, and configuration consistency.
+
+I use it alongside controlled deployment pipelines, state management, secrets handling, and appropriate approval mechanisms.
+
+### 123. How do you choose between containers, serverless, and virtual machines?
+
+**Answer**
+
+I evaluate workload duration, scaling behavior, startup requirements, networking, operational ownership, and customer restrictions.
+
+Containers provide packaging consistency and runtime flexibility. Serverless platforms can simplify infrastructure management for suitable workloads. Virtual machines may be required for specialized or legacy environments.
+
+The decision should reflect workload requirements rather than technology preference.
+
+### 124. How do you handle environment-specific configuration?
+
+**Answer**
+
+I separate application code from deployment configuration.
+
+Environment-specific settings may include service endpoints, feature flags, identity configuration, resource limits, and approved model providers.
+
+I validate required configuration during startup and avoid storing sensitive values directly in source control.
+
+### 125. What is the role of CI/CD in FDE engagements?
+
+**Answer**
+
+CI/CD provides a repeatable process for building, testing, validating, and deploying changes.
+
+It reduces manual deployment errors and improves release traceability.
+
+Customer-specific approval requirements, security scans, infrastructure policies, and deployment restrictions should be incorporated into the pipeline rather than bypassed.
+
+### 126. How do you deploy into a restricted customer environment?
+
+**Answer**
+
+I identify approved infrastructure, network boundaries, identity requirements, artifact repositories, and change-management procedures.
+
+I determine whether the solution requires private networking, approved container images, restricted outbound access, or customer-managed credentials.
+
+I validate deployment feasibility early because environmental restrictions can materially change the architecture.
+
+### 127. What is the difference between SaaS and customer-managed deployment?
+
+**Answer**
+
+In a SaaS model, the provider generally operates the application infrastructure.
+
+In a customer-managed model, the application runs within infrastructure controlled by the customer.
+
+The deployment model affects operational ownership, upgrade processes, data governance, observability, access, and support responsibilities.
+
+### 128. How do you troubleshoot network connectivity issues?
+
+**Answer**
+
+I trace the communication path from the calling application to the destination service.
+
+I verify DNS resolution, routing, firewall rules, proxies, TLS configuration, service availability, and identity requirements.
+
+I use approved diagnostic tools and distinguish connectivity failures from application-level authentication or authorization failures.
+
+### 129. How do you design for scalability?
+
+**Answer**
+
+I begin with representative workload characteristics, throughput expectations, concurrency, and acceptable latency.
+
+I identify bottlenecks and evaluate techniques such as caching, horizontal scaling, asynchronous processing, and database optimization.
+
+I validate scalability through load testing rather than assuming a distributed architecture will automatically perform well.
+
+### 130. How do you control infrastructure costs?
+
+**Answer**
+
+I establish cost visibility by environment, workload, customer, or business operation where appropriate.
+
+I evaluate resource utilization, scaling policies, storage retention, network transfer, and external service consumption.
+
+For AI workloads, I also monitor model usage, retrieval infrastructure, tool execution, and the cost per successfully completed task.
+
+## Production troubleshooting and observability (131–140)
+
+### 131. What is the difference between monitoring and observability?
+
+**Answer**
+
+Monitoring tracks predefined metrics and conditions.
+
+Observability provides the information necessary to investigate system behavior, including failures that were not anticipated when dashboards were created.
+
+Logs, metrics, distributed traces, and business events provide complementary views of production behavior.
+
+### 132. How do you approach debugging an unfamiliar production system?
+
+**Answer**
+
+I begin with customer impact, recent changes, affected workflows, and the time window of the failure.
+
+I establish a working hypothesis and follow evidence across application, infrastructure, and dependency boundaries.
+
+I avoid making multiple uncontrolled changes simultaneously because doing so makes the actual cause difficult to identify.
+
+### 133. What is distributed tracing?
+
+**Answer**
+
+Distributed tracing follows a request or operation across multiple services and dependencies.
+
+Trace identifiers connect individual execution spans and help identify latency, errors, and unexpected interactions.
+
+In AI applications, traces may also include retrieval operations, model calls, tool execution, and workflow transitions, subject to data protection requirements.
+
+### 134. How do you troubleshoot an AI system that starts misbehaving in production?
+
+**Answer**
+
+I determine whether the problem involves model behavior, retrieval quality, prompts, tool execution, permissions, data freshness, or infrastructure.
+
+I compare affected executions with known-good traces and identify recent changes.
+
+I reproduce representative failures, apply a controlled mitigation, and evaluate the proposed fix before broader rollout.
+
+### 135. What is the difference between a model failure and an application failure?
+
+**Answer**
+
+A model failure may involve incorrect reasoning, unsupported output, poor classification, or failure to follow an expected response structure.
+
+An application failure may involve incorrect context, broken retrieval, authorization errors, unavailable tools, state corruption, or integration defects.
+
+I investigate the complete execution path before attributing the problem to the model.
+
+### 136. How do you troubleshoot poor RAG responses?
+
+**Answer**
+
+I inspect document ingestion, chunking, metadata, indexing, retrieval queries, ranking, authorization filters, and context assembly.
+
+I verify whether the relevant information was retrieved before investigating generation behavior.
+
+This separates retrieval failures from cases where the model receives appropriate context but still produces an incorrect response.
+
+### 137. How do you troubleshoot an AI agent that repeatedly calls tools?
+
+**Answer**
+
+I inspect the agent’s execution state, tool descriptions, tool results, completion criteria, and orchestration logic.
+
+I verify whether the system recognizes successful completion and handles failed operations appropriately.
+
+I enforce bounded execution through step limits, time budgets, retry policies, and explicit termination conditions.
+
+### 138. How do you investigate unexpectedly high AI costs?
+
+**Answer**
+
+I examine request volume, token consumption, model selection, retrieval context size, repeated tool calls, and retry behavior.
+
+I identify which workflows contribute most to total cost and whether those costs produce successful outcomes.
+
+I optimize based on cost per successful task while preserving the agreed quality threshold.
+
+### 139. What should a production incident postmortem contain?
+
+**Answer**
+
+A postmortem should describe customer impact, incident timeline, contributing factors, mitigation, recovery, and lessons learned.
+
+It should identify corrective actions with owners and completion expectations.
+
+I focus on improving systems and engineering processes rather than assigning individual blame.
+
+### 140. How do you prevent the same production issue from recurring?
+
+**Answer**
+
+I address the underlying contributing conditions rather than only correcting the immediate symptom.
+
+Potential improvements include regression tests, configuration validation, stronger contracts, deployment checks, alerts, or architectural changes.
+
+I verify that corrective actions are completed and effective under representative failure conditions.
+
+## Advanced FDE judgment and technical leadership (141–150)
+
+### 141. How do you lead an engagement without direct authority?
+
+**Answer**
+
+I establish shared objectives, clear responsibilities, transparent priorities, and evidence-based technical recommendations.
+
+I build alignment through communication and dependable execution.
+
+When decisions require organizational authority, I involve the appropriate owner rather than assuming that technical expertise alone grants decision-making power.
+
+### 142. How do you work with multiple engineering teams?
+
+**Answer**
+
+I establish ownership boundaries, shared contracts, integration expectations, and communication mechanisms.
+
+I identify cross-team dependencies and make their impact visible.
+
+Reusable documentation, shared engineering standards, and automated contract checks help reduce coordination overhead.
+
+### 143. How do you balance customer-specific requirements with platform strategy?
+
+**Answer**
+
+I separate the customer’s underlying requirement from its requested implementation.
+
+I evaluate whether existing platform capabilities, configuration, extensions, or reusable components can satisfy the need.
+
+When custom development is necessary, I isolate it and communicate its maintenance implications to both customer and product stakeholders.
+
+### 144. How do you identify opportunities for reusable engineering?
+
+**Answer**
+
+I look for recurring integration patterns, deployment blockers, data transformations, user interface requirements, and operational challenges.
+
+I compare multiple implementations before introducing shared abstractions.
+
+A reusable capability should reduce future delivery effort without creating unnecessary coupling between customer environments.
+
+### 145. How do you evaluate the return on an engineering engagement?
+
+**Answer**
+
+I compare realized benefits with implementation, infrastructure, support, training, and ongoing maintenance costs.
+
+I account for adoption, quality, and the period over which benefits are measured.
+
+I distinguish direct financial outcomes from operational improvements that may create value without immediately reducing expenditure.
+
+### 146. How do you handle a customer requesting an unsupported capability?
+
+**Answer**
+
+I determine whether the requirement can be addressed through existing functionality, an approved extension, a custom integration, or a product enhancement.
+
+I communicate the distinction between supported capabilities and experimental approaches.
+
+I avoid promising functionality that has not been technically validated or approved by the appropriate owners.
+
+### 147. How do you approach a customer engagement with significant compliance requirements?
+
+**Answer**
+
+I identify applicable requirements, data classifications, approval processes, and responsible compliance stakeholders.
+
+I translate approved requirements into architectural controls, implementation constraints, testing, and audit evidence.
+
+I work with qualified specialists rather than independently interpreting regulatory obligations beyond my expertise.
+
+### 148. How do you maintain engineering quality under commercial pressure?
+
+**Answer**
+
+I make the relationship between scope, delivery timing, technical risk, and operational consequences explicit.
+
+I recommend phased delivery or narrower commitments when necessary.
+
+I distinguish acceptable temporary limitations from controls that cannot safely be removed, including authorization, data protection, and essential recovery mechanisms.
+
+### 149. How do you continuously improve as a Forward Deployed Engineer?
+
+**Answer**
+
+I review customer outcomes, production incidents, architecture decisions, adoption challenges, and recurring integration problems.
+
+I maintain hands-on engineering skills while expanding my understanding of enterprise domains, applied AI, infrastructure, and customer communication.
+
+I convert lessons into reusable documentation, engineering practices, tools, and platform improvements.
+
+### 150. What distinguishes a senior or principal FDE from a mid-level FDE?
+
+**Answer**
+
+A senior or principal FDE operates effectively across greater technical ambiguity, organizational complexity, and customer impact.
+
+Beyond implementing solutions, the engineer establishes architectural direction, identifies systemic risks, coordinates multiple teams, mentors engineers, and influences reusable platform capabilities.
+
+The distinction is not simply years of experience or the number of technologies known. It is the ability to make sound decisions, deliver sustainable outcomes, and improve the organization’s ability to execute future engagements.
+
+## Practical FDE case study
+
+### Enterprise knowledge and workflow assistant
+
+Consider a hypothetical enterprise where customer support analysts spend significant time searching across internal documentation, support tickets, product information, and operational systems.
+
+The customer requests an AI assistant.
+
+An FDE should treat that request as the beginning of discovery rather than an established technical solution.
+
+### Discovery
+
+Understand the current workflow:
+
+- Which information sources do analysts use?
+- Which searches consume the most time?
+- Which systems contain authoritative information?
+- What information is restricted by role or department?
+- What happens when analysts provide incorrect answers?
+- Which tasks require human approval?
+- How is current performance measured?
+
+### Technical assessment
+
+Evaluate the existing enterprise environment.
+
+| Area | Assessment |
+| --- | --- |
+| Frontend | Existing support portal and design system. |
+| Backend | Available APIs and integration services. |
+| Identity | Enterprise identity provider and role-based permissions. |
+| Data | Documentation, support tickets, knowledge bases, and operational records. |
+| AI | Approved model providers and deployment restrictions. |
+| Retrieval | Search capabilities, indexing requirements, and access filters. |
+| Infrastructure | Customer-approved hosting and networking. |
+| Security | Data classification, retention, and audit requirements. |
+| Operations | Monitoring, incident response, and support ownership. |
+
+### Proposed implementation
+
+A possible architecture includes:
+
+- A support assistant embedded within the existing customer portal.
+- A backend orchestration service.
+- Authorized retrieval from approved knowledge sources.
+- A RAG pipeline for grounded responses.
+- MCP or conventional API integrations for approved external capabilities.
+- Structured response validation.
+- Human approval for consequential actions.
+- Centralized logging, tracing, and evaluation.
+- Feedback collection and workflow analytics.
+
+This is an illustrative architecture. The actual implementation should depend on discovery findings and validated customer constraints.
+
+### Pilot success criteria
+
+The following targets are hypothetical examples, not measured customer results.
+
+| Metric | Baseline | Illustrative target |
+| --- | --- | --- |
+| Average information lookup time | 10 minutes | 4 minutes or less. |
+| Evaluation accuracy | To be established | At least 90% on an agreed evaluation dataset. |
+| Task completion rate | To be established | At least 85%. |
+| Unauthorized data disclosure | Zero permitted | No unauthorized disclosure in security validation. |
+| User adoption | New workflow | At least 70% of eligible pilot users within the agreed period. |
+| P95 response latency | To be established | Within an agreed interactive response threshold. |
+| Cost per successful task | To be established | Within the approved operating budget. |
+
+### Production considerations
+
+Before expanding the pilot, validate:
+
+- Enterprise identity and authorization.
+- Retrieval access boundaries.
+- Data freshness and synchronization.
+- Prompt injection resistance.
+- Model and tool failure handling.
+- User-facing error and fallback behavior.
+- Performance under concurrent usage.
+- Evaluation coverage.
+- Infrastructure and model operating costs.
+- Deployment and recovery procedures.
+- Operational ownership and support.
+
+### Customer outcome
+
+The engagement should be evaluated by whether analysts can complete their work more efficiently while maintaining acceptable answer quality, security, and operational reliability.
+
+The number of model calls, indexed documents, connected tools, or generated responses is not sufficient evidence of customer value.
+
+## FDE production-readiness checklist
+
+| Category | Validation |
+| --- | --- |
+| Business requirements | Problem statement and success criteria are agreed. |
+| Architecture | Component boundaries and data flows are documented. |
+| Identity | Authentication and authorization are validated. |
+| Data | Ownership, quality, retention, and access requirements are established. |
+| Integration | External contracts and failure behavior are tested. |
+| Frontend | Critical workflows and accessibility requirements are validated. |
+| Backend | Business rules and error handling are tested. |
+| AI quality | Representative evaluation cases meet agreed thresholds. |
+| AI safety | Untrusted inputs, tool permissions, and consequential actions are controlled. |
+| Performance | Representative workload and concurrency tests are completed. |
+| Security | Required security reviews and remediation are completed. |
+| Deployment | Release processes are repeatable and traceable. |
+| Recovery | Rollback or recovery procedures are validated. |
+| Observability | Logs, metrics, traces, and actionable alerts are available. |
+| Cost | Operating expenses and relevant budgets are understood. |
+| Adoption | Training, onboarding, and feedback mechanisms are available. |
+| Documentation | Architecture records, limitations, and runbooks are accessible. |
+| Ownership | Production support and escalation responsibilities are assigned. |
+
+## Common FDE anti-patterns
+
+| Anti-pattern | Better engineering approach |
+| --- | --- |
+| Starting with technology | Start with the business workflow and desired outcome. |
+| Introducing AI everywhere | Evaluate deterministic alternatives before selecting AI. |
+| Building a polished demo first | Validate high-risk assumptions with a thin vertical slice. |
+| Ignoring enterprise restrictions | Assess identity, networking, data, and security requirements early. |
+| Hardcoding customer behavior | Use configuration and explicit extension boundaries. |
+| Overengineering the first release | Deliver the smallest architecture that satisfies the requirements. |
+| Treating prototypes as production | Establish explicit production-readiness criteria. |
+| Measuring only feature delivery | Measure adoption, task success, and customer outcomes. |
+| Giving agents unrestricted tools | Enforce scoped permissions and bounded execution. |
+| Trusting generated outputs automatically | Apply evaluation, validation, and appropriate human oversight. |
+| Logging everything | Capture useful diagnostics while protecting sensitive information. |
+| Relying on manual deployment | Establish repeatable and auditable release processes. |
+| Escalating only after failure | Communicate risks while corrective options remain available. |
+| Creating unnecessary abstractions | Generalize capabilities when recurring requirements justify them. |
+| Ignoring operational ownership | Establish support responsibilities before completing the engagement. |
+| Claiming estimated savings as realized value | Separate projections from measured outcomes. |
+| Memorizing interview answers | Develop reasoning frameworks supported by real engineering experience. |
+
+## Recommended interview preparation framework
+
+### For technical questions
+
+Use the following structure:
+
+1. Clarify the business and technical requirements.
+2. Identify assumptions and constraints.
+3. Explain the proposed approach.
+4. Discuss viable alternatives.
+5. Describe important tradeoffs.
+6. Address failure scenarios.
+7. Explain security and operational considerations.
+8. Define how the solution will be validated.
+
+### For behavioral questions
+
+Use the Situation → Task → Action → Result → Reflection framework.
+
+| Stage | What to explain |
+| --- | --- |
+| Situation | The customer environment, business problem, and relevant constraints. |
+| Task | Your responsibilities and the expected outcome. |
+| Action | Your engineering decisions, implementation, and collaboration. |
+| Result | The verified technical or business outcome. |
+| Reflection | Lessons learned and improvements applied afterward. |
+
+Avoid presenting team achievements as individual accomplishments. Explain your specific contribution and how it influenced the result.
+
+### For AI engineering questions
+
+Consider the complete execution lifecycle:
+
+1. Business problem and suitability of AI.
+2. Available data and authorization.
+3. Model selection.
+4. Context engineering and retrieval.
+5. Tool integration and orchestration.
+6. Evaluation and validation.
+7. Security and human oversight.
+8. Latency and operating costs.
+9. Production observability.
+10. Continuous improvement.
+
+## How to practice
+
+1. Practice ten questions at a time, answering aloud before reviewing the sample answers.
+2. Keep the initial response to approximately one minute and expand when asked about implementation or tradeoffs.
+3. Prepare genuine engineering stories involving ambiguity, architecture, customer delivery, conflict, failure, and measurable impact.
+4. Practice drawing end-to-end architectures covering frontend, backend, data, AI, infrastructure, and security boundaries.
+5. Build small working implementations that demonstrate integration, deployment, evaluation, and production troubleshooting.
+6. For hypothetical scenarios, clarify the outcome and constraints before proposing a technical solution.
+7. Explain why you selected an approach, what alternatives you considered, and how you would validate success.
+8. Prepare examples where you recommended a simpler solution instead of introducing unnecessary technology.
+9. Practice communicating technical decisions to engineers, product managers, business stakeholders, and executives.
+10. Review production incidents and architecture decisions from your own experience to develop evidence-based interview answers.
+
+## Final perspective
+
+The Forward Deployed Engineer role is not defined by a particular programming language, AI framework, cloud provider, or architectural pattern.
+
+It is defined by the ability to understand customer problems, apply appropriate engineering judgment, deliver working solutions within real-world constraints, and remain accountable for their outcomes.
+
+Strong FDEs combine the implementation depth of a software engineer, the architectural perspective of a systems designer, the curiosity of a customer-facing engineer, and the operational discipline required to support production systems.
+
+As enterprise AI adoption expands, these fundamentals become increasingly important. Models, frameworks, and integration protocols will continue to evolve, but customer understanding, software engineering quality, security, reliability, and measurable value remain central to successful deployments.
+
+## Continue learning
+
+Continue with the following sections for deeper preparation:
+
+- [Customer discovery](../02-customer-discovery/README.md)
+- [System design](../03-system-design/README.md)
+- [Customer deployment](../17-customer-deployment/README.md)
+- [Behavioral leadership](../19-behavioral-leadership/README.md)
