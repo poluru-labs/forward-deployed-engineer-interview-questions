@@ -1167,3 +1167,207 @@ I would ask how customer engagements are scoped, how much time is spent writing 
 I would also ask who owns solutions after launch, how customer value is measured, and how recurring deployment requirements influence the product roadmap.
 
 A recent engagement example can reveal more about the actual role than a generic job description.
+
+## Enterprise architecture and full-stack engineering (101–110)
+
+### 101. What does enterprise readiness mean?
+
+**Answer**
+
+Enterprise readiness means a solution can operate within the customer’s security, infrastructure, governance, reliability, and support requirements.
+
+It includes identity integration, access controls, auditability, accessibility, deployment automation, observability, and recovery procedures.
+
+A solution is not enterprise-ready merely because it can handle a large number of requests.
+
+### 102. How do you approach an unfamiliar enterprise architecture?
+
+**Answer**
+
+I map the major systems, application boundaries, data flows, identity providers, deployment environments, and operational owners.
+
+I review existing documentation and validate important assumptions through conversations and approved technical investigations.
+
+I focus first on the components directly affecting the customer workflow rather than attempting to understand the entire organization before delivering value.
+
+### 103. How do you modernize a legacy application without disrupting users?
+
+**Answer**
+
+I identify business-critical workflows, dependencies, and existing behavior.
+
+I introduce modernization incrementally using stable interfaces, compatibility layers, and techniques such as the strangler pattern where appropriate.
+
+I maintain regression coverage, validate migration stages, and preserve recovery options until the replacement is proven.
+
+### 104. What is a vertical slice, and why is it useful?
+
+**Answer**
+
+A vertical slice is a thin but complete implementation spanning the user interface, business logic, data access, and relevant integrations.
+
+It helps validate architecture assumptions and expose cross-layer dependencies early.
+
+I prefer establishing one working end-to-end workflow before independently building large frontend, backend, or infrastructure components.
+
+### 105. How important is frontend engineering in an FDE engagement?
+
+**Answer**
+
+Frontend engineering is essential because the user interface is where many customer workflows become operational.
+
+A reliable backend or accurate AI model cannot deliver its full value if users cannot understand, access, or trust the application.
+
+I prioritize accessibility, responsive behavior, clear state management, actionable errors, and efficient task completion.
+
+### 106. How do design systems help customer deployments?
+
+**Answer**
+
+Design systems provide reusable components, interaction patterns, accessibility foundations, and consistent visual behavior.
+
+They can accelerate implementation and reduce duplication across customer-facing applications.
+
+I use established components and extension mechanisms while avoiding customer-specific forks that increase maintenance costs.
+
+### 107. When are micro-frontends appropriate for enterprise solutions?
+
+**Answer**
+
+Micro-frontends are useful when independently owned frontend domains require separate development and deployment lifecycles.
+
+They can support large organizations with multiple engineering teams.
+
+However, they introduce challenges involving shared dependencies, routing, authentication, runtime integration, accessibility, and coordinated user experiences. I adopt them only when organizational and architectural benefits justify that complexity.
+
+### 108. How do you design frontend applications for long-running operations?
+
+**Answer**
+
+I represent execution states explicitly, including queued, running, completed, failed, cancelled, and partially completed states where applicable.
+
+I use polling, server-sent events, or WebSockets according to the communication requirements.
+
+Users should receive meaningful progress information, safe retry options, and a way to recover their workflow after interruptions.
+
+### 109. How do you decide where business logic belongs?
+
+**Answer**
+
+I place authoritative business rules in trusted backend or domain services.
+
+The frontend may implement presentation logic, input guidance, and user experience behavior, but it should not be the sole enforcement point for authorization or critical business rules.
+
+Shared schemas and contracts help maintain consistency across application layers.
+
+### 110. How do you design for accessibility in customer-facing applications?
+
+**Answer**
+
+I incorporate accessibility into design, implementation, and testing rather than treating it as a final compliance exercise.
+
+I consider semantic HTML, keyboard navigation, focus management, accessible forms, contrast, screen-reader behavior, and dynamic content announcements.
+
+I combine automated checks with manual validation and apply the accessibility requirements agreed for the customer environment.
+
+## Applied AI and agentic engineering fundamentals (111–120)
+
+### 111. What is the difference between traditional software engineering and AI engineering?
+
+**Answer**
+
+Traditional software commonly implements explicit rules with predictable behavior for defined inputs.
+
+AI systems introduce probabilistic outputs, model dependencies, evaluation requirements, and uncertainty.
+
+Production AI applications still require conventional software engineering, including secure APIs, state management, testing, deployment, and monitoring.
+
+### 112. What is the difference between generative AI and agentic AI?
+
+**Answer**
+
+Generative AI produces content such as text, code, images, or structured information.
+
+Agentic AI systems can additionally select tools, manage intermediate state, and perform multi-step tasks within defined constraints.
+
+Agentic behavior introduces additional concerns involving permissions, execution limits, state consistency, approval, and recovery.
+
+### 113. What is Retrieval-Augmented Generation?
+
+**Answer**
+
+Retrieval-Augmented Generation, or RAG, combines information retrieval with language model generation.
+
+The application retrieves relevant information from approved sources and supplies it as context for the model.
+
+A production RAG system requires attention to ingestion, chunking, indexing, retrieval quality, authorization, freshness, citations, and evaluation.
+
+### 114. When should you use RAG instead of fine-tuning?
+
+**Answer**
+
+RAG is often appropriate when an application needs access to changing, private, or domain-specific information.
+
+Fine-tuning may be appropriate when the objective is to change model behavior, improve task-specific patterns, or achieve consistent output characteristics.
+
+I evaluate both approaches against the actual requirement. Fine-tuning is not a substitute for retrieving current authoritative information.
+
+### 115. What is Model Context Protocol?
+
+**Answer**
+
+Model Context Protocol, or MCP, is a protocol that standardizes interactions between AI applications and external capabilities such as tools, resources, and prompts.
+
+It can reduce custom integration work and improve interoperability.
+
+MCP does not eliminate the need for authentication, authorization, input validation, network security, and operational governance.
+
+### 116. What is the difference between MCP and RAG?
+
+**Answer**
+
+RAG focuses on retrieving information to provide relevant context for model generation.
+
+MCP provides a standardized mechanism through which AI applications can discover and interact with external capabilities.
+
+They can complement each other. An MCP-connected retrieval service may supply information used within a RAG workflow.
+
+### 117. When should you use an AI agent instead of a deterministic workflow?
+
+**Answer**
+
+I use an agent when the task genuinely benefits from dynamic decisions, flexible tool selection, or adaptation to changing information.
+
+For predictable workflows with known steps, deterministic orchestration is often simpler, more reliable, and less expensive.
+
+I prefer bounded agentic behavior within an explicitly controlled application workflow.
+
+### 118. When should you use a multi-agent architecture?
+
+**Answer**
+
+A multi-agent architecture may be useful when a complex problem benefits from specialized responsibilities, separate contexts, or independent execution boundaries.
+
+However, additional agents increase coordination complexity, latency, cost, and failure opportunities.
+
+I begin with a single agent or deterministic workflow and introduce additional agents only when evaluation demonstrates a meaningful benefit.
+
+### 119. How do you choose an LLM for an enterprise application?
+
+**Answer**
+
+I evaluate models using representative customer tasks rather than relying solely on public benchmark rankings.
+
+Selection criteria include quality, latency, cost, context requirements, structured output reliability, tool-calling behavior, deployment restrictions, and data governance.
+
+Different workflows may justify different models within the same application.
+
+### 120. What is context engineering?
+
+**Answer**
+
+Context engineering is the discipline of determining which information, instructions, state, and tool capabilities should be available to a model at each execution step.
+
+It includes retrieval, context selection, memory management, tool definitions, conversation state, and token-budget management.
+
+The objective is to provide relevant and authorized information without overwhelming the model with unnecessary context.
