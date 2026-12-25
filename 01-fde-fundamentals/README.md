@@ -347,3 +347,207 @@ A discovery summary should contain the business problem, affected users, current
 It should also identify dependencies, assumptions, security considerations, unresolved questions, and the next validation step.
 
 I review the summary with the customer before treating it as an implementation baseline.
+
+## Scoping and prioritization (21–30)
+
+### 21. How do you define a good success metric?
+
+**Answer**
+
+I select a measure directly connected to the customer’s desired outcome.
+
+I establish the baseline, target, measurement method, population, and evaluation period.
+
+For example, reducing case resolution time is useful only if accuracy, customer satisfaction, and escalation rates remain acceptable.
+
+### 22. What is the difference between an output and an outcome?
+
+**Answer**
+
+An output is a delivered capability, such as a dashboard, API, integration, or AI assistant.
+
+An outcome is the resulting improvement in the customer’s workflow, such as fewer errors, faster processing, or reduced manual effort.
+
+Engineering outputs enable outcomes, but shipping software alone does not establish business value.
+
+### 23. How do you choose an MVP?
+
+**Answer**
+
+I identify the smallest complete workflow capable of validating a meaningful business hypothesis.
+
+The MVP should include the security, reliability, and measurement capabilities appropriate to its deployment context.
+
+I explicitly defer secondary features and define what evidence will determine whether the solution should be expanded.
+
+### 24. How do you prioritize competing requests?
+
+**Answer**
+
+I evaluate business impact, urgency, engineering effort, uncertainty, dependencies, and operational risk.
+
+I make tradeoffs visible and involve the accountable owner when priorities conflict.
+
+Prioritization frameworks can help structure decisions, but numerical scores should not disguise weak assumptions.
+
+### 25. How do you estimate unfamiliar work?
+
+**Answer**
+
+I decompose the work into smaller components and identify the areas with the highest uncertainty.
+
+I use time-boxed technical investigations to validate unfamiliar integrations, infrastructure, or data requirements.
+
+I provide an estimate range with explicit assumptions and update it as new evidence becomes available.
+
+### 26. How do you manage scope creep?
+
+**Answer**
+
+I compare new requests against the agreed business outcome and acceptance criteria.
+
+I explain the effect on engineering effort, delivery timing, operating cost, and risk.
+
+New requirements should result in a deliberate decision to increase capacity, extend the schedule, or replace lower-priority work.
+
+### 27. What are acceptance criteria?
+
+**Answer**
+
+Acceptance criteria define observable conditions that demonstrate whether a deliverable meets the agreed requirement.
+
+They should cover expected behavior, important failure scenarios, security requirements, and measurable thresholds.
+
+For example, an order submission workflow must prevent duplicate orders, enforce authorization, and provide actionable feedback when an external service fails.
+
+### 28. What do you do when the deadline is unrealistic?
+
+**Answer**
+
+I explain the gap using concrete engineering work, dependencies, and production requirements.
+
+I propose alternatives such as a narrower workflow, phased delivery, or an extended schedule.
+
+I avoid silently accepting commitments that would require bypassing essential security or reliability controls.
+
+### 29. How do you manage project dependencies?
+
+**Answer**
+
+I maintain visibility into each dependency’s owner, status, required completion date, and impact.
+
+I validate critical dependencies such as identity integration, network access, security approval, and representative data early.
+
+Approved mocks can support parallel development, but I distinguish simulated behavior from validated integration behavior.
+
+### 30. When should you stop or change direction?
+
+**Answer**
+
+I reassess the engagement when evidence undermines its feasibility, expected value, adoption assumptions, or acceptable risk.
+
+I compare the remaining investment with alternative approaches rather than allowing sunk costs to determine the decision.
+
+I communicate the evidence and recommend continuing, narrowing, redesigning, or stopping the work.
+
+## Engineering and system design foundations (31–40)
+
+### 31. How do you approach designing a customer solution?
+
+**Answer**
+
+I begin with the business workflow, functional requirements, nonfunctional requirements, existing systems, and deployment constraints.
+
+I map the primary components, interfaces, data flows, and trust boundaries.
+
+I compare viable architecture options and validate the highest-risk assumption before committing to a broader implementation.
+
+### 32. How do you choose a technology stack?
+
+**Answer**
+
+I consider functional requirements, customer infrastructure, team expertise, security restrictions, deployment models, and maintenance costs.
+
+I prefer established technologies that the receiving engineering team can operate.
+
+Technology selection should solve an engineering problem rather than demonstrate familiarity with the latest framework.
+
+### 33. When should you build versus buy?
+
+**Answer**
+
+I evaluate functional fit, implementation effort, total cost, security, customization requirements, vendor dependency, and long-term ownership.
+
+Buying can accelerate common capabilities. Building may be justified when a requirement is differentiating or existing products cannot satisfy essential constraints.
+
+I also consider portability and migration costs.
+
+### 34. What is an API contract, and why does it matter?
+
+**Answer**
+
+An API contract defines request and response structures, authentication requirements, error behavior, and compatibility expectations.
+
+Clear contracts allow teams to develop independently and reduce integration surprises.
+
+I use schema validation, documented error models, contract testing, and versioning where appropriate.
+
+### 35. When would you use synchronous versus asynchronous processing?
+
+**Answer**
+
+Synchronous processing is appropriate when a task must return an immediate result and can complete within an acceptable response time.
+
+Asynchronous processing is useful for long-running operations, workload bursts, external dependencies, and tasks that can complete later.
+
+Asynchronous systems require additional consideration for job state, duplicate handling, failure recovery, and user feedback.
+
+### 36. What is idempotency?
+
+**Answer**
+
+Idempotency means repeating an operation produces the same intended effect as performing it once.
+
+It is particularly important when requests are retried after timeouts or uncertain responses.
+
+For side-effecting operations, I may use scoped idempotency keys, unique constraints, transactional state management, and persisted operation results.
+
+### 37. Why are retries dangerous without careful design?
+
+**Answer**
+
+Retries can duplicate side effects, amplify traffic, exhaust resources, and worsen an already failing dependency.
+
+I retry appropriate transient failures using bounded attempts, exponential backoff, jitter, and explicit timeouts.
+
+Operations that modify business state require deduplication or idempotency before automatic retries are considered safe.
+
+### 38. How do you choose between a monolith and microservices?
+
+**Answer**
+
+I evaluate domain boundaries, team ownership, independent deployment needs, scaling characteristics, and operational maturity.
+
+A modular monolith often provides a simpler starting point.
+
+Microservices become appropriate when independent scaling, isolation, deployment, or ownership provides enough value to justify distributed-system complexity.
+
+### 39. What are nonfunctional requirements?
+
+**Answer**
+
+Nonfunctional requirements define qualities such as performance, availability, security, accessibility, maintainability, scalability, and recoverability.
+
+I translate subjective expectations into measurable conditions.
+
+For example, an interactive workflow might require a defined P95 response time under representative concurrent usage rather than a vague requirement that the application be fast.
+
+### 40. How do you make a solution maintainable?
+
+**Answer**
+
+I prioritize clear module boundaries, readable code, documented contracts, automated tests, configuration management, and operational visibility.
+
+I avoid unnecessary abstractions and customer-specific branching.
+
+Maintainability also requires a receiving team that understands the architecture and has the access, documentation, and skills necessary to support it.
