@@ -755,3 +755,207 @@ I transfer architecture context, deployment procedures, configuration ownership,
 I walk the receiving team through routine operations and representative failure scenarios.
 
 The handoff is complete when ownership is explicit and the receiving team can operate the solution independently within the agreed support model.
+
+## Communication and stakeholder management (61–70)
+
+### 61. How do you explain a technical tradeoff to a nontechnical stakeholder?
+
+**Answer**
+
+I describe the options in terms of business impact, implementation time, cost, reliability, and flexibility.
+
+I explain my recommendation and the assumptions behind it using a concrete example.
+
+Technical details are useful when they help stakeholders understand consequences and make informed decisions.
+
+### 62. What makes a good project status update?
+
+**Answer**
+
+A useful update communicates progress toward the business outcome, validated capabilities, current risks, decisions required, and upcoming milestones.
+
+Each important action should have an owner and expected completion date.
+
+I distinguish completed engineering work from verified customer outcomes.
+
+### 63. How do you communicate bad news?
+
+**Answer**
+
+I communicate verified facts promptly and explain the customer impact.
+
+I separate known information from unresolved uncertainty and present mitigation options with a recommendation.
+
+I provide a clear next checkpoint without promising recovery dates that cannot be supported by evidence.
+
+### 64. How do you build trust with a customer?
+
+**Answer**
+
+I listen carefully, maintain realistic commitments, communicate constraints, and demonstrate progress through working software and evidence.
+
+I surface risks early and acknowledge mistakes when they occur.
+
+Trust develops through consistent engineering execution and transparent communication rather than optimistic status reporting.
+
+### 65. What do you do when you do not know the answer?
+
+**Answer**
+
+I explain what I know, what remains uncertain, and how I intend to verify it.
+
+I consult documentation, reproduce the behavior, run a technical investigation, or involve the appropriate specialist.
+
+I follow up with a verified answer rather than presenting assumptions as established facts.
+
+### 66. When should an FDE escalate a problem?
+
+**Answer**
+
+I escalate when customer impact, required authority, technical complexity, or timing exceeds what I can resolve safely.
+
+I provide the problem statement, affected users, evidence, attempted fixes, available options, and my recommendation.
+
+Escalation should accelerate resolution without removing my responsibility to coordinate the engagement.
+
+### 67. How do you push back on a customer request?
+
+**Answer**
+
+I acknowledge the intended business outcome and explain the specific technical, operational, or security concern.
+
+I offer practical alternatives and make the associated tradeoffs visible.
+
+Where necessary, I involve the appropriate decision owner rather than allowing informal commitments to create production risks.
+
+### 68. How do you run an effective customer demo?
+
+**Answer**
+
+I demonstrate a representative end-to-end workflow connected to the agreed success criteria.
+
+I use approved data, disclose mocked components, and explain known limitations.
+
+I collect feedback from actual users and conclude with specific decisions, validation requirements, and next steps.
+
+### 69. How do you work with product and sales teams?
+
+**Answer**
+
+I share customer context, technical findings, implementation constraints, and realistic delivery expectations.
+
+With product engineering, I identify reusable capabilities and recurring deployment challenges.
+
+With sales, I distinguish existing functionality, validated feasibility, and exploratory requirements so commercial commitments remain aligned with engineering reality.
+
+### 70. How do you document decisions without creating excessive overhead?
+
+**Answer**
+
+I use concise architecture or technical decision records.
+
+Each record captures the context, considered options, selected approach, tradeoffs, owner, and conditions for reconsideration.
+
+Documentation should help future engineers understand why a decision was made rather than simply describe the resulting implementation.
+
+## Product judgment, value, and adoption (71–80)
+
+### 71. How do you translate a customer request into product feedback?
+
+**Answer**
+
+I describe the underlying workflow need, affected users, frequency, business impact, and current workaround.
+
+I distinguish the requested implementation from the actual requirement.
+
+I also provide evidence about whether the same need appears across other customer environments.
+
+### 72. How do you avoid creating a separate product for every customer?
+
+**Answer**
+
+I identify common capabilities and use configuration, stable extension points, adapters, and reusable components for legitimate differences.
+
+I isolate customer-specific behavior behind clear boundaries.
+
+Customizations should have explicit ownership and maintenance expectations rather than spreading throughout the core codebase.
+
+### 73. When should a customer-specific capability become a core feature?
+
+**Answer**
+
+A capability becomes a candidate for productization when the underlying need is shared, the solution can be generalized, and it aligns with product strategy.
+
+I provide evidence about customer demand, expected value, technical feasibility, and maintenance cost.
+
+The product team evaluates that evidence alongside its broader roadmap.
+
+### 74. How do you measure customer value?
+
+**Answer**
+
+I compare the agreed business outcome with its baseline while accounting for quality, adoption, implementation effort, and operating costs.
+
+Potential measures include reduced cycle time, fewer errors, increased throughput, and improved task completion.
+
+I distinguish measured results from projected benefits and avoid overstating causality.
+
+### 75. Why might a technically correct solution fail?
+
+**Answer**
+
+A technically correct solution may address the wrong problem, introduce workflow friction, lack organizational support, or fail to earn user trust.
+
+Users may also lack training, permissions, incentives, or confidence in the system.
+
+I investigate operational and organizational conditions alongside technical behavior.
+
+### 76. How do you improve adoption?
+
+**Answer**
+
+I involve representative users during discovery and implementation.
+
+I reduce onboarding friction, integrate the solution into existing workflows, and provide appropriate training and feedback channels.
+
+I monitor task completion and abandonment to identify where users experience difficulties.
+
+### 77. What do you do when users keep using the old process?
+
+**Answer**
+
+I investigate when users return to the previous workflow and why.
+
+Possible causes include missing capabilities, slower performance, unfamiliar interfaces, access restrictions, or unreliable results.
+
+I address the highest-impact obstacle and validate improvements before recommending retirement of the previous process.
+
+### 78. How do you balance speed and quality?
+
+**Answer**
+
+I adjust scope and rollout sequencing rather than removing essential engineering controls.
+
+A limited pilot can accelerate learning while restricting exposure to operational risks.
+
+I document remaining limitations and establish the work required before expanding to broader production usage.
+
+### 79. How do you manage technical debt?
+
+**Answer**
+
+I document deliberate shortcuts, their justification, consequences, and ownership.
+
+I prioritize repayment based on reliability risks, maintenance costs, and future work that the debt blocks.
+
+Temporary decisions should have explicit review conditions so they do not become permanent architectural dependencies.
+
+### 80. What should happen after a successful pilot?
+
+**Answer**
+
+I review the pilot against its success criteria and identify assumptions that change at larger scale.
+
+I evaluate capacity, permissions, operating costs, support requirements, onboarding, and additional failure scenarios.
+
+A successful pilot provides evidence within its tested conditions; it does not automatically establish enterprise-wide readiness.
