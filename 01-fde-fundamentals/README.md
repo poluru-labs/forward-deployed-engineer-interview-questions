@@ -959,3 +959,211 @@ I review the pilot against its success criteria and identify assumptions that ch
 I evaluate capacity, permissions, operating costs, support requirements, onboarding, and additional failure scenarios.
 
 A successful pilot provides evidence within its tested conditions; it does not automatically establish enterprise-wide readiness.
+
+## Security, risk, and AI judgment (81–90)
+
+### 81. What does least privilege mean in practice?
+
+**Answer**
+
+Least privilege means granting identities only the access required to perform authorized tasks.
+
+I scope permissions to appropriate resources and actions, separate environments, and review access over time.
+
+I avoid shared administrator credentials and unrestricted service accounts as integration shortcuts.
+
+### 82. How should application secrets be handled?
+
+**Answer**
+
+I use approved secrets management mechanisms with controlled access, rotation, and revocation capabilities.
+
+Secrets should not appear in source control, frontend bundles, application logs, or unprotected configuration files.
+
+Where supported, I prefer short-lived credentials and managed workload identities.
+
+### 83. What is tenant isolation?
+
+**Answer**
+
+Tenant isolation prevents one customer’s identities or workloads from accessing another customer’s resources.
+
+I enforce tenant boundaries in authorization, database queries, storage, caches, background jobs, and AI retrieval where applicable.
+
+I test unauthorized cross-tenant access explicitly rather than relying on frontend filtering.
+
+### 84. How do you handle sensitive customer data during development?
+
+**Answer**
+
+I minimize the data collected, copied, and retained.
+
+I use approved environments and prefer synthetic or properly de-identified data where suitable.
+
+I also evaluate logs, analytics, backups, AI model providers, and third-party services for unintended exposure.
+
+### 85. What do you do if a customer asks you to bypass a security control?
+
+**Answer**
+
+I explain the risk and work with the responsible security or system owner to identify an approved alternative.
+
+Options may include scoped temporary access, isolated environments, synthetic data, or revised workflows.
+
+Delivery urgency does not justify unauthorized access or bypassing enterprise governance.
+
+### 86. When is AI appropriate for a customer workflow?
+
+**Answer**
+
+AI is appropriate when its capabilities match the task, suitable information is available, and quality can be evaluated against a baseline.
+
+I compare AI with deterministic rules, conventional search, workflow automation, and process improvements.
+
+I consider error consequences, privacy, latency, cost, and human oversight before recommending deployment.
+
+### 87. What is a hallucination, and how do you reduce its impact?
+
+**Answer**
+
+A hallucination is generated information that is incorrect or unsupported despite appearing plausible.
+
+I use appropriate grounding, retrieval, structured outputs, validation, and abstention or escalation mechanisms.
+
+I evaluate representative failure scenarios because retrieval and prompt engineering cannot guarantee factual correctness.
+
+### 88. How do you evaluate an AI proof of concept?
+
+**Answer**
+
+I establish representative tasks, baseline performance, scoring criteria, and acceptable failure thresholds before optimization.
+
+I measure answer quality, task completion, latency, cost, and required human review.
+
+I maintain held-out evaluation cases and analyze failure categories rather than relying exclusively on aggregate scores.
+
+### 89. When should a human remain in the loop?
+
+**Answer**
+
+Human oversight is appropriate when errors carry significant consequences, uncertainty is high, or actions are difficult to reverse.
+
+I define what reviewers must verify and provide sufficient context, evidence, and authority to intervene.
+
+I also measure review workload and effectiveness to ensure approvals remain meaningful.
+
+### 90. What is prompt injection, and why should an FDE care?
+
+**Answer**
+
+Prompt injection occurs when untrusted content attempts to influence an AI system’s instructions or behavior.
+
+Customer documents, retrieved records, websites, and tool responses may contain such content.
+
+I treat external content as untrusted data and enforce authorization, tool restrictions, and consequential-action controls outside the model.
+
+## Behavioral and practical scenarios (91–100)
+
+For experience-based questions, use genuine projects and measured results where available. Clearly distinguish personal contributions from team achievements.
+
+For hypothetical scenarios, explain assumptions and engineering decisions without presenting invented results as past experience.
+
+### 91. Tell me about a time you solved an ambiguous problem.
+
+**Answer**
+
+I would select a real project where requirements, ownership, or technical direction were initially unclear.
+
+I would explain how I gathered evidence, identified the highest-risk assumptions, narrowed the problem, and established a practical delivery plan.
+
+The answer should conclude with the actual outcome and what I learned about managing ambiguity.
+
+### 92. Tell me about a project that failed.
+
+**Answer**
+
+I would choose a genuine example where the project did not meet an agreed technical or business objective.
+
+I would explain my contribution, the warning signs, how the team responded, and which decisions could have been improved.
+
+The strongest evidence of learning is a specific change to a later engineering practice.
+
+### 93. Describe a disagreement with a customer or teammate.
+
+**Answer**
+
+I would explain the competing requirements or technical perspectives fairly.
+
+I would describe how I evaluated evidence, listened to concerns, compared alternatives, and involved the appropriate decision owner.
+
+The answer should demonstrate constructive disagreement rather than simply establishing that my original position was correct.
+
+### 94. You have one week to deliver a pilot. What do you do?
+
+**Answer**
+
+I immediately establish the outcome, intended users, deployment environment, and acceptance criteria.
+
+I select one complete workflow and validate access, data, and integration dependencies early.
+
+I build a thin end-to-end implementation, collect user feedback, and reserve time for validation, deployment, and communicating limitations.
+
+### 95. A customer says the application is slow. How do you respond?
+
+**Answer**
+
+I identify the affected workflow, users, timing, environment, and expected performance.
+
+I trace browser rendering, network requests, backend processing, database queries, and external dependencies.
+
+I validate the improvement against the same representative workload and check for regressions elsewhere.
+
+### 96. An integration works in testing but fails in production. What do you check?
+
+**Answer**
+
+I assess customer impact and identify a safe mitigation.
+
+I compare environment configuration, credentials, authorization, network policies, dependency versions, quotas, and production data characteristics.
+
+I use correlated logs and request identifiers to isolate the failure and introduce a regression check before redeployment.
+
+### 97. A sponsor wants to launch, but users say the workflow is not ready. What do you do?
+
+**Answer**
+
+I gather concrete examples and compare them with the agreed acceptance criteria.
+
+I explain the business and operational consequences of launching with unresolved issues.
+
+I recommend fixing critical blockers, narrowing the rollout, or extending the pilot, with remaining risks explicitly documented.
+
+### 98. Two customers have urgent issues at the same time. How do you prioritize?
+
+**Answer**
+
+I evaluate severity, affected users, business impact, time sensitivity, commitments, and available workarounds.
+
+I coordinate ownership and specialist assistance so investigations can proceed in parallel where possible.
+
+I communicate priorities and update expectations to both customers and escalate capacity conflicts.
+
+### 99. What would your first 30, 60, and 90 days look like?
+
+**Answer**
+
+During the first 30 days, I would learn the product architecture, deployment model, customer workflows, engineering standards, and support processes.
+
+By 60 days, I would aim to own a bounded customer deliverable from discovery through validation.
+
+By 90 days, I would aim to own an agreed customer outcome and contribute reusable technical improvements based on deployment experience.
+
+### 100. What questions should you ask the interviewer about the FDE role?
+
+**Answer**
+
+I would ask how customer engagements are scoped, how much time is spent writing production code, and how responsibilities are divided between FDE, product, sales, and support teams.
+
+I would also ask who owns solutions after launch, how customer value is measured, and how recurring deployment requirements influence the product roadmap.
+
+A recent engagement example can reveal more about the actual role than a generic job description.
