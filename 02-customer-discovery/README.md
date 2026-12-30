@@ -725,3 +725,167 @@ I document the hypothesis, evidence and decision. I distinguish implementation d
 I observe representative users completing realistic tasks, including keyboard and assistive technology use where relevant. I measure completion, errors and friction.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Communication, adoption and handoff
+
+### 81. How do you communicate architecture?
+
+**Answer**
+
+I tailor diagrams to the audience, showing context for executives and interfaces or sequences for engineers. I explain trade-offs and unresolved assumptions.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 82. How do you write a discovery summary?
+
+**Answer**
+
+I include the problem, evidence, outcomes, proposed options, constraints, decisions and next actions. I keep detailed technical artifacts linked rather than duplicating them.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 83. How do you present a demo?
+
+**Answer**
+
+I demonstrate a representative workflow and its failure behavior. I distinguish implemented functionality from mock data and planned capabilities.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 84. How do you handle negative feedback?
+
+**Answer**
+
+I ask for concrete examples and determine whether the issue is usability, correctness or expectation mismatch. I prioritize fixes against agreed outcomes.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 85. How do you drive adoption?
+
+**Answer**
+
+I involve users early, integrate into existing workflows and provide role-specific training. I measure meaningful usage and address barriers.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 86. How do you train customer teams?
+
+**Answer**
+
+I provide task-based exercises, operational runbooks and troubleshooting examples. I verify that designated owners can perform critical tasks independently.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 87. How do you prepare production handoff?
+
+**Answer**
+
+I deliver architecture diagrams, deployment instructions, dashboards, alerts, runbooks and ownership details. I validate recovery and escalation procedures.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 88. How do you define operational ownership?
+
+**Answer**
+
+I assign service, data, security and incident responsibilities with escalation paths. I clarify support boundaries and maintenance obligations.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 89. How do you collect post-launch feedback?
+
+**Answer**
+
+I combine telemetry, support tickets and structured user interviews. I maintain a prioritized backlog tied to outcomes and reliability.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 90. How do you close discovery?
+
+**Answer**
+
+I obtain agreement on scope, acceptance criteria, architecture direction, risks and owners. I record remaining unknowns and their validation plan.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Behavioral and customer scenarios
+
+### 91. How would you handle an unhappy customer?
+
+**Answer**
+
+I listen, establish the impact and confirm the facts. I agree on a recovery plan, owner and update cadence, then verify resolution with the customer.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 92. How would you handle a difficult customer decision?
+
+**Answer**
+
+I clarify competing goals, present evidence and explain trade-offs. I respect the authorized decision while documenting risks and escalation needs.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 93. What if the customer requests an unnecessary feature?
+
+**Answer**
+
+I ask what outcome the feature supports and compare simpler alternatives. I recommend a small validation exercise before committing substantial effort.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 94. What if customer data is unreliable?
+
+**Answer**
+
+I quantify quality issues, identify owners and define remediation. I restrict or defer functionality that cannot safely operate with the available data.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 95. What if a stakeholder rejects your design?
+
+**Answer**
+
+I ask which requirement or constraint it fails, then compare alternatives using agreed criteria. I revise the design when evidence supports the change.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 96. What if production access is delayed?
+
+**Answer**
+
+I use approved synthetic data or a sandbox to validate independent components. I update the delivery plan and avoid claiming end-to-end validation.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 97. What if a pilot succeeds but adoption is low?
+
+**Answer**
+
+I investigate workflow friction, trust, incentives and training. I distinguish technical success from realized value and address the actual adoption barrier.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 98. What if the customer wants full automation immediately?
+
+**Answer**
+
+I propose a staged rollout from observation to assistance to controlled action. I require evidence and approvals before increasing autonomy.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 99. How would you discover requirements for a support assistant?
+
+**Answer**
+
+I map ticket handling, knowledge sources, permissions and escalation. I establish resolution quality, handling time and safe abstention criteria before designing retrieval or tools.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 100. How would you discover requirements for an enterprise modernization?
+
+**Answer**
+
+I map critical journeys, legacy dependencies, data ownership and release constraints. I propose incremental migration slices with coexistence, rollback and measurable outcomes.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
