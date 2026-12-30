@@ -9,6 +9,10 @@ This guide contains 150 practice questions and answers. They are original or rec
 - [Quick cheatsheet](#quick-cheatsheet)
 - [Study map](#study-map)
 - [Interview questions and answers](#interview-questions-and-answers)
+- [Reusable discovery brief](#reusable-discovery-brief)
+- [Architecture decision record](#architecture-decision-record)
+- [Discovery exit criteria](#discovery-exit-criteria)
+- [Related guides](#related-guides)
 
 ## Quick cheatsheet
 
@@ -1299,3 +1303,91 @@ I establish system-of-record boundaries and delegated permissions. I start with 
 I deliver the agreed problem and success metrics, workflow maps, current and target architecture, requirements, ADRs, risks, pilot plan and ownership. I make unresolved decisions explicit and define the next validation gate.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+## Reusable discovery brief
+
+```text
+Customer / initiative:
+Sponsor and accountable owner:
+Users and affected workflow:
+Current problem and evidence:
+Baseline / target / measurement window:
+Current architecture and system owners:
+Data sources, classification and access:
+Functional and nonfunctional requirements:
+Integration contracts and dependencies:
+Security, accessibility and compliance constraints:
+Architecture options and trade-offs:
+Pilot scope and exclusions:
+Acceptance criteria and guardrails:
+Rollout, rollback and support plan:
+Open assumptions and risks:
+Next decision, owner and date:
+```
+
+### Architecture artifacts
+
+| Artifact | Purpose |
+| --- | --- |
+| C4 context and container diagrams | Boundaries and dependencies |
+| Sequence and swimlane diagrams | Runtime interactions and workflow ownership |
+| Data flow diagram and ERD | Data movement, ownership and relationships |
+| Threat model | Trust boundaries, threats and mitigations |
+| API contracts | Interfaces, errors and compatibility |
+| ADRs | Decisions and trade-offs |
+| Runbooks and SLOs | Production support and reliability |
+| Evaluation dataset | Repeatable AI quality and safety validation |
+
+## Architecture decision record
+
+```text
+ADR ID / title:
+Status / date / owner:
+Context and constraints:
+Options considered:
+Decision and rationale:
+Positive and negative consequences:
+Security and operational implications:
+Validation evidence:
+Review trigger:
+```
+
+## Risk and assumption register
+
+| ID | Risk or assumption | Impact | Likelihood / confidence | Validation or mitigation | Owner | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| R-01 | API quota may constrain peak traffic | High | Unknown | Test approved sandbox and confirm limits | Integration owner | Open |
+
+## Requirements traceability matrix
+
+| ID | Business outcome | Requirement | Acceptance criterion | Design reference | Owner |
+| --- | --- | --- | --- | --- | --- |
+| REQ-01 | Reduce case handling time | Retrieve authorized knowledge | No unauthorized documents in access-control tests; agreed quality threshold met | ADR-01 | Product owner |
+
+## Discovery exit criteria
+
+- [ ] Problem, baseline, target and measurement owner agreed.
+- [ ] Representative workflows and exceptions validated.
+- [ ] Current architecture, dependencies and data ownership mapped.
+- [ ] Security, privacy, accessibility and operational constraints identified.
+- [ ] Architecture options and material trade-offs documented.
+- [ ] Pilot scope, exclusions and acceptance criteria agreed.
+- [ ] Critical assumptions tested or assigned validation owners.
+- [ ] Rollout, rollback and support responsibilities defined.
+- [ ] Remaining risks and next decision explicitly recorded.
+
+## Common discovery mistakes
+
+- Selecting a framework before understanding the workflow.
+- Treating a successful demo as proof of production readiness.
+- Measuring adoption without measuring business value.
+- Ignoring data ownership, access controls and exception paths.
+- Introducing microservices or agents without a demonstrated need.
+- Committing to dates before validating external dependencies.
+
+## Related guides
+
+- [FDE fundamentals](../01-fde-fundamentals/README.md)
+- [System design](../03-system-design/README.md)
+- [Customer deployment](../17-customer-deployment/README.md)
+- [Behavioral leadership](../19-behavioral-leadership/README.md)
