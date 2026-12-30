@@ -233,3 +233,167 @@ I triangulate user accounts, observed workflows and system evidence. I circulate
 I identify differences in roles, workflow variants and incentives. I document the disagreement and seek representative evidence instead of averaging incompatible requirements.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Stakeholders and alignment
+
+### 21. How do you identify stakeholders?
+
+**Answer**
+
+I map sponsors, users, process owners, engineering, security, data owners and operations. I identify who approves scope, access, deployment and acceptance.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 22. How do you identify the decision maker?
+
+**Answer**
+
+I ask who controls funding, risk acceptance and production approval. Different decisions may have different accountable owners.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 23. How do you manage stakeholder conflict?
+
+**Answer**
+
+I establish shared evaluation criteria, present options and quantify consequences. I escalate unresolved decisions to the accountable owner and record the outcome.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 24. How do you use RACI?
+
+**Answer**
+
+I assign responsible, accountable, consulted and informed roles for deliverables and decisions. I avoid multiple accountable owners for a single decision where possible.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 25. How do you build trust?
+
+**Answer**
+
+I make small commitments, communicate limitations early and demonstrate working increments. I do not promise capabilities before feasibility is established.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 26. How do you manage an unavailable sponsor?
+
+**Answer**
+
+I identify a delegated decision maker and document decisions that cannot proceed. I avoid silently assuming approval for scope or risk changes.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 27. How do you align engineering and business teams?
+
+**Answer**
+
+I connect each technical requirement to a workflow and measurable outcome. I use shared diagrams and acceptance criteria rather than separate incompatible narratives.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 28. How do you work with security teams?
+
+**Answer**
+
+I engage them early with data flows, trust boundaries and proposed controls. I track approvals as dependencies, not last-minute deployment tasks.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 29. How do you manage stakeholder expectations?
+
+**Answer**
+
+I distinguish committed scope, candidate enhancements and unresolved assumptions. I communicate changes with impact on cost, schedule and outcomes.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 30. How do you close an alignment meeting?
+
+**Answer**
+
+I summarize decisions, dissent, actions, owners and due dates. I request explicit confirmation for consequential decisions.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Workflow and problem framing
+
+### 31. How do you map a workflow?
+
+**Answer**
+
+I identify triggers, actors, inputs, decisions, outputs and exceptions. I use a swimlane or sequence diagram to expose handoffs and system dependencies.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 32. How do you write a problem statement?
+
+**Answer**
+
+I describe the affected actor, current failure, evidence, business impact and desired outcome without embedding a preferred technology.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 33. How do you define system boundaries?
+
+**Answer**
+
+I map responsibilities, data ownership and external dependencies. I distinguish what the solution controls from systems it merely integrates with.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 34. How do you find bottlenecks?
+
+**Answer**
+
+I measure queue time, processing time and rework at each stage. I prioritize the constraint that limits end-to-end throughput rather than optimizing isolated steps.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 35. How do you handle workflow exceptions?
+
+**Answer**
+
+I categorize common and high-risk exceptions, define escalation paths and include representative cases in acceptance tests.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 36. How do you identify automation opportunities?
+
+**Answer**
+
+I look for repeatable, measurable tasks with stable inputs and clear decision rules. I consider human judgment, reversibility and consequences before automating.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 37. How do you separate needs from wants?
+
+**Answer**
+
+I connect each request to an outcome and ask what happens if it is omitted. I classify mandatory constraints separately from preferences.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 38. How do you model business rules?
+
+**Answer**
+
+I capture inputs, conditions, decisions, owners and exceptions in decision tables. I keep policy logic testable and versioned where practical.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 39. How do you handle multiple workflow variants?
+
+**Answer**
+
+I identify common capabilities and explicit variation points. I avoid forcing incompatible processes into one implementation merely to simplify the diagram.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 40. How do you define the future workflow?
+
+**Answer**
+
+I describe how work changes for users, systems and operators, including failure recovery. I validate it with stakeholders before committing to implementation.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
