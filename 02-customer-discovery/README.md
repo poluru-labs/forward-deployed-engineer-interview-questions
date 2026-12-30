@@ -561,3 +561,167 @@ I document supported interfaces, failure behavior and change constraints. I cons
 I present validated capabilities, unresolved risks, alternatives and evidence needed for a decision. I avoid unconditional commitments based on a demo.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Prioritization, scope and pilots
+
+### 61. How do you prioritize requirements?
+
+**Answer**
+
+I compare business impact, risk reduction, effort and dependencies. I treat legal and security obligations as constraints rather than optional scoring items.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 62. How do you define an MVP?
+
+**Answer**
+
+I choose one end-to-end workflow that proves value and feasibility. I include essential security, accessibility and operational controls from the start.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 63. How do you manage scope creep?
+
+**Answer**
+
+I maintain an agreed baseline and assess new requests against outcomes and delivery impact. I ask the accountable owner to approve changes or trade-offs.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 64. How do you choose a pilot?
+
+**Answer**
+
+I select a representative cohort, manageable risk and measurable baseline. I define success, failure and expansion criteria before launch.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 65. How do you estimate delivery?
+
+**Answer**
+
+I decompose work into capabilities, integrations and validation tasks. I communicate ranges, assumptions and dependency uncertainty rather than false precision.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 66. How do you handle tight deadlines?
+
+**Answer**
+
+I reduce optional scope and sequence delivery around critical dependencies. I do not silently remove security or correctness requirements.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 67. How do you define acceptance criteria?
+
+**Answer**
+
+I specify observable behavior, representative inputs, exceptions and measurable thresholds. I agree on who validates each criterion.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 68. How do you plan rollout?
+
+**Answer**
+
+I choose staged exposure with monitoring, feature flags where appropriate and rollback criteria. I verify that operational teams can support each stage.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 69. How do you manage dependencies?
+
+**Answer**
+
+I track dependency owner, needed date, status and fallback. I surface critical-path risks early and adjust sequencing when necessary.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 70. How do you decide not to build?
+
+**Answer**
+
+I recommend stopping when expected value, feasibility or risk fails agreed thresholds. I document alternatives and evidence rather than treating sunk cost as justification.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Experiments, AI and validation
+
+### 71. How do you design a technical spike?
+
+**Answer**
+
+I define one uncertainty, a timebox, a test and a decision criterion. I discard exploratory code unless it meets production standards.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 72. How do you distinguish prototype from production?
+
+**Answer**
+
+I use prototypes to validate assumptions; production requires security, reliability, testing, support and lifecycle ownership. I label demo limitations explicitly.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 73. How do you decide whether AI is needed?
+
+**Answer**
+
+I compare deterministic rules, search, conventional ML and generative AI. I choose AI only when its capabilities justify additional uncertainty and operating cost.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 74. How do you validate an AI use case?
+
+**Answer**
+
+I build representative evaluation cases with expected outcomes and failure categories. I measure task success, grounding, safety, latency and cost against a baseline.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 75. How do you evaluate RAG?
+
+**Answer**
+
+I measure retrieval relevance and authorization separately from answer correctness and citation support. I test stale, missing and conflicting documents.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 76. How do you validate an agent?
+
+**Answer**
+
+I test tool selection, argument correctness, permission enforcement, task completion and recovery. I constrain actions and require approval for consequential writes.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 77. How do you handle hallucinations?
+
+**Answer**
+
+I ground answers in authorized evidence, require abstention when evidence is insufficient and evaluate unsupported claims. I do not assume prompting eliminates the risk.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 78. How do you run a controlled pilot?
+
+**Answer**
+
+I define cohort, baseline, metrics, guardrails and duration before exposure. I review outcomes and adverse effects before expanding.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 79. How do you handle failed experiments?
+
+**Answer**
+
+I document the hypothesis, evidence and decision. I distinguish implementation defects from invalid assumptions and avoid repeating tests without a reason.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 80. How do you validate usability?
+
+**Answer**
+
+I observe representative users completing realistic tasks, including keyboard and assistive technology use where relevant. I measure completion, errors and friction.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
