@@ -589,3 +589,105 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Optimize dominant costs against SLOs; cheaper infrastructure can increase operational or correction costs.
 
 **Tags:** #CostEngineering #CompanyUnverified #AmazonRelevant
+
+## Messaging and data pipelines
+
+### 51. When should you use a queue?
+
+**Answer**
+
+**Architecture approach:** I queue work when delayed completion is acceptable, bursts need buffering or processing needs independent retries.
+
+**Tradeoffs and validation:** Durably accept jobs, expose status and define cancellation; synchronous calls remain appropriate for immediate decisions.
+
+**Tags:** #AsynchronousProcessing #CompanyUnverified #AmazonRelevant
+
+### 52. How do work queues and publish-subscribe differ?
+
+**Answer**
+
+**Architecture approach:** A work queue distributes attempts among competing workers; pub-sub delivers to independent subscriptions. Retained logs may support replay.
+
+**Tradeoffs and validation:** Verify broker-specific durability and ordering; isolate slow consumers and their recovery policies.
+
+**Tags:** #MessagingPatterns #CompanyUnverified #AmazonRelevant
+
+### 53. How do you make consumers safe under redelivery?
+
+**Answer**
+
+**Architecture approach:** I use stable event IDs and atomically record the local effect and deduplication state where possible. I acknowledge after durable completion.
+
+**Tradeoffs and validation:** External effects need downstream idempotency or reconciliation; retention must cover the supported replay window.
+
+**Tags:** #ConsumerIdempotency #CompanyUnverified #AmazonRelevant
+
+### 54. How do you preserve event ordering while scaling?
+
+**Answer**
+
+**Architecture approach:** I determine whether order is global or per entity. Partition by entity and preserve order during consumer execution.
+
+**Tradeoffs and validation:** Handle gaps, duplicates and late events; parallel execution can undo broker ordering guarantees.
+
+**Tags:** #EventOrdering #CompanyUnverified #AmazonRelevant
+
+### 55. How do you manage poison messages?
+
+**Answer**
+
+**Architecture approach:** I distinguish transient failures from permanent invalid input, bound retries and route exhausted work to an inspectable failure state.
+
+**Tradeoffs and validation:** Define ownership, repair and controlled replay; skipping an event may invalidate later events for that entity.
+
+**Tags:** #PoisonMessages #CompanyUnverified #AmazonRelevant
+
+### 56. When do you choose batch versus streaming?
+
+**Answer**
+
+**Architecture approach:** I choose the simplest processing model that meets the business decision deadline. Streaming is justified by meaningful low-latency value.
+
+**Tradeoffs and validation:** Both require validation and recovery; streaming also needs explicit event-time and late-data policies.
+
+**Tags:** #BatchVsStreaming #CompanyUnverified #AmazonRelevant
+
+### 57. How do you design customer database CDC?
+
+**Answer**
+
+**Architecture approach:** I confirm approved source access and coordinate an initial snapshot with a log position. I track changes, deletes, checkpoints and schema versions.
+
+**Tradeoffs and validation:** Monitor lag against source-log retention and plan resnapshot; row changes are not necessarily domain events.
+
+**Tags:** #ChangeDataCapture #CompanyUnverified #AmazonRelevant
+
+### 58. How do you design replayable pipelines?
+
+**Answer**
+
+**Architecture approach:** I retain approved source events, stable IDs, lineage and transformation versions. I separate replayable derivations from irreversible actions.
+
+**Tradeoffs and validation:** Rebuild into isolated destinations or use safe updates; respect deletion and current authorization during replay.
+
+**Tags:** #Replay #CompanyUnverified #AmazonRelevant
+
+### 59. How do you evolve event schemas?
+
+**Answer**
+
+**Architecture approach:** I establish compatibility rules and validate producer and consumer changes. I preserve semantic meaning and version breaking changes.
+
+**Tradeoffs and validation:** Changing currency units without changing the contract can silently corrupt data; test old-event replay.
+
+**Tags:** #EventSchemas #CompanyUnverified #AmazonRelevant
+
+### 60. How do you detect silent data loss?
+
+**Answer**
+
+**Architecture approach:** I reconcile stable IDs, totals and domain invariants across defined windows, accounting for expected lag and transformations.
+
+**Tradeoffs and validation:** Matching counts can hide missing and duplicated records; repair through an auditable process with verification.
+
+**Tags:** #DataReconciliation #CompanyUnverified #AmazonRelevant
