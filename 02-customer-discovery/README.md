@@ -1053,3 +1053,167 @@ I identify classification, lineage, access, retention and deletion obligations. 
 I compare exact, lexical, semantic and hybrid retrieval using representative queries. I evaluate relevance, freshness, authorization and operating cost before choosing an index.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+## Security, infrastructure and operations
+
+### 121. How do you conduct security discovery?
+
+**Answer**
+
+I classify assets, map trust boundaries and model threats with security owners. I translate controls into testable requirements and track residual risk.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 122. How do you discover identity requirements?
+
+**Answer**
+
+I identify users, workloads, identity providers, roles and delegation. I distinguish authentication from authorization and enforce least privilege at the service boundary.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 123. How do you design tenant isolation?
+
+**Answer**
+
+I assess isolation requirements across storage, compute, caches, indexes and telemetry. I enforce tenant context server-side and test cross-tenant access denial.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 124. How do you select cloud and deployment models?
+
+**Answer**
+
+I compare customer policy, residency, network connectivity, managed services and operational skills. I document trade-offs between SaaS, customer cloud and on-premises deployment.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 125. How do you discover scalability requirements?
+
+**Answer**
+
+I estimate concurrency, traffic distribution, data growth and dependency limits. I validate bottlenecks with load tests and plan capacity with headroom.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 126. How do you define latency budgets?
+
+**Answer**
+
+I set end-to-end percentile targets for critical journeys and allocate budgets across dependencies. I measure real user experience and avoid hiding tail latency behind averages.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 127. How do you define disaster recovery?
+
+**Answer**
+
+I agree on RTO and RPO per capability, then design backups, replication and recovery procedures. I verify recovery through restore tests rather than assuming backups are sufficient.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 128. How do you discover observability needs?
+
+**Answer**
+
+I identify critical journeys, SLIs and failure modes. I define correlated logs, metrics and traces with privacy controls, actionable alerts and named owners.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 129. How do you assess CI/CD readiness?
+
+**Answer**
+
+I inspect build reproducibility, automated tests, artifact promotion, secrets and approval controls. I establish safe rollout and rollback procedures appropriate to the environment.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 130. How do you assess operational readiness?
+
+**Answer**
+
+I review SLOs, dashboards, capacity, incident response, dependency support and recovery evidence. I require accountable owners and explicit risk acceptance before launch.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+## AI, RAG, agents and MCP
+
+### 131. How do you discover enterprise AI architecture?
+
+**Answer**
+
+I map the experience, orchestration, model, knowledge, tool integration and governance concerns. I establish trust boundaries, evaluation criteria and cost constraints before selecting frameworks.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 132. When do you recommend RAG?
+
+**Answer**
+
+I use retrieval when answers depend on changing or private knowledge. I enforce document authorization before ranking or exposing content, track provenance and evaluate retrieval and generation separately.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 133. When is an AI agent necessary?
+
+**Answer**
+
+I choose agents for tasks requiring dynamic decisions or tool selection when fixed workflows are insufficient. I prefer deterministic orchestration for predictable steps and constrain agent permissions.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 134. When do you use multiple agents?
+
+**Answer**
+
+I require evidence that specialized roles or isolation improve outcomes over a single agent. I evaluate coordination overhead, state consistency, latency and failure propagation.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 135. How do you discover MCP requirements?
+
+**Answer**
+
+I identify host, client and server responsibilities, approved tools and resources, authentication and authorization. I treat MCP as an integration protocol, not a substitute for access control or business validation.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 136. How do you select a model?
+
+**Answer**
+
+I benchmark candidate models on representative tasks, quality, latency, cost, privacy and deployment constraints. I consider smaller models and deterministic components where they meet requirements.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 137. How do you design agent memory and state?
+
+**Answer**
+
+I separate transient execution state from durable user or workflow records. I define retention, tenant isolation, provenance, concurrency and deletion rather than storing all conversation data indefinitely.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 138. How do you define AI guardrails?
+
+**Answer**
+
+I treat retrieved content as untrusted, constrain tools with allowlists and server-side validation, and require human approval for consequential actions. I use idempotency and audit records for approved writes.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 139. How do you design AI evaluation and monitoring?
+
+**Answer**
+
+I maintain versioned datasets covering normal, edge and adversarial cases. I track task success, groundedness, tool errors, latency and cost; I review regressions before promotion.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 140. How do you estimate AI cost and capacity?
+
+**Answer**
+
+I model input and output tokens, retrieval, tool calls, retries and concurrency. I test realistic workloads and enforce budgets, timeouts and bounded execution.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
