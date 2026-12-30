@@ -691,3 +691,105 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Matching counts can hide missing and duplicated records; repair through an auditable process with verification.
 
 **Tags:** #DataReconciliation #CompanyUnverified #AmazonRelevant
+
+## Reliability, observability and deployment
+
+### 61. How do SLIs, SLOs and SLAs differ?
+
+**Answer**
+
+**Architecture approach:** An SLI measures behavior, an SLO sets a target, and an SLA is an agreement that may specify consequences. I select indicators tied to user outcomes.
+
+**Tradeoffs and validation:** Measure background completion separately from API acceptance and define eligible events and exclusions.
+
+**Tags:** #ServiceObjectives #CompanyUnverified #AmazonRelevant
+
+### 62. How do you avoid single points of failure?
+
+**Answer**
+
+**Architecture approach:** I trace request and recovery paths, distribute redundancy across independent failure domains and verify surviving capacity.
+
+**Tradeoffs and validation:** Shared identity, DNS, credentials or databases can defeat redundant application instances; test failover.
+
+**Tags:** #FailureDomains #CompanyUnverified #AmazonRelevant
+
+### 63. How do circuit breakers, bulkheads and load shedding differ?
+
+**Answer**
+
+**Architecture approach:** Breakers limit calls to unhealthy dependencies, bulkheads isolate resources, and shedding rejects excess work.
+
+**Tradeoffs and validation:** Coordinate thresholds with deadlines and retries; define user-visible degradation and recovery probes.
+
+**Tags:** #ResiliencePatterns #CompanyUnverified #AmazonRelevant
+
+### 64. How do you prevent retry storms?
+
+**Answer**
+
+**Architecture approach:** I retry suitable transient failures with bounded attempts, backoff, jitter and a total deadline. I avoid retry multiplication across layers.
+
+**Tradeoffs and validation:** Respect overload signals and use retry budgets; verify operations are safe to repeat.
+
+**Tags:** #RetryBudgets #CompanyUnverified #AmazonRelevant
+
+### 65. What observability do you include from the start?
+
+**Answer**
+
+**Architecture approach:** I instrument traffic, errors, latency, saturation and business completion. Correlated traces and structured logs expose dependency and queue behavior.
+
+**Tradeoffs and validation:** Protect sensitive data and control cardinality; alerts need actionable impact, an owner and runbook.
+
+**Tags:** #Observability #CompanyUnverified #AmazonRelevant
+
+### 66. How do you design disaster recovery?
+
+**Answer**
+
+**Architecture approach:** I agree on RTO and RPO per critical workflow, then design backups, replication, key recovery and infrastructure restoration.
+
+**Tradeoffs and validation:** Test actual restore time and business correctness; replicas can propagate corruption and deletion.
+
+**Tags:** #DisasterRecovery #CompanyUnverified #AmazonRelevant
+
+### 67. How do you roll out changes safely?
+
+**Answer**
+
+**Architecture approach:** I automate compatible deployments, use canaries or staged activation and compare health against stop criteria.
+
+**Tradeoffs and validation:** Plan roll-forward and rollback, including mixed versions, schema changes and irreversible side effects.
+
+**Tags:** #SafeDeployment #CompanyUnverified #AmazonRelevant
+
+### 68. When does multi-region architecture make sense?
+
+**Answer**
+
+**Architecture approach:** I use multiple regions for justified residency, latency, isolation or recovery needs. I specify write ownership, routing and replication.
+
+**Tradeoffs and validation:** Test failover and failback, surviving capacity and conflicts; multi-region does not guarantee zero downtime or loss.
+
+**Tags:** #MultiRegion #CompanyUnverified #AmazonRelevant
+
+### 69. How do you load-test an architecture?
+
+**Answer**
+
+**Architecture approach:** I reproduce request mix, data size, tenant skew and bursts. I test steady, spike, soak, cold-cache and selected failure scenarios.
+
+**Tradeoffs and validation:** Measure latency, errors, saturation and recovery; ensure the load generator is not the limiting resource.
+
+**Tags:** #LoadTesting #CompanyUnverified #AmazonRelevant
+
+### 70. What makes a system operationally maintainable?
+
+**Answer**
+
+**Architecture approach:** I establish ownership, repeatable deployment, diagnostics, dependency inventory, access controls and recovery runbooks.
+
+**Tradeoffs and validation:** Ask the receiving team to perform a routine operation and simulated incident before accepting handoff.
+
+**Tags:** #Operability #CompanyUnverified #AmazonRelevant
