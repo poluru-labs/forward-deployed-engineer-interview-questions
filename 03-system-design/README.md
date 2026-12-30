@@ -283,3 +283,105 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Protect interactive traffic from exports and define fail-open or fail-closed behavior for each limiting dependency.
 
 **Tags:** #AdmissionControl #CompanyUnverified #AmazonRelevant
+
+## Databases and storage
+
+### 21. How do you choose a database?
+
+**Answer**
+
+**Architecture approach:** I start with access patterns, invariants, relationships, growth and operational constraints. Relational storage is a strong default for transactional workflows; specialized stores address specific needs.
+
+**Tradeoffs and validation:** Compare actual transaction, indexing, backup and migration capabilities rather than SQL versus NoSQL slogans.
+
+**Tags:** #DatabaseSelection #CompanyUnverified #AmazonRelevant
+
+### 22. How do you design a data model?
+
+**Answer**
+
+**Architecture approach:** I identify entities, stable identifiers, lifecycle states, relationships and authoritative owners. I map important reads and writes to constraints.
+
+**Tradeoffs and validation:** Separate orders, reservations and payment attempts; test cancellation and uncertain payment outcomes.
+
+**Tags:** #DataModeling #CompanyUnverified #AmazonRelevant
+
+### 23. When should you normalize or denormalize?
+
+**Answer**
+
+**Architecture approach:** Normalization protects shared facts; denormalization optimizes specific read paths. I define the source of truth and update or repair strategy for copied data.
+
+**Tradeoffs and validation:** Decide whether historical records should preserve original values or display current values.
+
+**Tags:** #Normalization #CompanyUnverified #AmazonRelevant
+
+### 24. How do indexes help and what do they cost?
+
+**Answer**
+
+**Architecture approach:** I design indexes from filters, joins, ordering and query plans. Composite order and selectivity matter; indexes consume storage and write capacity.
+
+**Tradeoffs and validation:** Benchmark representative tenant-scoped queries and avoid indexing every field indiscriminately.
+
+**Tags:** #Indexing #CompanyUnverified #AmazonRelevant
+
+### 25. What does transaction isolation protect against?
+
+**Answer**
+
+**Architecture approach:** I identify the invariant and choose constraints, conditional writes, locks or an appropriate isolation level. Transactions alone do not make every read-modify-write safe.
+
+**Tradeoffs and validation:** Serializable transactions can abort; implement bounded retries and verify database-specific semantics.
+
+**Tags:** #TransactionIsolation #CompanyUnverified #AmazonRelevant
+
+### 26. How do replication and sharding differ?
+
+**Answer**
+
+**Architecture approach:** Replication copies data for durability, availability or reads. Sharding divides data and workload; each shard can have replicas.
+
+**Tradeoffs and validation:** Explain write authority, replica lag, routing, hot tenants and rebalancing.
+
+**Tags:** #ReplicationAndSharding #CompanyUnverified #AmazonRelevant
+
+### 27. How do you choose a partition key?
+
+**Answer**
+
+**Architecture approach:** I balance cardinality, distribution, locality and growth. I examine real tenant skew and avoid concentrating all current writes in one partition.
+
+**Tradeoffs and validation:** Hashing improves distribution but can hurt range queries; plan routing and data movement before resharding.
+
+**Tags:** #PartitionKeys #CompanyUnverified #AmazonRelevant
+
+### 28. How do you store large files?
+
+**Answer**
+
+**Architecture approach:** I store binary content in object storage and ownership, checksums, versions and lifecycle state in a database. Scoped upload sessions avoid proxying large payloads unnecessarily.
+
+**Tradeoffs and validation:** Verify completion before processing and reconcile orphaned objects or pending metadata.
+
+**Tags:** #ObjectStorage #CompanyUnverified #AmazonRelevant
+
+### 29. How do you keep a search index from becoming authoritative?
+
+**Answer**
+
+**Architecture approach:** I maintain canonical records separately and update a derived index using versioned changes. I monitor lag, rejected records and rebuild capability.
+
+**Tradeoffs and validation:** Enforce sufficiently current permissions and deletions at serving time; stale index entries must not expose restricted data.
+
+**Tags:** #SearchArchitecture #CompanyUnverified #AmazonRelevant
+
+### 30. How do you migrate a database schema safely?
+
+**Answer**
+
+**Architecture approach:** I use expand-and-contract: add compatible fields, deploy tolerant code, backfill, verify, switch and retire old fields.
+
+**Tradeoffs and validation:** Measure locks and replication lag; rollback of code may not reverse transformed or deleted data.
+
+**Tags:** #SchemaMigration #CompanyUnverified #AmazonRelevant
