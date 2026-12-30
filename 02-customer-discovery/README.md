@@ -889,3 +889,167 @@ I map ticket handling, knowledge sources, permissions and escalation. I establis
 I map critical journeys, legacy dependencies, data ownership and release constraints. I propose incremental migration slices with coexistence, rollback and measurable outcomes.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Enterprise architecture and modernization
+
+### 101. How do you conduct an architecture workshop?
+
+**Answer**
+
+I bring business, engineering, data, security and operations owners together around a real workflow. I capture current state, constraints, options and decisions in shared artifacts.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 102. How do you document current-state architecture?
+
+**Answer**
+
+I use C4 context and container views, data flows and critical sequences. I validate ownership, dependencies and actual deployment against available evidence.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 103. How do you define target-state architecture?
+
+**Answer**
+
+I derive capabilities and quality attributes from outcomes, then compare candidate designs. I document transition states, trade-offs and unresolved assumptions.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 104. How do you choose modernization versus replacement?
+
+**Answer**
+
+I compare change cost, operational risk, remaining useful life and migration feasibility. I favor incremental change when it can meet the outcome without disproportionate complexity.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 105. How do you identify domain boundaries?
+
+**Answer**
+
+I map business capabilities, vocabulary, invariants and ownership. I use bounded contexts to guide contracts, not automatically to create separate services.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 106. When do you recommend microservices?
+
+**Answer**
+
+I require a reason such as independent scaling, deployment or ownership. I compare a modular monolith and account for distributed consistency, networking and operational overhead.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 107. When do you recommend micro-frontends?
+
+**Answer**
+
+I assess independent team ownership and release needs against shared UX, runtime performance and dependency complexity. I define shell contracts, versioning and integration tests before adoption.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 108. How do you discover design system requirements?
+
+**Answer**
+
+I audit component duplication, accessibility, tokens and adoption across teams. I define contribution governance, versioning, migration and measurable reuse goals.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 109. How do you decide build versus buy?
+
+**Answer**
+
+I compare functional fit, integration, security, extensibility, lifecycle cost and exit options. I validate critical vendor claims with a proof of capability.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 110. How do you assess technical debt?
+
+**Answer**
+
+I connect debt to delivery delays, incidents, security exposure or operating cost. I prioritize remediation that unlocks outcomes rather than rewriting code for aesthetic reasons.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+## Data architecture, APIs and integrations
+
+### 111. How do you discover data architecture?
+
+**Answer**
+
+I map sources, consumers, ownership, identifiers, transformations and retention. I establish freshness, quality and access requirements for each critical data flow.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 112. How do you identify a system of record?
+
+**Answer**
+
+I agree on authoritative ownership for each entity or attribute. I document write authority, synchronization and conflict resolution across replicas.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 113. How do you choose consistency guarantees?
+
+**Answer**
+
+I identify business invariants and tolerance for stale reads. I use strong consistency where necessary and explicit eventual consistency with reconciliation elsewhere.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 114. How do you evaluate API readiness?
+
+**Answer**
+
+I inspect contracts, auth, quotas, sandbox availability and failure semantics. I test representative payloads and verify versioning and support commitments.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 115. How do you choose REST, GraphQL, gRPC or events?
+
+**Answer**
+
+I compare consumer needs, coupling, latency, compatibility and operational support. REST suits many resource APIs, GraphQL flexible reads, gRPC typed RPC, and events asynchronous notifications; none is universally best.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 116. When do you recommend event-driven architecture?
+
+**Answer**
+
+I use events when asynchronous decoupling or independent processing provides value. I define schema evolution, delivery semantics, idempotency, replay and dead-letter handling.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 117. How do you assess third-party integrations?
+
+**Answer**
+
+I review service limits, data handling, contractual availability and change policies. I design timeouts, bounded retries, circuit breakers and fallback behavior according to failure risk.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 118. How do you discover migration requirements?
+
+**Answer**
+
+I profile source data, map schemas and define reconciliation and cutover criteria. I plan repeatable migration, validation, rollback and handling of concurrent writes.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 119. How do you discover data governance needs?
+
+**Answer**
+
+I identify classification, lineage, access, retention and deletion obligations. I assign owners and design enforcement and audit mechanisms across derived stores.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 120. How do you select search architecture?
+
+**Answer**
+
+I compare exact, lexical, semantic and hybrid retrieval using representative queries. I evaluate relevance, freshness, authorization and operating cost before choosing an index.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
