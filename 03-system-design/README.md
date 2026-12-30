@@ -895,3 +895,274 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Evaluate upgrade burden, ownership and test coverage; generalize only when shared needs are demonstrated.
 
 **Tags:** #CustomerExtensions #CompanyUnverified #AmazonRelevant
+
+## AI systems and FDE deployment
+
+### 81. How do you design enterprise RAG?
+
+**Answer**
+
+**Architecture approach:** I separate ingestion from serving. Ingestion parses approved sources, tracks versions, chunks, permissions and provenance. Serving authenticates, retrieves authorized evidence, reranks when useful and generates grounded responses.
+
+**Tradeoffs and validation:** Evaluate retrieval recall, answer support, abstention, latency and cost separately. Enforce revocation, deletion and prompt-injection boundaries.
+
+**Tags:** #RAGArchitecture #CompanyUnverified #AmazonRelevant
+
+### 82. How do you choose keyword, vector or hybrid retrieval?
+
+**Answer**
+
+**Architecture approach:** Keyword search handles exact identifiers; vectors capture semantic similarity; hybrid combines signals. I compare representative queries and evidence judgments.
+
+**Tradeoffs and validation:** Measure recall at k, ranking quality, permission filtering and latency; exact codes and negation deserve dedicated tests.
+
+**Tags:** #RetrievalDesign #CompanyUnverified #AmazonRelevant
+
+### 83. How do you design an AI agent that updates customer systems?
+
+**Answer**
+
+**Architecture approach:** I use bounded workflow state and typed tools, potentially exposed through MCP. Trusted code validates arguments, permissions, policy and approval requirements before writes.
+
+**Tradeoffs and validation:** MCP is an integration protocol, not an authorization boundary. Record action outcomes, reconcile uncertain writes and bound steps, time and cost.
+
+**Tags:** #AgentArchitecture #CompanyUnverified #AmazonRelevant
+
+### 84. How do you control inference latency and cost?
+
+**Answer**
+
+**Architecture approach:** I measure retrieval, tool calls, token use, time to first output and total completion. I reduce unnecessary context and select models using evaluated task quality.
+
+**Tradeoffs and validation:** Streaming improves perceived responsiveness but may not reduce computation. Optimize cost per successful task, not tokens alone.
+
+**Tags:** #InferencePerformance #CompanyUnverified #AmazonRelevant
+
+### 85. What makes model fallback safe?
+
+**Answer**
+
+**Architecture approach:** I define trigger conditions and evaluate alternative models for quality, privacy, residency, latency and tool compatibility.
+
+**Tradeoffs and validation:** Bound attempts and expose degradation; use explicit failure or human handoff when no approved alternative meets requirements.
+
+**Tags:** #ModelFallback #CompanyUnverified #AmazonRelevant
+
+### 86. How do you release and monitor variable AI outputs?
+
+**Answer**
+
+**Architecture approach:** I version prompts, models, retrieval, tools and evaluation datasets. I run offline regression checks and staged releases with quality and safety stop criteria.
+
+**Tradeoffs and validation:** Monitor groundedness, task completion, corrections, latency and cost. Roll back the entire configuration, not just application code.
+
+**Tags:** #AIOperations #CompanyUnverified #AmazonRelevant
+
+### 87. How do you design for intermittent connectivity?
+
+**Answer**
+
+**Architecture approach:** I identify safe offline reads and actions, use durable local state and stable operation IDs, then synchronize through an authenticated protocol.
+
+**Tradeoffs and validation:** Define conflicts, stale data, device loss and revocation limits. Scarce-resource decisions may require online authority.
+
+**Tags:** #OfflineFirst #CompanyUnverified #AmazonRelevant
+
+### 88. How do you design bidirectional CRM integration?
+
+**Answer**
+
+**Architecture approach:** I assign authority per entity or field, map stable IDs and use supported events or polling with checkpoints.
+
+**Tradeoffs and validation:** Prevent update loops using provenance or versions; reconcile concurrent edits, deletes and partial failures under external quotas.
+
+**Tags:** #CRMIntegration #CompanyUnverified #AmazonRelevant
+
+### 89. How do you migrate a customer system with minimal downtime?
+
+**Answer**
+
+**Architecture approach:** I rehearse an initial copy and ongoing change capture, validate behavior and data, and define a cutover with explicit write authority.
+
+**Tradeoffs and validation:** Dual writes are not inherently atomic. Recovery must account for new writes after cutover and avoid losing them during failback.
+
+**Tags:** #SystemMigration #CompanyUnverified #AmazonRelevant
+
+### 90. How do you turn an FDE pilot into production?
+
+**Answer**
+
+**Architecture approach:** I compare pilot conditions with production scale, identity, security, support, reliability and cost. I replace mocked integrations and manual credentials, then stage rollout.
+
+**Tradeoffs and validation:** Agree on measurable acceptance criteria, operational handoff, support ownership and a rollback plan before declaring readiness.
+
+**Tags:** #PilotToProduction #CompanyUnverified #AmazonRelevant
+
+## End-to-end design exercises
+
+### 91. Design a URL shortener.
+
+**Answer**
+
+**Attribution:** [Candidate report attributed to TeamApt](https://www.glassdoor.com/Interview/Design-a-url-shortener-The-interwiew-was-for-45-60-minutes-unless-one-has-previously-practiced-the-question-which-defeat-QTN_6528702.htm). Not independently verified.
+
+**Architecture approach:** I clarify aliases, expiry, abuse, analytics and read/write ratio. POST creates a unique alias in an authoritative store; GET resolves it and redirects. Cache popular mappings and process analytics asynchronously.
+
+**Tradeoffs and validation:** Enforce uniqueness, handle collisions and revocation, and measure redirect p99 and cache-miss load. Permanent redirects can complicate revocation.
+
+**Tags:** #URLShortener #TeamApt #CandidateReported
+
+### 92. Design a rate limiter allowing five requests per rolling 60-second window.
+
+**Answer**
+
+**Attribution:** [Candidate report attributed to Blackbird Labs](https://www.glassdoor.com/Interview/Design-a-rate-limiter-that-allows-5-requests-in-a-rolling-60-second-window-There-were-two-additional-requirements-that-wo-QTN_8991614.htm). Additional unspecified requirements are not invented.
+
+**Architecture approach:** I define the identity key and exact window (t−60s, t]. In one atomic operation, remove timestamps at or before the lower boundary, count remaining accepted requests and append a unique entry only if fewer than five remain.
+
+**Tradeoffs and validation:** Coordinate state per key, expire inactive keys and use a consistent enforcement clock. Token buckets have different semantics. Define store-outage behavior and test simultaneous requests and exact boundaries.
+
+**Tags:** #RateLimiter #BlackbirdLabs #CandidateReported
+
+### 93. Design a real-time chat system.
+
+**Answer**
+
+**Architecture approach:** I clarify group size, retention, attachments and delivery semantics. Authenticated connection gateways route to a message service that checks membership and durably appends messages with stable IDs and per-conversation ordering.
+
+**Tradeoffs and validation:** Fan-out to connected clients; reconnect via cursors. Distinguish durable acceptance, delivery and read receipts. Test membership revocation, duplicates and offline recovery.
+
+**Tags:** #ChatSystem #CompanyUnverified #AmazonRelevant
+
+### 94. Design a personalized news feed.
+
+**Answer**
+
+**Architecture approach:** I store posts and relationships authoritatively and build a feed read model. Use fan-out on write for ordinary publishers and on read for unusually large audiences when justified.
+
+**Tradeoffs and validation:** Use stable pagination and current visibility checks; monitor publish-to-feed lag, relevance and fan-out backlog. Ranking needs a bounded fallback.
+
+**Tags:** #NewsFeed #CompanyUnverified #AmazonRelevant
+
+### 95. Design a multi-channel notification service.
+
+**Answer**
+
+**Architecture approach:** I durably record an authorized intent and idempotency key, apply preferences and schedule channel jobs. Workers call providers within quotas and record attempts and callbacks.
+
+**Tradeoffs and validation:** Distinguish accepted, provider-accepted and delivered. Recheck preferences, enforce expiry, authenticate webhooks and reconcile uncertain sends.
+
+**Tags:** #Notifications #CompanyUnverified #AmazonRelevant
+
+### 96. Design a distributed job scheduler.
+
+**Answer**
+
+**Architecture approach:** I store schedules and next eligible runs durably. Coordinated claims create execution jobs with stable occurrence IDs. Workers persist progress and completion.
+
+**Tradeoffs and validation:** Use fencing or conditional state transitions and idempotent effects. Define DST, missed runs, overlap, cancellation and bounded catch-up after outages.
+
+**Tags:** #JobScheduler #CompanyUnverified #AmazonRelevant
+
+### 97. Design a limited-seat ticket booking system.
+
+**Answer**
+
+**Architecture approach:** I separate approximate browsing, authoritative holds, payment and confirmation. Atomic seat transitions prevent overlapping holds; expiration uses conditional updates.
+
+**Tradeoffs and validation:** Reconcile uncertain payment outcomes and prevent expired holds from being confirmed after reassignment. Test concurrent claims, duplicate callbacks and crash recovery.
+
+**Tags:** #BookingSystem #CompanyUnverified #AmazonRelevant
+
+### 98. Design a large-file upload and processing service.
+
+**Answer**
+
+**Architecture approach:** I create authorized upload sessions with scoped object access, resumable parts and integrity verification. Durable jobs trigger isolated scanning, extraction and transformation.
+
+**Tradeoffs and validation:** Track upload and processing states separately, limit untrusted processing resources, clean abandoned objects and make stage retries idempotent.
+
+**Tags:** #FileProcessing #CompanyUnverified #AmazonRelevant
+
+### 99. Design enterprise search across customer systems.
+
+**Answer**
+
+**Architecture approach:** I ingest approved content and permission metadata using isolated connectors, stable identifiers, checkpoints and versioned index updates. Query services enforce tenant and resource access and return provenance.
+
+**Tradeoffs and validation:** Measure freshness and relevance; handle deletes, quota limits, connector outages and reindexing. Communicate partial results and enforce sufficiently current permissions.
+
+**Tags:** #EnterpriseSearch #CompanyUnverified #AmazonRelevant
+
+### 100. Design a near-real-time operational analytics dashboard.
+
+**Answer**
+
+**Architecture approach:** I define decision deadlines and metric semantics. Approved events or CDC flow through durable ingestion, validated transformations and a serving store separate from transactional load.
+
+**Tradeoffs and validation:** Handle late events, duplicates, corrections and time zones. Reconcile against authoritative totals, show freshness and enforce tenant isolation. Prefer batch if it meets the deadline.
+
+**Tags:** #AnalyticsDashboard #CompanyUnverified #AmazonRelevant
+
+## Production design review
+
+| Gate | Evidence required |
+| --- | --- |
+| Discovery | Workflow baseline, target outcome, stakeholder and acceptance criteria |
+| Architecture | Context diagram, contracts, authoritative owners, invariants and ADRs |
+| Security | Threat model, access matrix, tenant denial tests and approved data flows |
+| Integration | Sandbox validation, quotas, error handling and reconciliation |
+| Reliability | SLOs, load tests, failure exercises, measured restore and rollback |
+| AI quality | Representative evaluation set, regression thresholds and safe tool-action tests |
+| Delivery | Reproducible artifacts, environment configuration and staged rollout |
+| Handoff | Named owners, runbooks, training, support boundaries and cost visibility |
+
+### ADR template
+
+```markdown
+# ADR-001: Decision title
+- Status: Proposed / Accepted / Superseded
+- Context and customer constraint:
+- Requirements and measurable targets:
+- Alternatives considered:
+- Decision and rationale:
+- Negative consequences and residual risks:
+- Validation evidence:
+- Owner and review trigger:
+```
+
+### AI deployment reference flow
+
+```mermaid
+flowchart TD
+    S[Approved sources] --> I[Connectors and parsing]
+    I --> X[(Versioned index and provenance)]
+    U[Authenticated user] --> P[Policy enforcement]
+    P --> R[Authorized retrieval]
+    X --> R
+    R --> M[Model and bounded workflow]
+    M --> V[Trusted tool validation]
+    V --> H{Approval required?}
+    H -->|Yes| A[Human approval]
+    H -->|No| E[Authorized execution]
+    A -->|Approved| E
+    E --> D[Durable outcome and audit]
+```
+
+The model proposes actions; trusted application code enforces policy. Denied approvals terminate or return to a safe review state. Read-only responses do not require tool execution.
+
+## Technical references
+
+- [AWS Builders' Library: timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [PostgreSQL: transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [Apache Kafka: design and delivery semantics](https://kafka.apache.org/41/design/design/)
+- [Google SRE: service-level objectives](https://sre.google/sre-book/service-level-objectives/)
+- [Azure Architecture Center: multitenant architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview)
+- [OWASP: authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [OWASP: LLM prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+
+## Practice plan
+
+Study ten questions at a time. For each exercise, spend time on requirements, capacity, interfaces, a diagram, a success path, a concurrency or failure path, and operational tradeoffs. Explain why each component exists and what would justify removing or replacing it. Use the review gates above to assess your answer rather than memorizing a technology stack.
+
+Continue with [customer discovery](../02-customer-discovery/README.md), [backend APIs](../08-backend-apis/README.md), [databases](../09-databases/README.md), [customer deployment](../17-customer-deployment/README.md), and [production troubleshooting](../18-production-troubleshooting/README.md).
