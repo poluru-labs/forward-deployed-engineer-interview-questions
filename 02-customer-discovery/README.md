@@ -1217,3 +1217,85 @@ I maintain versioned datasets covering normal, edge and adversarial cases. I tra
 I model input and output tokens, retrieval, tool calls, retries and concurrency. I test realistic workloads and enforce budgets, timeouts and bounded execution.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+## Governance, delivery and advanced scenarios
+
+### 141. How do you use architecture decision records?
+
+**Answer**
+
+I record context, options, decision, rationale and consequences with an owner and review trigger. I preserve superseded decisions rather than rewriting history.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 142. How do you manage architecture risks and assumptions?
+
+**Answer**
+
+I maintain separate registers with impact, likelihood or confidence, owner and validation action. I review high-impact items at delivery milestones.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 143. How do you balance deadlines and architecture quality?
+
+**Answer**
+
+I distinguish non-negotiable controls from deferrable improvements. I reduce scope, document debt and agree on remediation instead of hiding risk.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 144. How do you create a phased architecture roadmap?
+
+**Answer**
+
+I sequence business capabilities and enabling dependencies into independently valuable releases. I include measurable gates, transition architectures and ownership.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 145. How do you design coexistence during migration?
+
+**Answer**
+
+I route selected workflows to new capabilities while retaining legacy support. I define authoritative writes, reconciliation, compatibility and rollback before cutover.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 146. How do you manage vendor lock-in?
+
+**Answer**
+
+I assess switching costs, proprietary data formats and contractual exit rights. I introduce abstractions only where credible portability needs justify their maintenance cost.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 147. How do you calculate total cost of ownership?
+
+**Answer**
+
+I include implementation, licensing, infrastructure, model usage, integration, support, security and migration or exit costs. I compare options over the same time horizon and workload assumptions.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 148. How would you modernize a legacy platform with AI?
+
+**Answer**
+
+I first map business domains and critical journeys, then stabilize contracts and migrate selected capabilities incrementally. I add AI only to validated use cases and preserve security, rollback and operational ownership.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 149. How would you design an agent across CRM and ERP?
+
+**Answer**
+
+I establish system-of-record boundaries and delegated permissions. I start with authorized read-only retrieval, introduce assistance, then approved idempotent writes with validation, audit and reconciliation.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
+
+### 150. What are your final discovery deliverables?
+
+**Answer**
+
+I deliver the agreed problem and success metrics, workflow maps, current and target architecture, requirements, ADRs, risks, pilot plan and ownership. I make unresolved decisions explicit and define the next validation gate.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified #SoftwareArchitecture
