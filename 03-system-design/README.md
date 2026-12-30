@@ -487,3 +487,105 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Test simultaneous requests, expiration races, uncertain payments and retries after lost responses.
 
 **Tags:** #InventoryCorrectness #CompanyUnverified #AmazonRelevant
+
+## Caching, performance and cost
+
+### 41. When should you add a cache?
+
+**Answer**
+
+**Architecture approach:** I add caching when repeated expensive work and measured reuse justify it. I define key, freshness, capacity and miss behavior.
+
+**Tradeoffs and validation:** Protect the source during cold starts and cache outages; a cache is not automatically authoritative.
+
+**Tags:** #Caching #CompanyUnverified #AmazonRelevant
+
+### 42. How do cache-aside, write-through and write-behind differ?
+
+**Answer**
+
+**Architecture approach:** Cache-aside loads on misses; write-through updates durable storage through the cache layer; write-behind persists asynchronously after acknowledgement.
+
+**Tradeoffs and validation:** Verify implementation-specific durability, ordering and partial failure semantics before choosing a pattern.
+
+**Tags:** #CachePatterns #CompanyUnverified #AmazonRelevant
+
+### 43. How do you invalidate cached data?
+
+**Answer**
+
+**Architecture approach:** I choose TTLs, versioned keys or event-driven invalidation according to acceptable staleness. I account for delayed refresh and concurrent writers.
+
+**Tradeoffs and validation:** An in-flight reader can repopulate stale content; use version checks and current authorization where necessary.
+
+**Tags:** #CacheInvalidation #CompanyUnverified #AmazonRelevant
+
+### 44. How do you prevent cache stampedes?
+
+**Answer**
+
+**Architecture approach:** I coalesce per-key refreshes, jitter expirations and bound backend concurrency. Stale-while-revalidate works only where stale values are acceptable.
+
+**Tradeoffs and validation:** Define refresh-owner failure and never use stale authorization or inventory decisions as an unexamined fallback.
+
+**Tags:** #CacheStampede #CompanyUnverified #AmazonRelevant
+
+### 45. How do you handle hot keys?
+
+**Answer**
+
+**Architecture approach:** I identify whether skew affects reads, writes or coordination. Replicated caches, coalescing, tenant isolation or partition splitting address different bottlenecks.
+
+**Tradeoffs and validation:** A globally ordered counter cannot be distributed freely without changing its semantics.
+
+**Tags:** #HotKeys #CompanyUnverified #AmazonRelevant
+
+### 46. What should a CDN cache?
+
+**Answer**
+
+**Architecture approach:** I separate versioned static assets, public dynamic responses and private data. I define cache keys, variation, TTL and origin protection.
+
+**Tradeoffs and validation:** Incorrect shared caching of authenticated content can leak data; validate cache policy and revocation behavior.
+
+**Tags:** #CDN #CompanyUnverified #AmazonRelevant
+
+### 47. How do you investigate a slow endpoint?
+
+**Answer**
+
+**Architecture approach:** I trace network, queue, application, database and dependency time, compare slow and fast requests and inspect recent changes.
+
+**Tradeoffs and validation:** Validate the fix at comparable load using tail latency and errors; adding replicas can worsen database contention.
+
+**Tags:** #PerformanceDiagnosis #CompanyUnverified #AmazonRelevant
+
+### 48. How do you design backpressure?
+
+**Answer**
+
+**Architecture approach:** I use bounded queues, concurrency controls and explicit admission decisions to protect downstream capacity.
+
+**Tradeoffs and validation:** Define which work can wait, fail or degrade; monitor oldest job age as well as queue depth.
+
+**Tags:** #Backpressure #CompanyUnverified #AmazonRelevant
+
+### 49. How do you choose autoscaling signals?
+
+**Answer**
+
+**Architecture approach:** I scale on actual bottlenecks such as utilization, outstanding work or queue age. I account for startup delay, quotas and minimum capacity.
+
+**Tradeoffs and validation:** More workers cannot solve a saturated shared database; retain admission controls and test scaling transitions.
+
+**Tags:** #Autoscaling #CompanyUnverified #AmazonRelevant
+
+### 50. How do you control infrastructure cost?
+
+**Answer**
+
+**Architecture approach:** I measure cost per successful business task and inspect compute, storage, egress, licenses and support labor.
+
+**Tradeoffs and validation:** Optimize dominant costs against SLOs; cheaper infrastructure can increase operational or correction costs.
+
+**Tags:** #CostEngineering #CompanyUnverified #AmazonRelevant
