@@ -385,3 +385,105 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Measure locks and replication lag; rollback of code may not reverse transformed or deleted data.
 
 **Tags:** #SchemaMigration #CompanyUnverified #AmazonRelevant
+
+## Distributed systems and correctness
+
+### 31. What does CAP mean in practice?
+
+**Answer**
+
+**Architecture approach:** During a network partition, a distributed read/write system cannot guarantee both linearizable consistency and availability for every request. I decide behavior per operation.
+
+**Tradeoffs and validation:** A catalog can tolerate stale reads; scarce inventory may reject writes without authoritative coordination. CAP availability is not an uptime percentage.
+
+**Tags:** #CAPTheorem #CompanyUnverified #AmazonRelevant
+
+### 32. How do strong and eventual consistency differ?
+
+**Answer**
+
+**Architecture approach:** I specify the actual guarantee. Linearizability respects real-time operation ordering; eventual consistency permits temporary divergence with convergence under its assumptions.
+
+**Tradeoffs and validation:** Eventual consistency does not imply bounded staleness. Permission revocation and financial invariants need explicit guarantees.
+
+**Tags:** #ConsistencyModels #CompanyUnverified #AmazonRelevant
+
+### 33. When do you need consensus?
+
+**Answer**
+
+**Architecture approach:** I use established consensus-backed systems when nodes must agree on authoritative state despite specified failures. Quorum loss can prevent progress.
+
+**Tradeoffs and validation:** Consensus does not automatically make external actions atomic; avoid adding coordination where no invariant requires it.
+
+**Tags:** #Consensus #CompanyUnverified #AmazonRelevant
+
+### 34. How do you prevent split-brain?
+
+**Answer**
+
+**Architecture approach:** I constrain leadership through a coordination mechanism and enforce authority at the receiving resource using fencing tokens or equivalent checks.
+
+**Tradeoffs and validation:** A paused former leader can resume after its lease expires; election alone cannot stop stale writes.
+
+**Tags:** #LeaderElection #CompanyUnverified #AmazonRelevant
+
+### 35. What does exactly-once processing mean?
+
+**Answer**
+
+**Architecture approach:** I identify the exact effect and transaction boundary. Broker-level exactly-once guarantees do not automatically cover external payments or emails.
+
+**Tradeoffs and validation:** At-least-once delivery with durable idempotency and reconciliation is often the practical end-to-end design.
+
+**Tags:** #DeliverySemantics #CompanyUnverified #AmazonRelevant
+
+### 36. How do you coordinate cross-service workflows?
+
+**Answer**
+
+**Architecture approach:** I model steps, authoritative state and irreversible actions. A saga can use durable orchestration or event coordination with retries and compensations.
+
+**Tradeoffs and validation:** Compensation is a new business action, not a perfect rollback; provide manual resolution for irrecoverable states.
+
+**Tags:** #DistributedWorkflows #CompanyUnverified #AmazonRelevant
+
+### 37. How does a transactional outbox work?
+
+**Answer**
+
+**Architecture approach:** I commit the domain change and outbox event in one local transaction, then publish committed events asynchronously.
+
+**Tradeoffs and validation:** A publisher crash after sending can cause duplicates; consumers need idempotency, ordering policy and backlog monitoring.
+
+**Tags:** #TransactionalOutbox #CompanyUnverified #AmazonRelevant
+
+### 38. How do you handle concurrent updates?
+
+**Answer**
+
+**Architecture approach:** I choose locking, optimistic version checks, domain merging or explicit conflict resolution according to the invariant.
+
+**Tradeoffs and validation:** An approval transition can require an expected version and state; last-write-wins may silently discard meaningful edits.
+
+**Tags:** #ConcurrencyControl #CompanyUnverified #AmazonRelevant
+
+### 39. What challenges do distributed clocks create?
+
+**Answer**
+
+**Architecture approach:** Wall clocks can drift or jump. I use monotonic clocks for local durations and explicit versions or sequence numbers for ordering.
+
+**Tradeoffs and validation:** Late events require a defined processing policy; timestamps alone do not establish global business order.
+
+**Tags:** #TimeAndOrdering #CompanyUnverified #AmazonRelevant
+
+### 40. How do you prevent overselling?
+
+**Answer**
+
+**Architecture approach:** I enforce stock at the authoritative write boundary with an atomic conditional decrement or equivalent transaction. Reservations and purchases have distinct states.
+
+**Tradeoffs and validation:** Test simultaneous requests, expiration races, uncertain payments and retries after lost responses.
+
+**Tags:** #InventoryCorrectness #CompanyUnverified #AmazonRelevant
