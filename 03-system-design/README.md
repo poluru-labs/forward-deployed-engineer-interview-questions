@@ -793,3 +793,105 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Ask the receiving team to perform a routine operation and simulated incident before accepting handoff.
 
 **Tags:** #Operability #CompanyUnverified #AmazonRelevant
+
+## Enterprise architecture and security
+
+### 71. How do you design a multi-tenant application?
+
+**Answer**
+
+**Architecture approach:** I define tenant identity, data boundaries, workload variation and isolation requirements. Shared, dedicated and hybrid deployments have different costs and risks.
+
+**Tradeoffs and validation:** Enforce tenant context in queries, jobs, caches, files and indexes; test cross-tenant denial and fairness.
+
+**Tags:** #MultiTenancy #CompanyUnverified #AmazonRelevant
+
+### 72. How do authentication and authorization differ?
+
+**Answer**
+
+**Architecture approach:** Authentication establishes identity; authorization evaluates action, resource and tenant permissions. I enforce deny-by-default policies at trusted boundaries.
+
+**Tradeoffs and validation:** A valid token does not authorize every record. Test background jobs, administrative paths and revocation.
+
+**Tags:** #IdentityAndAccess #CompanyUnverified #AmazonRelevant
+
+### 73. How do you integrate enterprise SSO and provisioning?
+
+**Answer**
+
+**Architecture approach:** I establish the identity provider, OIDC or SAML federation, stable subject mapping and provisioning lifecycle, potentially using SCIM.
+
+**Tradeoffs and validation:** Validate protocol-specific issuer, audience, signatures and replay controls; define deprovisioning and session behavior.
+
+**Tags:** #EnterpriseIdentity #CompanyUnverified #AmazonRelevant
+
+### 74. How do you manage secrets and encryption keys?
+
+**Answer**
+
+**Architecture approach:** I use approved secret stores, scoped workload identities, rotation, audit and environment separation. Credentials never belong in client bundles or logs.
+
+**Tradeoffs and validation:** Test renewal, outage and recovery; encrypted backups are useless if recovery keys are unavailable.
+
+**Tags:** #SecretsManagement #CompanyUnverified #AmazonRelevant
+
+### 75. How do you design audit logging?
+
+**Answer**
+
+**Architecture approach:** I record actor, action, target, outcome, time and correlation context for required events. I protect integrity and restrict access.
+
+**Tradeoffs and validation:** Minimize sensitive payloads and define whether critical actions must fail when durable audit recording is unavailable.
+
+**Tags:** #AuditLogs #CompanyUnverified #AmazonRelevant
+
+### 76. How do you design retention and deletion?
+
+**Answer**
+
+**Architecture approach:** I map data across primary stores, replicas, caches, indexes, logs, exports and backups. I distinguish logical deletion from physical cleanup.
+
+**Tradeoffs and validation:** Track propagation and apply current deletion records after restore; confirm obligations with responsible specialists.
+
+**Tags:** #DataLifecycle #CompanyUnverified #AmazonRelevant
+
+### 77. How do you integrate legacy systems without modern APIs?
+
+**Answer**
+
+**Architecture approach:** I evaluate supported exports, views, file exchange or integration gateways with the system owner. An adapter isolates the legacy contract.
+
+**Tradeoffs and validation:** Avoid unsupported direct writes; define freshness, validation, load limits and reconciliation.
+
+**Tags:** #LegacyIntegration #CompanyUnverified #AmazonRelevant
+
+### 78. How do you deploy into a restricted customer network?
+
+**Answer**
+
+**Architecture approach:** I verify ingress, egress, proxies, DNS, trust stores, identity and approved artifact channels from the actual environment.
+
+**Tradeoffs and validation:** Inventory dependencies and support paths; redesign unavailable integrations instead of bypassing customer controls.
+
+**Tags:** #RestrictedNetworks #CompanyUnverified #AmazonRelevant
+
+### 79. How do you prevent noisy neighbors?
+
+**Answer**
+
+**Architecture approach:** I apply tenant-aware quotas, fair queues, concurrency budgets and resource isolation. I measure consumption by workload.
+
+**Tradeoffs and validation:** Separate bulk exports from interactive capacity and address storage or database hotspots, not only HTTP traffic.
+
+**Tags:** #NoisyNeighbor #CompanyUnverified #AmazonRelevant
+
+### 80. How do you reconcile customer customization with a shared product?
+
+**Answer**
+
+**Architecture approach:** I separate reusable capabilities from local rules using configuration, stable extension interfaces and isolated adapters.
+
+**Tradeoffs and validation:** Evaluate upgrade burden, ownership and test coverage; generalize only when shared needs are demonstrated.
+
+**Tags:** #CustomerExtensions #CompanyUnverified #AmazonRelevant
