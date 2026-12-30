@@ -181,3 +181,105 @@ The diagram is illustrative. Add network boundaries, deployment zones and author
 **Tradeoffs and validation:** Record the outcome in an architecture decision record (ADR), including rejected alternatives and assumptions.
 
 **Tags:** #ArchitectureTradeoffs #CompanyUnverified #AmazonRelevant
+
+## APIs, networking and service boundaries
+
+### 11. How do you design a clear API contract?
+
+**Answer**
+
+**Architecture approach:** I specify schemas, identity, authorization, validation, error semantics, pagination and compatibility. Long-running work returns a durable job identifier and explicit status.
+
+**Tradeoffs and validation:** Define cancellation, idempotency and uncertain outcomes; accepted does not mean completed.
+
+**Tags:** #APIDesign #CompanyUnverified #AmazonRelevant
+
+### 12. When would you use REST, RPC or GraphQL?
+
+**Answer**
+
+**Architecture approach:** REST fits resource-oriented HTTP interfaces, RPC fits explicit typed operations, and GraphQL supports flexible client views. I select based on consumers, tooling and access patterns.
+
+**Tradeoffs and validation:** GraphQL needs field-level authorization and query-cost controls; RPC and REST also require compatibility and observability.
+
+**Tags:** #APIStyles #CompanyUnverified #AmazonRelevant
+
+### 13. How should pagination work for a large collection?
+
+**Answer**
+
+**Architecture approach:** I use deterministic ordering with a unique tie-breaker. Offset is simple; indexed cursor pagination avoids deep offsets and reduces shifting-page problems.
+
+**Tradeoffs and validation:** Specify whether results represent a live collection or snapshot. A cursor alone does not guarantee snapshot consistency.
+
+**Tags:** #Pagination #CompanyUnverified #AmazonRelevant
+
+### 14. What distinguishes a load balancer from an API gateway?
+
+**Answer**
+
+**Architecture approach:** A load balancer distributes traffic; a gateway commonly applies API routing, identity and quota policies. Products may overlap.
+
+**Tradeoffs and validation:** Business authorization remains at trusted service boundaries. Test gateway failure and configuration rollout.
+
+**Tags:** #TrafficManagement #CompanyUnverified #AmazonRelevant
+
+### 15. When would you use polling, SSE or WebSockets?
+
+**Answer**
+
+**Architecture approach:** Polling fits modest freshness needs, SSE fits server-to-client updates, and WebSockets fit frequent bidirectional interactions.
+
+**Tradeoffs and validation:** Plan connection limits, proxy behavior, reauthentication, reconnect cursors and durable history where required.
+
+**Tags:** #RealtimeCommunication #CompanyUnverified #AmazonRelevant
+
+### 16. How do DNS, TLS and connection setup affect performance?
+
+**Answer**
+
+**Architecture approach:** I measure resolution, connection establishment, TLS, transit and application processing separately. Connection reuse and geographic placement can reduce overhead.
+
+**Tradeoffs and validation:** Validate customer proxies, certificate renewal and trust stores without disabling certificate verification.
+
+**Tags:** #NetworkLatency #CompanyUnverified #AmazonRelevant
+
+### 17. How do you choose timeouts and propagate deadlines?
+
+**Answer**
+
+**Architecture approach:** I allocate downstream time from the end-to-end deadline, reserve response time and propagate cancellation where supported.
+
+**Tradeoffs and validation:** A timeout does not prove no side effect occurred. Use status lookup or safe idempotent retries.
+
+**Tags:** #Timeouts #CompanyUnverified #AmazonRelevant
+
+### 18. How do you evolve an API safely?
+
+**Answer**
+
+**Architecture approach:** I favor compatible additive changes, contract tests and staged migration for breaking changes. I track old-client usage before retiring versions.
+
+**Tradeoffs and validation:** Even a new enum value can break strict consumers; validate actual client behavior.
+
+**Tags:** #APICompatibility #CompanyUnverified #AmazonRelevant
+
+### 19. How do you design an idempotent create operation?
+
+**Answer**
+
+**Architecture approach:** I scope a key to caller and operation, bind it to a request fingerprint and atomically record the result with the local business change.
+
+**Tradeoffs and validation:** Reject mismatched payloads, define key retention and reconcile external side effects that cannot share the transaction.
+
+**Tags:** #IdempotentAPIs #CompanyUnverified #AmazonRelevant
+
+### 20. How do you control expensive API traffic?
+
+**Answer**
+
+**Architecture approach:** I combine identity-aware quotas, weighted request cost, size limits and concurrency budgets. I reject invalid requests before expensive processing.
+
+**Tradeoffs and validation:** Protect interactive traffic from exports and define fail-open or fail-closed behavior for each limiting dependency.
+
+**Tags:** #AdmissionControl #CompanyUnverified #AmazonRelevant
