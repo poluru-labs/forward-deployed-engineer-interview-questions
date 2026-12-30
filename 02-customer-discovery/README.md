@@ -397,3 +397,167 @@ I identify common capabilities and explicit variation points. I avoid forcing in
 I describe how work changes for users, systems and operators, including failure recovery. I validate it with stakeholders before committing to implementation.
 
 **Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Evidence, metrics and value
+
+### 41. How do you establish a baseline?
+
+**Answer**
+
+I agree on the population, time window, data source and metric definition. I capture variability and missing data so comparisons remain meaningful.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 42. How do you select KPIs?
+
+**Answer**
+
+I choose metrics tied to business outcomes and pair them with guardrails such as quality, security and user satisfaction.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 43. How do you quantify manual work?
+
+**Answer**
+
+I sample representative tasks, measure active and waiting time separately, and multiply by eligible volume. I validate estimates with process owners.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 44. How do you estimate ROI?
+
+**Answer**
+
+I model realized benefits, upfront investment and recurring costs under conservative and optimistic assumptions. I distinguish capacity released from actual cash savings.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 45. How do you measure adoption?
+
+**Answer**
+
+I define eligible users and meaningful workflow completion, not just logins. I examine retention, abandonment and reasons for non-use.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 46. How do you measure quality?
+
+**Answer**
+
+I define correctness criteria and sample representative cases. I track severity and error categories rather than relying on a single aggregate score.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 47. How do you handle missing metrics?
+
+**Answer**
+
+I propose a short baseline measurement period or an explicitly labeled proxy. I avoid presenting estimates as observed facts.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 48. How do you validate customer claims?
+
+**Answer**
+
+I request approved evidence, compare independent sources and document limitations. I treat disagreement as a discovery opportunity.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 49. How do you avoid misleading comparisons?
+
+**Answer**
+
+I control for workload mix, seasonality and changes in process. Where feasible I compare equivalent cohorts or use a controlled experiment.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 50. How do you report value?
+
+**Answer**
+
+I show baseline, target, observed result, measurement period and limitations. I include operating cost and unintended effects alongside benefits.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+## Requirements and technical feasibility
+
+### 51. How do you gather functional requirements?
+
+**Answer**
+
+I translate workflow needs into observable behaviors, business rules and acceptance examples. I trace each requirement to an owner and outcome.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 52. How do you gather nonfunctional requirements?
+
+**Answer**
+
+I quantify latency, availability, throughput, accessibility, security and recovery needs under expected workloads. I negotiate trade-offs when targets conflict.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 53. How do you assess existing architecture?
+
+**Answer**
+
+I inspect component boundaries, runtime dependencies, data flows and deployment practices. I validate diagrams against actual behavior where authorized.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 54. How do you assess API feasibility?
+
+**Answer**
+
+I review schemas, auth, quotas, pagination, errors and versioning. I test representative requests in a permitted environment before estimating integration work.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 55. How do you assess data readiness?
+
+**Answer**
+
+I examine completeness, freshness, identifiers, access rights and quality. I define remediation or reject assumptions that depend on unavailable data.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 56. How do you assess security constraints?
+
+**Answer**
+
+I classify data, map trust boundaries and identify identity, encryption, audit and retention requirements. I obtain the appropriate approvals.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 57. How do you assess performance feasibility?
+
+**Answer**
+
+I estimate workload and latency budgets across dependencies, then test critical paths. I distinguish peak load from average traffic.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 58. How do you assess deployment constraints?
+
+**Answer**
+
+I identify network restrictions, hosting policies, environments, release approvals and rollback mechanisms. I validate operational ownership before selecting deployment patterns.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 59. How do you handle legacy dependencies?
+
+**Answer**
+
+I document supported interfaces, failure behavior and change constraints. I consider adapters and incremental replacement rather than assuming a rewrite.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
+
+### 60. How do you communicate feasibility?
+
+**Answer**
+
+I present validated capabilities, unresolved risks, alternatives and evidence needed for a decision. I avoid unconditional commitments based on a demo.
+
+**Tags:** #CustomerDiscovery #FDE #CompanyUnverified
