@@ -77,3 +77,107 @@ flowchart LR
 ```
 
 The diagram is illustrative. Add network boundaries, deployment zones and authorization enforcement points for the actual customer. Do not introduce every component by default.
+
+## Questions and answers
+
+## Requirements, estimation and architecture decisions
+
+### 1. How do you approach a system-design interview?
+
+**Answer**
+
+**Architecture approach:** I start with the business workflow and acceptance criteria, then estimate the workload, establish data ownership and sketch the simplest viable design. I trace success and failure paths before optimizing. For an FDE engagement I also confirm customer identity, network, integration and support constraints.
+
+**Tradeoffs and validation:** A design is incomplete until I can explain who operates it and what evidence would justify changing it.
+
+**Tags:** #DesignApproach #CompanyUnverified #AmazonRelevant
+
+### 2. What functional requirements should you clarify first?
+
+**Answer**
+
+**Architecture approach:** I identify actors, inputs, outputs, lifecycle transitions and business rules. For an order workflow I distinguish reservation, payment, cancellation and fulfillment rather than treating them as one action.
+
+**Tradeoffs and validation:** Agree on a first-release scope and test duplicate submissions, missing inputs and rejected approvals.
+
+**Tags:** #FunctionalRequirements #CompanyUnverified #AmazonRelevant
+
+### 3. How do you define nonfunctional requirements?
+
+**Answer**
+
+**Architecture approach:** I convert fast, secure and reliable into measurable quality attributes: p95 latency, throughput, availability, durability, recovery and access policy. I distinguish mandatory requirements from preferences.
+
+**Tradeoffs and validation:** A nightly reconciliation job and an interactive lookup need different targets; document the measurement population and window.
+
+**Tags:** #QualityAttributes #CompanyUnverified #AmazonRelevant
+
+### 4. How do you estimate capacity?
+
+**Answer**
+
+**Architecture approach:** I estimate active users, actions, payloads, peak patterns, retention and fan-out. I include internal retries, indexes, replicas and growth separately from public request volume.
+
+**Tradeoffs and validation:** Use sensitivity analysis and representative load tests rather than treating arithmetic as a server benchmark.
+
+**Tags:** #CapacityEstimation #CompanyUnverified #AmazonRelevant
+
+### 5. Why do averages hide important design problems?
+
+**Answer**
+
+**Architecture approach:** Averages hide bursts, expensive tenants and slow dependencies. I inspect distributions, p95/p99, queueing and end-to-end critical paths.
+
+**Tradeoffs and validation:** Do not add independent percentile measurements mechanically; trace correlated slow requests.
+
+**Tags:** #TailLatency #CompanyUnverified #AmazonRelevant
+
+### 6. When should you choose a monolith instead of microservices?
+
+**Answer**
+
+**Architecture approach:** I favor a modular monolith when one team owns evolving requirements. I extract services when independent deployment, scaling, ownership or fault isolation has measurable value.
+
+**Tradeoffs and validation:** Keep domain interfaces clear and account for network failures, distributed consistency and operational overhead before splitting.
+
+**Tags:** #ServiceArchitecture #CompanyUnverified #AmazonRelevant
+
+### 7. How do you decide whether to build or buy?
+
+**Answer**
+
+**Architecture approach:** I compare capability, integration effort, security, quotas, residency, reliability, support skills and total ownership cost. Managed services reduce some operational work but introduce dependencies.
+
+**Tradeoffs and validation:** Test the hardest constraint first and document an exit strategy, especially for restricted customer environments.
+
+**Tags:** #BuildVsBuy #CompanyUnverified #AmazonRelevant
+
+### 8. What makes an architecture diagram useful?
+
+**Answer**
+
+**Architecture approach:** I show responsibilities, synchronous and asynchronous flows, authoritative stores, trust boundaries and deployment ownership. I trace a concrete request rather than presenting disconnected boxes.
+
+**Tradeoffs and validation:** Use context, container and deployment views where necessary; keep each diagram focused on a decision.
+
+**Tags:** #ArchitectureCommunication #CompanyUnverified #AmazonRelevant
+
+### 9. How do you design for growth without overengineering?
+
+**Answer**
+
+**Architecture approach:** I size for the known workload with measured headroom and preserve inexpensive migration options. A well-indexed database may be sufficient before replicas or sharding.
+
+**Tradeoffs and validation:** Define triggers such as sustained saturation or SLO breaches and a migration path for each anticipated bottleneck.
+
+**Tags:** #EvolutionaryDesign #CompanyUnverified #AmazonRelevant
+
+### 10. How do you compare two valid architectures?
+
+**Answer**
+
+**Architecture approach:** I compare both against the same correctness, latency, cost, security and maintainability criteria. I recommend one, identify its disadvantages and state what would reverse the decision.
+
+**Tradeoffs and validation:** Record the outcome in an architecture decision record (ADR), including rejected alternatives and assumptions.
+
+**Tags:** #ArchitectureTradeoffs #CompanyUnverified #AmazonRelevant
