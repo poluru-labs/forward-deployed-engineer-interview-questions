@@ -1303,3 +1303,86 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Confirm acceptance, operational ownership, limitations and measurable task success.
 
 **Tags:** #DefinitionOfDone #CompanyUnverified #AmazonRelevant
+
+
+## Implementation patterns
+
+### Race-safe search in React
+
+```tsx
+useEffect(() => {
+  const controller = new AbortController();
+  let active = true;
+  setResult({ status: 'loading' });
+  async function load() {
+    try {
+      const response = await fetch(`/api/customers?q=${encodeURIComponent(query)}`, {
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = CustomerListSchema.parse(await response.json());
+      if (active) setResult({ status: 'success', data });
+    } catch (error) {
+      if (active && !controller.signal.aborted) setResult({ status: 'error' });
+    }
+  }
+  void load();
+  return () => { active = false; controller.abort(); };
+}, [query, tenantId]);
+```
+
+Illustrative fragment: the application supplies the schema, state types and authorized tenant context. The server must independently enforce tenant scope. Clear previous tenant data at the identity boundary.
+
+### Atomic optimistic concurrency
+
+```sql
+UPDATE approval_requests
+SET status = $1, version = version + 1
+WHERE tenant_id = $2 AND id = $3 AND version = $4
+  AND status = $5
+RETURNING id, status, version;
+```
+
+Use parameterized values, trusted tenant context and validated transitions. Zero rows may mean missing, denied or conflicting state; map the outcome without leaking protected record existence.
+
+### Asynchronous import lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Accepted
+    Accepted --> Processing
+    Processing --> Completed
+    Processing --> PartialSuccess
+    Processing --> Failed
+    Processing --> CancelRequested
+    CancelRequested --> Cancelled
+    CancelRequested --> Completed
+```
+
+Cancellation is a request, not proof that committed effects were undone. Define terminal states and reconciliation before exposing retry controls.
+
+## Production readiness checklist
+
+- [ ] Acceptance criteria reflect the actual customer task.
+- [ ] Keyboard access, focus, labels and error recovery are verified.
+- [ ] Server authorization and cross-tenant denial tests pass.
+- [ ] Contracts cover stale responses, retries and concurrent changes.
+- [ ] Database invariants and external effects are protected or reconciled.
+- [ ] Customer identity, network and deployment constraints are tested.
+- [ ] Migrations and rollback or roll-forward procedures are rehearsed.
+- [ ] Telemetry covers user outcomes without exposing sensitive data.
+- [ ] Support owner, runbook, recovery targets and known limitations are agreed.
+
+## Technical references
+
+- [MDN: microtasks](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide), [Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
+- [TypeScript narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [React state snapshots](https://react.dev/learn/state-as-a-snapshot), [Effects](https://react.dev/reference/react/useEffect)
+- [Node.js event loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
+- [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- [Testing Library principles](https://testing-library.com/docs/guiding-principles/), [Playwright best practices](https://playwright.dev/docs/best-practices), [Web Vitals](https://web.dev/articles/vitals)
+
+## Continue learning
+
+[System design](../03-system-design/README.md) · [JavaScript and TypeScript](../06-javascript-typescript/README.md) · [React frontend](../07-react-frontend/README.md) · [Backend APIs](../08-backend-apis/README.md) · [Databases](../09-databases/README.md) · [Customer deployment](../17-customer-deployment/README.md)
