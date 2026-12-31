@@ -686,3 +686,126 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Test reconnect, resume and authorization revocation.
 
 **Tags:** #PollingSseAndWebsockets #CompanyUnverified #AmazonRelevant
+
+
+## Databases and data correctness (51–60)
+
+### 51. Database selection: how do you approach it?
+
+**Answer**
+
+**Approach:** I choose by access patterns, invariants, relationships and operational skills.
+
+**Practical example and tradeoff:** A relational store often fits approval workflows with transactions.
+
+**Verification:** Benchmark representative queries and test restore procedures.
+
+**Tags:** #DatabaseSelection #CompanyUnverified #AmazonRelevant
+
+### 52. Business data modeling: how do you approach it?
+
+**Answer**
+
+**Approach:** I define entities, lifecycle states, ownership and constraints.
+
+**Practical example and tradeoff:** Separate approval requests, reviewer decisions and audit events.
+
+**Verification:** Test invalid transitions and tenant-scoped relationships.
+
+**Tags:** #BusinessDataModeling #CompanyUnverified #AmazonRelevant
+
+### 53. Normalization and denormalization: how do you approach it?
+
+**Answer**
+
+**Approach:** I avoid duplicated mutable facts unless a measured read need warrants them.
+
+**Practical example and tradeoff:** A historical shipping address is a distinct business fact.
+
+**Verification:** Define freshness and repair for derived copies.
+
+**Tags:** #NormalizationAndDenormalization #CompanyUnverified #AmazonRelevant
+
+### 54. Indexes: how do you approach it?
+
+**Answer**
+
+**Approach:** I align indexes with filters, joins and ordering using query plans.
+
+**Practical example and tradeoff:** A tenant plus timestamp index may support recent-record queries.
+
+**Verification:** Measure read gains against write and storage cost.
+
+**Tags:** #Indexes #CompanyUnverified #AmazonRelevant
+
+### 55. N+1 queries: how do you approach it?
+
+**Answer**
+
+**Approach:** I detect per-record round trips and use joins or batching where suitable.
+
+**Practical example and tradeoff:** Joining multiple collections can multiply rows excessively.
+
+**Verification:** Measure query count, returned bytes and authorization scope.
+
+**Tags:** #N1Queries #CompanyUnverified #AmazonRelevant
+
+### 56. Transactions: how do you approach it?
+
+**Answer**
+
+**Approach:** I choose transaction boundaries and isolation to protect business invariants.
+
+**Practical example and tradeoff:** A transaction alone may not prevent a lost read-modify-write update.
+
+**Verification:** Test concurrent operations and external-effect reconciliation.
+
+**Tags:** #Transactions #CompanyUnverified #AmazonRelevant
+
+### 57. Lost updates: how do you approach it?
+
+**Answer**
+
+**Approach:** I use atomic version checks or appropriate locks.
+
+**Practical example and tradeoff:** A stale editor receives a conflict instead of overwriting another edit.
+
+**Verification:** Test concurrent updates and meaningful merge behavior.
+
+**Tags:** #LostUpdates #CompanyUnverified #AmazonRelevant
+
+### 58. Schema migrations: how do you approach it?
+
+**Answer**
+
+**Approach:** I expand, backfill, switch and contract in compatible stages.
+
+**Practical example and tradeoff:** Dropping a column can break old workers during rollout.
+
+**Verification:** Test mixed versions, locks and data recovery.
+
+**Tags:** #SchemaMigrations #CompanyUnverified #AmazonRelevant
+
+### 59. Database caching: how do you approach it?
+
+**Answer**
+
+**Approach:** I cache measured expensive reads with explicit freshness and isolation.
+
+**Practical example and tradeoff:** A cached stock count cannot authorize a reservation.
+
+**Verification:** Test cache loss, stampedes and permission revocation.
+
+**Tags:** #DatabaseCaching #CompanyUnverified #AmazonRelevant
+
+### 60. Customer data imports: how do you approach it?
+
+**Answer**
+
+**Approach:** I validate schema, business meaning, duplicates and references with provenance.
+
+**Practical example and tradeoff:** A dry run can expose spreadsheet mapping errors.
+
+**Verification:** Reconcile accepted and rejected records and test idempotent replay.
+
+**Tags:** #CustomerDataImports #CompanyUnverified #AmazonRelevant
