@@ -190,3 +190,128 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Test cancellation, retry and stale responses.
 
 **Tags:** #UiStateModeling #CompanyUnverified #AmazonRelevant
+
+
+## JavaScript, TypeScript and asynchronous work (11–20)
+
+### 11. Scope and closures: how do you approach it?
+
+**Answer**
+
+**Approach:** I reason about lexical bindings and the lifetime of captured references.
+
+**Practical example and tradeoff:** A delayed callback may retain an earlier render snapshot.
+
+**Verification:** Test changing inputs and listener cleanup.
+
+**Tags:** #ScopeAndClosures #CompanyUnverified #AmazonRelevant
+
+### 12. Browser event loop: how do you approach it?
+
+**Answer**
+
+**Attribution:** Adapted from the March 25, 2026 [Amazon front-end candidate report](https://www.glassdoor.com/Interview/Amazon-Interview-Questions-E6036.htm?filter.jobTitleExact=Software+Engineer+-+Front+End). Not independently verified.
+
+**Approach:** I distinguish synchronous execution, tasks and microtask checkpoints; rendering opportunities are not guaranteed after every callback.
+
+**Practical example and tradeoff:** A resolved promise reaction normally precedes a subsequently processed timer in a simple script.
+
+**Verification:** Trace long tasks and avoid unbounded microtask chains.
+
+**Tags:** #BrowserEventLoop #Amazon #CandidateReportedAdapted
+
+### 13. Promises and async/await: how do you approach it?
+
+**Answer**
+
+**Approach:** I use awaits for dependencies and initiate independent operations together where appropriate.
+
+**Practical example and tradeoff:** An async function still blocks during synchronous computation.
+
+**Verification:** Test rejection handling and ensure promises are awaited or explicitly handled.
+
+**Tags:** #PromisesAndAsyncAwait #CompanyUnverified #AmazonRelevant
+
+### 14. Promise.all versus allSettled: how do you approach it?
+
+**Answer**
+
+**Approach:** I choose aggregate failure or individual outcomes according to business semantics.
+
+**Practical example and tradeoff:** Independent import validations may need all outcomes; required dependencies may fail the aggregate.
+
+**Verification:** Bound concurrency explicitly; neither method cancels already started work.
+
+**Tags:** #PromiseAllVersusAllsettled #CompanyUnverified #AmazonRelevant
+
+### 15. Debounce versus throttle: how do you approach it?
+
+**Answer**
+
+**Approach:** I debounce quiet-period interactions and throttle sustained activity.
+
+**Practical example and tradeoff:** Search suggestions benefit from debounce; scroll updates may need frame scheduling.
+
+**Verification:** Test final-call behavior, cleanup and response ordering.
+
+**Tags:** #DebounceVersusThrottle #CompanyUnverified #AmazonRelevant
+
+### 16. Cancellation and stale results: how do you approach it?
+
+**Answer**
+
+**Approach:** I combine AbortSignal where supported with request identity checks.
+
+**Practical example and tradeoff:** An earlier search response must not replace a newer result.
+
+**Verification:** Test out-of-order responses; reconcile uncertain mutations rather than assuming abort undoes them.
+
+**Tags:** #CancellationAndStaleResults #CompanyUnverified #AmazonRelevant
+
+### 17. TypeScript guarantees: how do you approach it?
+
+**Answer**
+
+**Approach:** I use strict static types and runtime validation at trust boundaries.
+
+**Practical example and tradeoff:** External JSON can violate a declared interface.
+
+**Verification:** Test malformed payloads and configuration; enforce business invariants separately.
+
+**Tags:** #TypescriptGuarantees #CompanyUnverified #AmazonRelevant
+
+### 18. Unknown, any and narrowing: how do you approach it?
+
+**Answer**
+
+**Approach:** I prefer unknown for untrusted values and narrow using actual evidence.
+
+**Practical example and tradeoff:** A schema validator is safer than casting parsed JSON.
+
+**Verification:** Test custom guards against missing and invalid properties.
+
+**Tags:** #UnknownAnyAndNarrowing #CompanyUnverified #AmazonRelevant
+
+### 19. Discriminated unions: how do you approach it?
+
+**Answer**
+
+**Approach:** I model valid alternatives using a shared status field and exhaustive handling.
+
+**Practical example and tradeoff:** A job can be pending, completed or failed with distinct payloads.
+
+**Verification:** Test each transition and validate incoming states at runtime.
+
+**Tags:** #DiscriminatedUnions #CompanyUnverified #AmazonRelevant
+
+### 20. Object identity and mutation: how do you approach it?
+
+**Answer**
+
+**Approach:** I update owned structures deliberately and recognize that shallow copies retain nested references.
+
+**Practical example and tradeoff:** Copying an array does not copy its objects.
+
+**Verification:** Test shared-reference behavior and avoid unnecessary deep copies.
+
+**Tags:** #ObjectIdentityAndMutation #CompanyUnverified #AmazonRelevant
