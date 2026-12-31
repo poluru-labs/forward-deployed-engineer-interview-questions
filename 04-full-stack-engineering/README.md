@@ -563,3 +563,126 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Test promotion across environments and missing configuration.
 
 **Tags:** #Configuration #CompanyUnverified #AmazonRelevant
+
+
+## APIs and client-server integration (41–50)
+
+### 41. HTTP API contracts: how do you approach it?
+
+**Answer**
+
+**Approach:** I define schemas, authorization, errors, pagination, compatibility and mutation semantics.
+
+**Practical example and tradeoff:** An import returns a job ID with explicit terminal states.
+
+**Verification:** Test success, partial failure and older clients.
+
+**Tags:** #HttpApiContracts #CompanyUnverified #AmazonRelevant
+
+### 42. Fetch response handling: how do you approach it?
+
+**Answer**
+
+**Approach:** I distinguish network errors, HTTP status, parsing and schema failures.
+
+**Practical example and tradeoff:** A fulfilled fetch can contain a 500; a 204 has no response body.
+
+**Verification:** Test aborts and malformed responses.
+
+**Tags:** #FetchResponseHandling #CompanyUnverified #AmazonRelevant
+
+### 43. CORS: how do you approach it?
+
+**Answer**
+
+**Approach:** I configure permitted origins, methods, headers and credentials; CORS is browser response-access enforcement, not authentication.
+
+**Practical example and tradeoff:** A CLI request may work while a browser preflight fails.
+
+**Verification:** Inspect OPTIONS and credentialed origin policy; test CSRF separately.
+
+**Tags:** #Cors #CompanyUnverified #AmazonRelevant
+
+### 44. Pagination, filtering and sorting: how do you approach it?
+
+**Answer**
+
+**Approach:** I apply validated filters and stable ordering before pagination in the authorized query.
+
+**Practical example and tradeoff:** A cursor can use a timestamp plus unique ID.
+
+**Verification:** Test mutations between pages and reset cursors when filters change.
+
+**Tags:** #PaginationFilteringAndSorting #CompanyUnverified #AmazonRelevant
+
+### 45. Safe mutation retries: how do you approach it?
+
+**Answer**
+
+**Approach:** I persist scoped idempotency keys, request fingerprints and outcomes atomically where possible.
+
+**Practical example and tradeoff:** A lost create response must not produce a second order.
+
+**Verification:** Test concurrent duplicates, conflicting payloads and expiry.
+
+**Tags:** #SafeMutationRetries #CompanyUnverified #AmazonRelevant
+
+### 46. Long-running jobs: how do you approach it?
+
+**Answer**
+
+**Approach:** I durably accept work and expose authorized status, progress and terminal states.
+
+**Practical example and tradeoff:** An outbox can close the gap between job persistence and enqueueing.
+
+**Verification:** Test worker crashes, cancellation and partial failures.
+
+**Tags:** #LongRunningJobs #CompanyUnverified #AmazonRelevant
+
+### 47. Third-party APIs: how do you approach it?
+
+**Answer**
+
+**Approach:** I isolate adapters, set deadlines and bound retries with jitter and quota awareness.
+
+**Practical example and tradeoff:** A remote write timeout requires idempotency or reconciliation.
+
+**Verification:** Test outages, malformed responses and degraded UI behavior.
+
+**Tags:** #ThirdPartyApis #CompanyUnverified #AmazonRelevant
+
+### 48. Webhooks: how do you approach it?
+
+**Answer**
+
+**Approach:** I verify authenticity, validate payloads and durably accept before acknowledgement.
+
+**Practical example and tradeoff:** Duplicate or out-of-order events require deduplication and version checks.
+
+**Verification:** Test replay, missed events and reconciliation.
+
+**Tags:** #Webhooks #CompanyUnverified #AmazonRelevant
+
+### 49. Contract evolution: how do you approach it?
+
+**Answer**
+
+**Approach:** I share explicit transport schemas or generated clients without exposing internal models.
+
+**Practical example and tradeoff:** An additive server change can precede a client rollout.
+
+**Verification:** Run compatibility checks against older clients.
+
+**Tags:** #ContractEvolution #CompanyUnverified #AmazonRelevant
+
+### 50. Polling, SSE and WebSockets: how do you approach it?
+
+**Answer**
+
+**Approach:** I select transport by freshness, direction and proxy constraints.
+
+**Practical example and tradeoff:** SSE can stream job progress; bidirectional collaboration may need WebSockets.
+
+**Verification:** Test reconnect, resume and authorization revocation.
+
+**Tags:** #PollingSseAndWebsockets #CompanyUnverified #AmazonRelevant
