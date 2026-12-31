@@ -315,3 +315,126 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Test shared-reference behavior and avoid unnecessary deep copies.
 
 **Tags:** #ObjectIdentityAndMutation #CompanyUnverified #AmazonRelevant
+
+
+## React and frontend state (21–30)
+
+### 21. Props and state: how do you approach it?
+
+**Answer**
+
+**Approach:** I treat props and state as immutable render inputs and keep one source of truth.
+
+**Practical example and tradeoff:** Shared selection belongs at the nearest appropriate owner.
+
+**Verification:** Test parent updates and avoid unsynchronized prop copies.
+
+**Tags:** #PropsAndState #CompanyUnverified #AmazonRelevant
+
+### 22. State snapshots: how do you approach it?
+
+**Answer**
+
+**Approach:** I use functional updates when new state depends on prior state.
+
+**Practical example and tradeoff:** Calling setCount does not change the current handler snapshot.
+
+**Verification:** Test batched increments with pure updater functions.
+
+**Tags:** #StateSnapshots #CompanyUnverified #AmazonRelevant
+
+### 23. Effects: how do you approach it?
+
+**Answer**
+
+**Approach:** I use Effects to synchronize external systems with complete dependencies and symmetric cleanup.
+
+**Practical example and tradeoff:** Changing rooms disconnects the old subscription before establishing the new one.
+
+**Verification:** Test remounting and development setup-cleanup cycles.
+
+**Tags:** #Effects #CompanyUnverified #AmazonRelevant
+
+### 24. Local state, context and stores: how do you approach it?
+
+**Answer**
+
+**Approach:** I keep state local unless shared ownership or lifecycle warrants context or a store; remote data has separate freshness needs.
+
+**Practical example and tradeoff:** A modal rarely needs global state.
+
+**Verification:** Profile update fan-out and test tenant changes.
+
+**Tags:** #LocalStateContextAndStores #CompanyUnverified #AmazonRelevant
+
+### 25. List keys: how do you approach it?
+
+**Answer**
+
+**Approach:** I use stable sibling identifiers to preserve component identity.
+
+**Practical example and tradeoff:** Index keys can attach an unsaved edit to the wrong reordered row.
+
+**Verification:** Test insertion, deletion and reordering.
+
+**Tags:** #ListKeys #CompanyUnverified #AmazonRelevant
+
+### 26. Controlled and uncontrolled inputs: how do you approach it?
+
+**Answer**
+
+**Approach:** I choose state-driven or DOM-owned inputs according to validation and interaction needs.
+
+**Practical example and tradeoff:** Interdependent fields may benefit from controlled inputs.
+
+**Verification:** Test defaults, reset and server errors; avoid switching modes accidentally.
+
+**Tags:** #ControlledAndUncontrolledInputs #CompanyUnverified #AmazonRelevant
+
+### 27. Server data fetching: how do you approach it?
+
+**Answer**
+
+**Approach:** I key queries by tenant, identity scope and relevant parameters, and invalidate after mutations.
+
+**Practical example and tradeoff:** A tenant switch must not display cached data from another tenant.
+
+**Verification:** Test freshness, races, logout and permission changes.
+
+**Tags:** #ServerDataFetching #CompanyUnverified #AmazonRelevant
+
+### 28. React performance: how do you approach it?
+
+**Answer**
+
+**Approach:** I profile before memoizing, reduce rendered work and move state closer to its owner.
+
+**Practical example and tradeoff:** Virtualization or smaller subscriptions may outperform blanket memoization.
+
+**Verification:** Measure interaction latency and verify dependency correctness.
+
+**Tags:** #ReactPerformance #CompanyUnverified #AmazonRelevant
+
+### 29. Optimistic updates: how do you approach it?
+
+**Answer**
+
+**Approach:** I predict only reversible, appropriate outcomes and reconcile with authoritative responses.
+
+**Practical example and tradeoff:** A preference toggle is different from confirming payment.
+
+**Verification:** Test overlapping mutations and prevent older rollback from overwriting newer changes.
+
+**Tags:** #OptimisticUpdates #CompanyUnverified #AmazonRelevant
+
+### 30. Hydration mismatches: how do you approach it?
+
+**Answer**
+
+**Approach:** I make initial server and client rendering deterministic.
+
+**Practical example and tradeoff:** Time, random values and browser-only state can produce different markup.
+
+**Verification:** Test SSR and hydration with personalized cache boundaries.
+
+**Tags:** #HydrationMismatches #CompanyUnverified #AmazonRelevant
