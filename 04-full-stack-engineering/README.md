@@ -932,3 +932,126 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Review retention, access and cleanup with customer owners.
 
 **Tags:** #SensitiveCustomerData #CompanyUnverified #AmazonRelevant
+
+
+## Testing, debugging and performance (71–80)
+
+### 71. Testing strategy: how do you approach it?
+
+**Answer**
+
+**Approach:** I choose the lowest-cost layer that credibly verifies behavior, with real integration coverage and critical browser journeys.
+
+**Practical example and tradeoff:** An approval feature needs denied transitions and concurrency tests.
+
+**Verification:** Prioritize risk rather than test counts.
+
+**Tags:** #TestingStrategy #CompanyUnverified #AmazonRelevant
+
+### 72. Component testing: how do you approach it?
+
+**Answer**
+
+**Approach:** I test user-observable behavior using roles, labels and meaningful interactions.
+
+**Practical example and tradeoff:** A failed save should preserve input and show actionable feedback.
+
+**Verification:** Verify pending, error and recovery states.
+
+**Tags:** #ComponentTesting #CompanyUnverified #AmazonRelevant
+
+### 73. Reliable browser tests: how do you approach it?
+
+**Answer**
+
+**Approach:** I isolate state, use resilient locators and wait for observable conditions.
+
+**Practical example and tradeoff:** Fixed sleeps hide timing assumptions.
+
+**Verification:** Capture traces and investigate recurring flaky tests.
+
+**Tags:** #ReliableBrowserTests #CompanyUnverified #AmazonRelevant
+
+### 74. Mocking dependencies: how do you approach it?
+
+**Answer**
+
+**Approach:** I use test doubles for focused deterministic cases and separately verify real contracts.
+
+**Practical example and tradeoff:** Simulate a timeout in UI tests and validate the actual adapter in integration tests.
+
+**Verification:** Review fixtures when contracts change.
+
+**Tags:** #MockingDependencies #CompanyUnverified #AmazonRelevant
+
+### 75. Cross-layer debugging: how do you approach it?
+
+**Answer**
+
+**Approach:** I trace a reproducible user action through browser, API, database and dependencies.
+
+**Practical example and tradeoff:** A blank table may reflect denied access rather than rendering failure.
+
+**Verification:** Locate the first divergence and add a regression test.
+
+**Tags:** #CrossLayerDebugging #CompanyUnverified #AmazonRelevant
+
+### 76. Frontend performance: how do you approach it?
+
+**Answer**
+
+**Approach:** I measure LCP, INP, CLS and workflow-specific timings in lab and field data.
+
+**Practical example and tradeoff:** A fast initial page can still have slow search interactions.
+
+**Verification:** Compare representative devices and networks before and after changes.
+
+**Tags:** #FrontendPerformance #CompanyUnverified #AmazonRelevant
+
+### 77. Large tables: how do you approach it?
+
+**Answer**
+
+**Approach:** I use server filtering and pagination or virtualization when warranted.
+
+**Practical example and tradeoff:** Virtualization does not fix an unindexed query.
+
+**Verification:** Test keyboard navigation, selection and screen-reader behavior.
+
+**Tags:** #LargeTables #CompanyUnverified #AmazonRelevant
+
+### 78. Backend bottlenecks: how do you approach it?
+
+**Answer**
+
+**Approach:** I inspect latency distributions, traces, CPU, memory, pool waits and query plans.
+
+**Practical example and tradeoff:** More replicas can worsen a saturated database.
+
+**Verification:** Retest comparable load and tail latency after targeted changes.
+
+**Tags:** #BackendBottlenecks #CompanyUnverified #AmazonRelevant
+
+### 79. HTTP caching: how do you approach it?
+
+**Answer**
+
+**Approach:** I distinguish public versioned assets from private responses and configure validators and variation.
+
+**Practical example and tradeoff:** No-cache permits storage with revalidation; no-store prohibits storage.
+
+**Verification:** Test shared-cache isolation and rollout behavior.
+
+**Tags:** #HttpCaching #CompanyUnverified #AmazonRelevant
+
+### 80. Memory leaks: how do you approach it?
+
+**Answer**
+
+**Approach:** I identify retained references, unbounded caches and missing lifecycle cleanup.
+
+**Practical example and tradeoff:** A listener can retain an unmounted component.
+
+**Verification:** Inspect heap trends over repeated operations and verify bounded growth.
+
+**Tags:** #MemoryLeaks #CompanyUnverified #AmazonRelevant
