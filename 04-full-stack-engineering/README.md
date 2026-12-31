@@ -438,3 +438,128 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Test SSR and hydration with personalized cache boundaries.
 
 **Tags:** #HydrationMismatches #CompanyUnverified #AmazonRelevant
+
+
+## Backend services and runtime (31–40)
+
+### 31. Node.js event loop: how do you approach it?
+
+**Answer**
+
+**Attribution:** Attributed to a December 12, 2023 Ubiquiti full-stack TypeScript interview in this [candidate listing](https://www.glassdoor.com/Interview/typescript-full-stack-developer-interview-questions-SRCH_KO0%2C31.htm). Not independently verified.
+
+**Approach:** I distinguish event-loop callbacks from OS I/O, worker-pool work and explicit worker threads.
+
+**Practical example and tradeoff:** Long synchronous computation delays unrelated callbacks.
+
+**Verification:** Measure event-loop delay and avoid universal claims about timer ordering across contexts.
+
+**Tags:** #NodeJsEventLoop #Ubiquiti #CandidateReported
+
+### 32. Backend layers: how do you approach it?
+
+**Answer**
+
+**Approach:** I separate transport mapping, use-case logic and persistence with explicit authorization and transaction boundaries.
+
+**Practical example and tradeoff:** Approval rules belong in a shared domain operation, not duplicated controllers.
+
+**Verification:** Test invariants independently and through the real API.
+
+**Tags:** #BackendLayers #CompanyUnverified #AmazonRelevant
+
+### 33. Middleware ordering: how do you approach it?
+
+**Answer**
+
+**Approach:** I establish request context, enforce size limits, authenticate and apply resource-specific authorization at appropriate stages.
+
+**Practical example and tradeoff:** A route cannot assume identity before authentication runs.
+
+**Verification:** Test malformed requests and asynchronous error propagation.
+
+**Tags:** #MiddlewareOrdering #CompanyUnverified #AmazonRelevant
+
+### 34. Input validation: how do you approach it?
+
+**Answer**
+
+**Approach:** I validate structure, bounds and allowed fields, then enforce business rules against authoritative state.
+
+**Practical example and tradeoff:** Extra JSON fields must not grant administrative roles.
+
+**Verification:** Test unknown properties, invalid references and denied actions.
+
+**Tags:** #InputValidation #CompanyUnverified #AmazonRelevant
+
+### 35. Backend errors: how do you approach it?
+
+**Answer**
+
+**Approach:** I map expected failures to stable status codes and safe error details with correlation IDs.
+
+**Practical example and tradeoff:** An external mutation timeout may leave an uncertain result.
+
+**Verification:** Test retry guidance and ensure stack traces remain private.
+
+**Tags:** #BackendErrors #CompanyUnverified #AmazonRelevant
+
+### 36. CPU-heavy work: how do you approach it?
+
+**Answer**
+
+**Approach:** I move suitable computation to bounded workers or asynchronous jobs.
+
+**Practical example and tradeoff:** Large exports should not monopolize the request event loop.
+
+**Verification:** Measure memory, queue age and overload behavior.
+
+**Tags:** #CpuHeavyWork #CompanyUnverified #AmazonRelevant
+
+### 37. Streams and backpressure: how do you approach it?
+
+**Answer**
+
+**Approach:** I process large payloads incrementally and propagate backpressure and cleanup.
+
+**Practical example and tradeoff:** A CSV export need not materialize every row in memory.
+
+**Verification:** Test slow clients, partial transfers and connection limits.
+
+**Tags:** #StreamsAndBackpressure #CompanyUnverified #AmazonRelevant
+
+### 38. Connection pools: how do you approach it?
+
+**Answer**
+
+**Approach:** I size pools against total database capacity across replicas.
+
+**Practical example and tradeoff:** Twenty replicas with twenty connections each may exhaust a database budget.
+
+**Verification:** Measure acquisition waits and release connections on every path.
+
+**Tags:** #ConnectionPools #CompanyUnverified #AmazonRelevant
+
+### 39. Graceful shutdown: how do you approach it?
+
+**Answer**
+
+**Approach:** I stop accepting work, drain within a deadline and make unfinished jobs recoverable.
+
+**Practical example and tradeoff:** A crash after committing an effect but before acknowledgement causes redelivery.
+
+**Verification:** Test forced termination and idempotent recovery.
+
+**Tags:** #GracefulShutdown #CompanyUnverified #AmazonRelevant
+
+### 40. Configuration: how do you approach it?
+
+**Answer**
+
+**Approach:** I validate environment configuration at startup and separate secrets from public settings.
+
+**Practical example and tradeoff:** Frontend build variables are visible in delivered bundles.
+
+**Verification:** Test promotion across environments and missing configuration.
+
+**Tags:** #Configuration #CompanyUnverified #AmazonRelevant
