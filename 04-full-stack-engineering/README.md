@@ -66,3 +66,127 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 | 71–80 | Testing, debugging and performance |
 | 81–90 | Delivery, deployment and operations |
 | 91–100 | Practical full-stack and FDE scenarios |
+
+## Questions and answers
+
+## Web and browser foundations (1–10)
+
+### 1. Full-stack ownership: how do you approach it?
+
+**Answer**
+
+**Approach:** I own the customer journey from accessible UI through API, persistence, deployment and support.
+
+**Practical example and tradeoff:** A working approval screen is incomplete if its API ignores permissions.
+
+**Verification:** Measure successful approvals and verify denied access in the target environment.
+
+**Tags:** #FullStackOwnership #CompanyUnverified #AmazonRelevant
+
+### 2. Browser request lifecycle: how do you approach it?
+
+**Answer**
+
+**Approach:** I trace DNS, connection reuse, TLS, HTTP, HTML parsing, resource discovery, layout and paint, followed by application requests.
+
+**Practical example and tradeoff:** A slow page may be waiting on a proxy rather than application code.
+
+**Verification:** Use a network waterfall and correlated server traces.
+
+**Tags:** #BrowserRequestLifecycle #CompanyUnverified #AmazonRelevant
+
+### 3. Rendering strategies: how do you approach it?
+
+**Answer**
+
+**Approach:** I select CSR, SSR, static generation or a hybrid by route, based on freshness, personalization, interaction and cost.
+
+**Practical example and tradeoff:** Public documentation can be static while an authenticated dashboard uses dynamic rendering.
+
+**Verification:** Test hydration, cache isolation and initial content latency.
+
+**Tags:** #RenderingStrategies #CompanyUnverified #AmazonRelevant
+
+### 4. Semantic HTML: how do you approach it?
+
+**Answer**
+
+**Approach:** I use native buttons, links, headings, landmarks and labeled controls before custom widgets.
+
+**Practical example and tradeoff:** A clickable card may need a link and a separate action button.
+
+**Verification:** Verify keyboard behavior and accessible names.
+
+**Tags:** #SemanticHtml #CompanyUnverified #AmazonRelevant
+
+### 5. Responsive layouts: how do you approach it?
+
+**Answer**
+
+**Approach:** I use grid, flexbox and content-driven breakpoints, preserving essential actions at narrow widths.
+
+**Practical example and tradeoff:** A dashboard can stack secondary panels without hiding approvals.
+
+**Verification:** Test zoom, localization, overflow and touch targets.
+
+**Tags:** #ResponsiveLayouts #CompanyUnverified #AmazonRelevant
+
+### 6. Accessible forms: how do you approach it?
+
+**Answer**
+
+**Approach:** I associate labels and errors with controls, preserve input and announce meaningful submission outcomes.
+
+**Practical example and tradeoff:** An error summary helps users navigate a rejected multi-field form.
+
+**Verification:** Test keyboard submission, server rejection and focus recovery.
+
+**Tags:** #AccessibleForms #CompanyUnverified #AmazonRelevant
+
+### 7. Critical rendering path: how do you approach it?
+
+**Answer**
+
+**Approach:** I identify blocking resources, main-thread work, layout and paint before optimizing.
+
+**Practical example and tradeoff:** Defer nonessential scripts and prioritize the actual largest content element when evidence supports it.
+
+**Verification:** Compare traces on representative devices and networks.
+
+**Tags:** #CriticalRenderingPath #CompanyUnverified #AmazonRelevant
+
+### 8. Progressive enhancement: how do you approach it?
+
+**Answer**
+
+**Approach:** I establish a useful baseline and add richer interactions where supported.
+
+**Practical example and tradeoff:** A conventional form can retain server validation while JavaScript improves feedback.
+
+**Verification:** Test slow connections and script failures; document workflows that require JavaScript.
+
+**Tags:** #ProgressiveEnhancement #CompanyUnverified #AmazonRelevant
+
+### 9. Browser storage: how do you approach it?
+
+**Answer**
+
+**Approach:** I choose cookies, Web Storage or IndexedDB by lifetime, size and access requirements; none is an authorization authority.
+
+**Practical example and tradeoff:** IndexedDB can hold approved offline drafts; JavaScript-readable credentials are exposed to script injection.
+
+**Verification:** Test logout, expiry and local cleanup.
+
+**Tags:** #BrowserStorage #CompanyUnverified #AmazonRelevant
+
+### 10. UI state modeling: how do you approach it?
+
+**Answer**
+
+**Approach:** I distinguish initial loading, refresh, empty, error and success states.
+
+**Practical example and tradeoff:** An unavailable search service must not appear as an empty result.
+
+**Verification:** Test cancellation, retry and stale responses.
+
+**Tags:** #UiStateModeling #CompanyUnverified #AmazonRelevant
