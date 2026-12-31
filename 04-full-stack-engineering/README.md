@@ -809,3 +809,126 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Reconcile accepted and rejected records and test idempotent replay.
 
 **Tags:** #CustomerDataImports #CompanyUnverified #AmazonRelevant
+
+
+## Authentication and application security (61–70)
+
+### 61. Authentication versus authorization: how do you approach it?
+
+**Answer**
+
+**Approach:** I establish identity and enforce action-resource-tenant permissions server-side.
+
+**Practical example and tradeoff:** A guessed record ID must not grant access.
+
+**Verification:** Test denied reads, writes, exports and background jobs.
+
+**Tags:** #AuthenticationVersusAuthorization #CompanyUnverified #AmazonRelevant
+
+### 62. Sessions and JWTs: how do you approach it?
+
+**Answer**
+
+**Approach:** I compare opaque sessions and signed tokens by revocation, expiry, audience and exposure.
+
+**Practical example and tradeoff:** Signed JWT claims are not necessarily encrypted or current.
+
+**Verification:** Test token validation and permission changes.
+
+**Tags:** #SessionsAndJwts #CompanyUnverified #AmazonRelevant
+
+### 63. Secure session lifecycle: how do you approach it?
+
+**Answer**
+
+**Approach:** I use protected transport, appropriate cookie attributes, rotation, expiry and invalidation.
+
+**Practical example and tradeoff:** HttpOnly limits script reading but does not prevent malicious script actions.
+
+**Verification:** Test logout, renewal, fixation and CSRF controls.
+
+**Tags:** #SecureSessionLifecycle #CompanyUnverified #AmazonRelevant
+
+### 64. CSRF: how do you approach it?
+
+**Answer**
+
+**Approach:** I protect cookie-authenticated mutations using appropriate tokens, origin checks and cookie policy.
+
+**Practical example and tradeoff:** Unreadable cross-origin responses do not prove requests cannot be sent.
+
+**Verification:** Test cross-site submissions and avoid mutations through safe HTTP methods.
+
+**Tags:** #Csrf #CompanyUnverified #AmazonRelevant
+
+### 65. XSS: how do you approach it?
+
+**Answer**
+
+**Approach:** I use context-aware escaping, safe DOM APIs and maintained sanitization for approved rich HTML.
+
+**Practical example and tradeoff:** Framework escaping does not make arbitrary HTML insertion safe.
+
+**Verification:** Test untrusted stored content and use CSP as defense in depth.
+
+**Tags:** #Xss #CompanyUnverified #AmazonRelevant
+
+### 66. SQL injection and mass assignment: how do you approach it?
+
+**Answer**
+
+**Approach:** I parameterize values and allowlist dynamic identifiers and writable fields.
+
+**Practical example and tradeoff:** A valid JSON role field must not change privileges.
+
+**Verification:** Test rejected fields and query construction.
+
+**Tags:** #SqlInjectionAndMassAssignment #CompanyUnverified #AmazonRelevant
+
+### 67. Tenant isolation: how do you approach it?
+
+**Answer**
+
+**Approach:** I derive tenant scope from trusted identity and propagate it through data, caches, files and jobs.
+
+**Practical example and tradeoff:** A filtered browser table is not a security boundary.
+
+**Verification:** Test cross-tenant identifiers, search and cache collisions.
+
+**Tags:** #TenantIsolation #CompanyUnverified #AmazonRelevant
+
+### 68. Secrets: how do you approach it?
+
+**Answer**
+
+**Approach:** I keep credentials server-side with scoped access, rotation and revocation.
+
+**Practical example and tradeoff:** A browser environment variable cannot hide an API secret.
+
+**Verification:** Scan artifacts and test credential rotation.
+
+**Tags:** #Secrets #CompanyUnverified #AmazonRelevant
+
+### 69. Secure uploads: how do you approach it?
+
+**Answer**
+
+**Approach:** I authorize, limit and validate files and isolate untrusted processing.
+
+**Practical example and tradeoff:** Uploaded objects remain quarantined until required checks finish.
+
+**Verification:** Test oversized files, parser failures and unauthorized downloads.
+
+**Tags:** #SecureUploads #CompanyUnverified #AmazonRelevant
+
+### 70. Sensitive customer data: how do you approach it?
+
+**Answer**
+
+**Approach:** I minimize approved data access and use synthetic or de-identified fixtures when feasible.
+
+**Practical example and tradeoff:** Debug traces should not contain full sensitive payloads.
+
+**Verification:** Review retention, access and cleanup with customer owners.
+
+**Tags:** #SensitiveCustomerData #CompanyUnverified #AmazonRelevant
