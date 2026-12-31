@@ -1178,3 +1178,128 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Rehearse a representative incident and confirm support ownership.
 
 **Tags:** #OperationalHandoff #CompanyUnverified #AmazonRelevant
+
+
+## Practical full-stack and FDE scenarios (91–100)
+
+### 91. Master-detail API interaction: how do you approach it?
+
+**Answer**
+
+**Attribution:** Adapted only from the table-to-detail interaction in the June 30, 2021 AVB Marketing entry in this [candidate listing](https://www.glassdoor.com/Interview/typescript-full-stack-developer-interview-questions-SRCH_KO0%2C31.htm). Not independently verified.
+
+**Approach:** I use stable row IDs, accessible selection and authorized detail requests with explicit UI states.
+
+**Practical example and tradeoff:** Rapid selection can produce out-of-order responses.
+
+**Verification:** Cancel or ignore stale requests; test denied access, deletion and dialog focus if applicable.
+
+**Tags:** #MasterDetailApiInteraction #AVBMarketing #CandidateReportedAdapted
+
+### 92. Searchable customer table: how do you approach it?
+
+**Answer**
+
+**Approach:** I implement one vertical slice from accessible filters to validated API and indexed query.
+
+**Practical example and tradeoff:** URL query state supports navigation and sharing.
+
+**Verification:** Test pagination resets, empty results, authorization and rapid searches.
+
+**Tags:** #SearchableCustomerTable #CompanyUnverified #AmazonRelevant
+
+### 93. Asynchronous CSV import: how do you approach it?
+
+**Answer**
+
+**Approach:** I authorize uploads, register durable jobs and process bounded batches with row-level errors.
+
+**Practical example and tradeoff:** Explicit partial success differs from atomic whole-file acceptance.
+
+**Verification:** Reconcile counts, test replay and secure error reports and file retention.
+
+**Tags:** #AsynchronousCsvImport #CompanyUnverified #AmazonRelevant
+
+### 94. Multi-reviewer approval: how do you approach it?
+
+**Answer**
+
+**Approach:** I model reviewer decisions, versions and allowed transitions with authoritative checks.
+
+**Practical example and tradeoff:** Parallel approvals can race to finalize a request.
+
+**Verification:** Test concurrent decisions, changed permissions and reliable notification handoff.
+
+**Tags:** #MultiReviewerApproval #CompanyUnverified #AmazonRelevant
+
+### 95. Streamed AI chat: how do you approach it?
+
+**Answer**
+
+**Approach:** I authorize conversations, stream typed events and distinguish partial, stopped and completed output.
+
+**Practical example and tradeoff:** A stopped display does not guarantee remote tools stopped.
+
+**Verification:** Test reconnect, safe rendering, quality, tool authorization and cost limits.
+
+**Tags:** #StreamedAiChat #CompanyUnverified #AmazonRelevant
+
+### 96. Duplicate orders: how do you approach it?
+
+**Answer**
+
+**Approach:** I combine pending UI feedback with durable server idempotency and database constraints.
+
+**Practical example and tradeoff:** A lost response after creation can cause a retry.
+
+**Verification:** Test double clicks, multiple tabs and payment reconciliation.
+
+**Tags:** #DuplicateOrders #CompanyUnverified #AmazonRelevant
+
+### 97. Slow UI with fast API: how do you approach it?
+
+**Answer**
+
+**Approach:** I align browser and backend timing boundaries and inspect sequential calls, payload parsing and rendering.
+
+**Practical example and tradeoff:** A fast handler may serve an oversized response.
+
+**Verification:** Measure actual task completion before and after a targeted fix.
+
+**Tags:** #SlowUiWithFastApi #CompanyUnverified #AmazonRelevant
+
+### 98. Offline field application: how do you approach it?
+
+**Answer**
+
+**Approach:** I persist approved local drafts and queue permitted operations with stable IDs and conflict rules.
+
+**Practical example and tradeoff:** Scarce-resource reservations may require online authority.
+
+**Verification:** Test disconnection at each transition, local cleanup and sync status.
+
+**Tags:** #OfflineFieldApplication #CompanyUnverified #AmazonRelevant
+
+### 99. One-week customer pilot: how do you approach it?
+
+**Answer**
+
+**Approach:** I agree on one valuable workflow, acceptance criteria and access constraints before building a thin slice.
+
+**Practical example and tradeoff:** Mocks accelerate isolated development but do not validate customer integrations.
+
+**Verification:** Reserve time for user feedback, deployment and a documented production gap review.
+
+**Tags:** #OneWeekCustomerPilot #CompanyUnverified #AmazonRelevant
+
+### 100. Definition of done: how do you approach it?
+
+**Answer**
+
+**Approach:** I verify the agreed workflow across UI, API, data, security, deployment and support.
+
+**Practical example and tradeoff:** A merged change is not evidence of adoption.
+
+**Verification:** Confirm acceptance, operational ownership, limitations and measurable task success.
+
+**Tags:** #DefinitionOfDone #CompanyUnverified #AmazonRelevant
