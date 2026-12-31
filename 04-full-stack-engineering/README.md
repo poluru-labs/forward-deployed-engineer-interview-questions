@@ -1055,3 +1055,126 @@ Capacity example: 864,000 requests/day averages 10 requests/s. Assuming a 10x pe
 **Verification:** Inspect heap trends over repeated operations and verify bounded growth.
 
 **Tags:** #MemoryLeaks #CompanyUnverified #AmazonRelevant
+
+
+## Delivery, deployment and operations (81–90)
+
+### 81. Repository architecture: how do you approach it?
+
+**Answer**
+
+**Approach:** I separate client, server, contracts and domain modules by ownership and release needs.
+
+**Practical example and tradeoff:** A monorepo can simplify coordinated changes but does not guarantee modularity.
+
+**Verification:** Verify reproducible setup and prevent server-only imports in browser code.
+
+**Tags:** #RepositoryArchitecture #CompanyUnverified #AmazonRelevant
+
+### 82. Continuous integration: how do you approach it?
+
+**Answer**
+
+**Approach:** I run type checks, static checks, tests, builds and risk-based contract or migration checks.
+
+**Practical example and tradeoff:** A frontend build cannot prove API compatibility.
+
+**Verification:** Protect CI secrets and promote the reviewed artifact.
+
+**Tags:** #ContinuousIntegration #CompanyUnverified #AmazonRelevant
+
+### 83. Containers: how do you approach it?
+
+**Answer**
+
+**Approach:** I package runtime dependencies reproducibly with explicit resource and security configuration.
+
+**Practical example and tradeoff:** A locally working image may fail under customer network policy.
+
+**Verification:** Test runtime identity, startup, shutdown and storage assumptions.
+
+**Tags:** #Containers #CompanyUnverified #AmazonRelevant
+
+### 84. Health checks: how do you approach it?
+
+**Answer**
+
+**Approach:** I distinguish readiness, liveness and startup behavior.
+
+**Practical example and tradeoff:** A temporary dependency outage should not cause fleet-wide restart loops.
+
+**Verification:** Test initialization, draining and degraded dependencies.
+
+**Tags:** #HealthChecks #CompanyUnverified #AmazonRelevant
+
+### 85. Compatible deployments: how do you approach it?
+
+**Answer**
+
+**Approach:** I deploy additive contracts before dependent clients and remove old paths after usage evidence.
+
+**Practical example and tradeoff:** Old browser tabs may survive a backend rollout.
+
+**Verification:** Test mixed versions and migration recovery.
+
+**Tags:** #CompatibleDeployments #CompanyUnverified #AmazonRelevant
+
+### 86. Production observability: how do you approach it?
+
+**Answer**
+
+**Approach:** I track task completion, errors, latency, saturation, queue age and dependencies.
+
+**Practical example and tradeoff:** HTTP success can coexist with failed background jobs.
+
+**Verification:** Define actionable alerts, owners and privacy-safe correlation IDs.
+
+**Tags:** #ProductionObservability #CompanyUnverified #AmazonRelevant
+
+### 87. Feature flags: how do you approach it?
+
+**Answer**
+
+**Approach:** I separate deployment from activation with explicit targeting, defaults and cleanup.
+
+**Practical example and tradeoff:** A client flag cannot enforce backend authorization.
+
+**Verification:** Test important combinations and unavailable flag service behavior.
+
+**Tags:** #FeatureFlags #CompanyUnverified #AmazonRelevant
+
+### 88. Incident response: how do you approach it?
+
+**Answer**
+
+**Approach:** I prioritize safe mitigation, preserve evidence and communicate verified impact.
+
+**Practical example and tradeoff:** Rollback may be unsafe after irreversible data changes.
+
+**Verification:** Verify workflow recovery and reconcile failed jobs before closure.
+
+**Tags:** #IncidentResponse #CompanyUnverified #AmazonRelevant
+
+### 89. Restricted enterprise deployment: how do you approach it?
+
+**Answer**
+
+**Approach:** I validate identity, network routes, proxies, certificates and approved artifacts early.
+
+**Practical example and tradeoff:** A local demo cannot establish production connectivity.
+
+**Verification:** Run a thin slice in the target environment and document blocked dependencies.
+
+**Tags:** #RestrictedEnterpriseDeployment #CompanyUnverified #AmazonRelevant
+
+### 90. Operational handoff: how do you approach it?
+
+**Answer**
+
+**Approach:** I deliver architecture, runbooks, access ownership, recovery steps and known limitations.
+
+**Practical example and tradeoff:** A receiving engineer should be able to perform a routine release.
+
+**Verification:** Rehearse a representative incident and confirm support ownership.
+
+**Tags:** #OperationalHandoff #CompanyUnverified #AmazonRelevant
