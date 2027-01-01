@@ -613,3 +613,85 @@ Track received, accepted, rejected, duplicate and committed counts, lag, duratio
 Use scoped storage, permissions, disk limits and cleanup. Publish only validated output. Define resumable artifacts and lifecycle; temporary storage is not automatically durable or suitable for sensitive data.
 
 **Tags:** #PipelineResources #CompanyUnverified #AmazonRelevant
+
+## Testing, debugging and performance
+
+### 71. What should integration tests cover?
+
+**Answer**
+
+Test transformations, permissions, invariants, real dependency contracts and critical workflows. Include duplicate input, partial failure and restart. Coverage is not proof of business correctness.
+
+**Tags:** #TestingStrategy #CompanyUnverified #AmazonRelevant
+
+### 72. How do fixtures and scopes affect isolation?
+
+**Answer**
+
+Fixtures provide reusable setup and teardown. Broad scopes can share contaminated state. Isolate records and clean partially acquired resources. Use real integration checks for critical contracts.
+
+**Tags:** #PytestFixtures #CompanyUnverified #AmazonRelevant
+
+### 73. Where should you patch a dependency?
+
+**Answer**
+
+Patch the name where the code under test looks it up, not necessarily its defining module. Use specifications or dependency injection. Mocks cannot establish that real provider contracts match assumptions.
+
+**Tags:** #Mocking #CompanyUnverified #AmazonRelevant
+
+### 74. Parameterized or property-based tests?
+
+**Answer**
+
+Parameterized tests cover explicit cases; property-based tests explore invariants. For batching, flattening must reconstruct input and every batch must respect the bound. Include explicit invalid-size tests.
+
+**Tags:** #TestCases #CompanyUnverified #AmazonRelevant
+
+### 75. How do you test async and time-dependent code?
+
+**Answer**
+
+Use events, controlled clocks and explicit completion instead of arbitrary sleeps. Test cancellation and cleanup; ensure no pending tasks leak. Avoid assertions requiring precise scheduler timing.
+
+**Tags:** #AsyncTesting #CompanyUnverified #AmazonRelevant
+
+### 76. How do you design useful logs?
+
+**Answer**
+
+Use named loggers, structured event context, correlation IDs and appropriate levels. Applications own handlers. Redact secrets, bound volume and preserve useful exceptions without repeatedly logging the same failure.
+
+**Tags:** #Logging #CompanyUnverified #AmazonRelevant
+
+### 77. How do you find bottlenecks?
+
+**Answer**
+
+Reproduce representative workload, separate CPU, network, database and allocation costs, then profile. Change one factor and compare correctness, latency and memory. Eliminate unnecessary round trips before tuning loops.
+
+**Tags:** #Profiling #CompanyUnverified #AmazonRelevant
+
+### 78. How do timeit, cProfile and tracemalloc differ?
+
+**Answer**
+
+timeit measures small repeated fragments; cProfile attributes call activity and time; tracemalloc tracks Python allocations. Combine with process metrics for native memory and end-to-end behavior.
+
+**Tags:** #DiagnosticTools #CompanyUnverified #AmazonRelevant
+
+### 79. When does vectorization help?
+
+**Answer**
+
+Native array operations can reduce Python iteration overhead and sometimes release the GIL. Account for conversions and intermediates. Verify precision, nulls, ordering and realistic workload performance.
+
+**Tags:** #Vectorization #CompanyUnverified #AmazonRelevant
+
+### 80. How do you investigate growing memory?
+
+**Answer**
+
+Compare allocation snapshots, object retention, tasks and process RSS across repeated workloads. Bound caches and close resources. Garbage collection cannot remove reachable objects; investigate native allocations when needed.
+
+**Tags:** #MemoryDebugging #CompanyUnverified #AmazonRelevant
