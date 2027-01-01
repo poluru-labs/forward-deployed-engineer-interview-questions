@@ -777,3 +777,327 @@ Confirm OS, architecture, runtime, certificates, proxies, native libraries and a
 Define configuration, resource limits, readiness, graceful shutdown, telemetry, rollback and support ownership. Another engineer should install, operate and recover it. Separate pilot assumptions from production guarantees.
 
 **Tags:** #ProductionOwnership #CompanyUnverified #AmazonRelevant
+
+## Practical coding and FDE scenarios
+
+Examples are independent Python 3.11+ snippets, not complete production applications.
+
+### 91. Implement stable deduplication by business key.
+
+**Answer**
+
+First occurrence wins. Expected O(n) time and O(u) memory for distinct keys. Test repeated keys, empty input and unhashable keys. Durable replay requires external state.
+
+```python
+def unique_by(records, key):
+    seen = set()
+    for record in records:
+        identity = key(record)
+        if identity not in seen:
+            seen.add(identity)
+            yield record
+```
+
+**Tags:** #DeduplicationExercise #CompanyUnverified #AmazonRelevant
+
+### 92. Batch a single-pass iterable.
+
+**Answer**
+
+O(n) time, O(size) batching memory. Validation occurs when iteration starts. Test empty input, invalid size and incomplete final batches.
+
+```python
+from itertools import islice
+
+def batches(items, size):
+    if size <= 0:
+        raise ValueError('size must be positive')
+    iterator = iter(items)
+    while batch := tuple(islice(iterator, size)):
+        yield batch
+```
+
+**Tags:** #BatchingExercise #CompanyUnverified #AmazonRelevant
+
+### 93. Read JSON Lines with safe error context.
+
+**Answer**
+
+The caller owns the stream. This example skips blank lines and fails fast on malformed records. Add record-size limits and schema validation in production.
+
+```python
+import json
+
+def json_objects(lines):
+    for number, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            value = json.loads(line)
+        except json.JSONDecodeError:
+            raise ValueError(f'invalid JSON on line {number}') from None
+        if not isinstance(value, dict):
+            raise ValueError(f'expected object on line {number}')
+        yield value
+```
+
+**Tags:** #JSONLinesExercise #CompanyUnverified #AmazonRelevant
+
+### 94. Count frequent error codes.
+
+**Answer**
+
+Counting is expected O(n) with O(u) distinct-key state; top-k selection adds cost. Define missing-code and tie policies. Test zero limit and duplicates.
+
+```python
+from collections import Counter
+
+def frequent_codes(records, limit):
+    if limit < 0:
+        raise ValueError('limit must be nonnegative')
+    return Counter(r['code'] for r in records).most_common(limit)
+```
+
+**Tags:** #AggregationExercise #CompanyUnverified #AmazonRelevant
+
+### 95. Parse a configuration port.
+
+**Answer**
+
+Missing input defaults to 8080; malformed or out-of-range input fails. Python int accepts whitespace and some non-ASCII digits; use a stricter grammar if required.
+
+```python
+def parse_port(raw: str | None) -> int:
+    if raw is None:
+        return 8080
+    try:
+        port = int(raw)
+    except ValueError:
+        raise ValueError('port must be an integer') from None
+    if not 1 <= port <= 65535:
+        raise ValueError('port out of range')
+    return port
+```
+
+**Tags:** #ConfigurationExercise #CompanyUnverified #AmazonRelevant
+
+### 96. Implement a resource context manager.
+
+**Answer**
+
+Use built-in open directly for ordinary files; this illustrates a custom lifecycle. Test cleanup on both success and failure.
+
+```python
+from contextlib import contextmanager
+
+@contextmanager
+def managed_text(path):
+    stream = open(path, encoding='utf-8')
+    try:
+        yield stream
+    finally:
+        stream.close()
+```
+
+**Tags:** #ResourceExercise #CompanyUnverified #AmazonRelevant
+
+### 97. Implement a timing decorator that preserves ordinary failures.
+
+**Answer**
+
+Measure elapsed time using a monotonic clock. The diagnostic callback is best effort; ordinary callback exceptions must not mask the business result. This is a synchronous wrapper, not an async or generator timer.
+
+```python
+from functools import wraps
+from time import perf_counter
+
+def timed(record):
+    def decorate(fn):
+        @wraps(fn)
+        def wrapped(*args, **kwargs):
+            start = perf_counter()
+            try:
+                return fn(*args, **kwargs)
+            finally:
+                try:
+                    record(fn.__name__, perf_counter() - start)
+                except Exception:
+                    pass  # Explicit best-effort telemetry policy.
+        return wrapped
+    return decorate
+```
+
+**Tags:** #DecoratorExercise #CompanyUnverified #AmazonRelevant
+
+### 98. Join orders to customers without silently overwriting duplicate keys.
+
+**Answer**
+
+Expected O(customers + orders) time and O(customers) index memory. This left join preserves unmatched orders. Production keys must include tenant scope where relevant.
+
+```python
+def join_orders(orders, customers):
+    index = {}
+    for customer in customers:
+        identity = customer['id']
+        if identity in index:
+            raise ValueError('duplicate customer identifier')
+        index[identity] = customer
+    for order in orders:
+        yield order, index.get(order['customer_id'])
+```
+
+**Tags:** #JoinExercise #CompanyUnverified #AmazonRelevant
+
+### 99. Implement bounded asynchronous workers.
+
+**Answer**
+
+Fixed workers and a bounded queue limit active and pending work. Results remain O(n); sorting costs O(n log n). The source must not block the loop. An operation must not independently cancel its worker; ordinary failures propagate through TaskGroup. Add deadlines and durable effect handling for production.
+
+```python
+import asyncio
+
+async def bounded_map(items, operation, *, workers=4, buffer=8):
+    if workers <= 0 or buffer <= 0:
+        raise ValueError('workers and buffer must be positive')
+    queue = asyncio.Queue(maxsize=buffer)
+    stop = object()
+    results = []
+
+    async def produce():
+        for index, item in enumerate(items):
+            await queue.put((index, item))
+        for _ in range(workers):
+            await queue.put(stop)
+
+    async def consume():
+        while True:
+            entry = await queue.get()
+            try:
+                if entry is stop:
+                    return
+                index, item = entry
+                results.append((index, await operation(item)))
+            finally:
+                queue.task_done()
+
+    async with asyncio.TaskGroup() as group:
+        for _ in range(workers):
+            group.create_task(consume())
+        group.create_task(produce())
+    results.sort(key=lambda pair: pair[0])
+    return [value for _, value in results]
+```
+
+**Tags:** #AsyncWorkerExercise #CompanyUnverified #AmazonRelevant
+
+### 100. Deliver a Python integration pilot in one week.
+
+**Answer**
+
+Agree on one workflow, measurable acceptance criteria, access and deployment constraints. Validate the riskiest dependency first. Build a thin end-to-end slice, then add validation, replay safety, telemetry and customer feedback. Reserve time for target-environment installation, recovery and handoff. Report measured outcomes and remaining production gaps, not just completed code.
+
+**Tags:** #FDEPilot #CompanyUnverified #AmazonRelevant
+
+## Advanced FDE extension topics
+
+| Topic | What to demonstrate |
+| --- | --- |
+| FastAPI | Request/response models, dependency injection, lifespan-managed clients, authorization, error mapping and OpenAPI contracts. Async endpoints must not block the loop. |
+| Pydantic | Runtime validation, strict/coercive parsing choices, schema versioning and safe validation diagnostics. |
+| SQLAlchemy | Scoped sessions, transaction ownership, connection pooling, migrations and avoiding N+1 queries. |
+| AI/RAG | Versioned ingestion, chunk provenance, retrieval evaluation, access-filtered search, token budgets and safe failure behavior. |
+| MCP and agents | Typed tool contracts, least privilege, approval for consequential actions, bounded execution and auditable tool results. Treat tool output as untrusted data. |
+| Observability | OpenTelemetry traces, latency percentiles, error rates, queue lag and business reconciliation. Avoid sensitive or high-cardinality labels. |
+| Supply chain | Approved indexes, dependency scanning, SBOM, artifact integrity and target-platform testing. |
+| Multi-tenancy | Tenant-scoped identities, caches, queries, credentials and tests for cross-tenant access. |
+
+## Reference architecture: customer ingestion service
+
+```mermaid
+flowchart LR
+    A[Customer API or file] --> B[Authenticated connector]
+    B --> C[Schema and domain validation]
+    C --> D[Bounded processing workers]
+    C --> E[Restricted quarantine]
+    D --> F[Transactional destination]
+    F --> G[Durable checkpoint]
+    D --> H[Metrics and traces]
+    G --> I[Reconciliation report]
+```
+
+Commit effects and checkpoints atomically where possible; otherwise use replay-safe writes and reconciliation. The diagram represents logical responsibilities, not mandatory separate services.
+
+### Suggested project structure
+
+```text
+customer-integration/
+  pyproject.toml
+  README.md
+  src/customer_integration/
+    config.py
+    models.py
+    connectors.py
+    validation.py
+    pipeline.py
+    repository.py
+    cli.py
+  tests/
+    unit/
+    integration/
+  docs/
+    runbook.md
+    data-contract.md
+```
+
+### Verification examples
+
+```python
+# Run after defining the corresponding independent examples.
+assert list(unique_by([1, 2, 1], lambda x: x)) == [1, 2]
+assert list(batches(range(5), 2)) == [(0, 1), (2, 3), (4,)]
+assert parse_port(None) == 8080
+assert parse_port('65535') == 65535
+```
+
+## Production readiness checklist
+
+- [ ] Confirm Python version, build, platform and approved dependencies.
+- [ ] Document schemas, identity, null semantics and join cardinality.
+- [ ] Bound memory, record sizes, concurrency, queues, connections and retry budgets.
+- [ ] Test timeout, duplicate delivery, cancellation, partial commit and restart.
+- [ ] Verify tenant isolation, secret rotation, TLS and redacted diagnostics.
+- [ ] Build and install a reproducible artifact in the target environment.
+- [ ] Establish baseline, acceptance target, reconciliation and operational owner.
+- [ ] Document rollback, recovery, support and known limitations.
+
+## Technical references
+
+- [Python language reference](https://docs.python.org/3/reference/)
+- [Python standard library](https://docs.python.org/3/library/)
+- [Typing](https://docs.python.org/3/library/typing.html)
+- [Asyncio tasks](https://docs.python.org/3.11/library/asyncio-task.html)
+- [Free-threaded CPython](https://docs.python.org/3.14/howto/free-threading-python.html)
+- [Multiprocessing](https://docs.python.org/3.14/library/multiprocessing.html)
+- [Python Packaging User Guide](https://packaging.python.org/)
+- [pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html)
+- [HTTPX timeouts](https://www.python-httpx.org/advanced/timeouts/)
+- [pandas merging](https://pandas.pydata.org/docs/user_guide/merging.html)
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [Pydantic](https://docs.pydantic.dev/)
+
+### Interview provenance supplied in the original draft
+
+| Questions | Reported source |
+| --- | --- |
+| 5, 24, 37, 82 | [Dell candidate report](https://www.glassdoor.com/Interview/What-is-Python-and-why-is-it-popular-in-data-processing-and-analysis-Explain-the-differences-between-Python-2-and-Python-QTN_6681000.htm) |
+| 27, 28 | [First-person Reddit and NVIDIA interview account](https://jonolson.substack.com/p/yield-the-most-asked-interview-question) |
+| 51 | [AlphaGrep candidate report](https://www.glassdoor.sg/Interview/They-asked-me-about-the-Global-Interpreter-Lock-GIL-in-Python-QTN_8641427.htm) |
+| Other 93 | Unverified origin; [Amazon broad interview preparation topics](https://www.amazon.jobs/content/en/how-we-hire/interview-prep/software-development-topics) provide thematic relevance only. |
+
+## Continue studying
+
+[Full-stack engineering](../04-full-stack-engineering/README.md) · [Backend APIs](../08-backend-apis/README.md) · [Databases](../09-databases/README.md) · [Customer deployment](../17-customer-deployment/README.md) · [Production troubleshooting](../18-production-troubleshooting/README.md)
+
+Relative links assume the repository layout supplied in the original draft.
