@@ -203,3 +203,85 @@ Track seen business keys and yield first occurrences. Expected O(n) time and O(u
 One lookup may favor a scan; repeated lookups justify an index; ordered output may justify sorting. Include index construction, duplicate policy and memory. Avoid accidental overwrites in dictionary-based joins.
 
 **Tags:** #AlgorithmSelection #CompanyUnverified #AmazonRelevant
+
+## Functions, decorators and iteration
+
+### 21. How do positional-only and keyword-only arguments work?
+
+**Answer**
+
+`/` marks positional-only parameters; `*` introduces keyword-only parameters; args and kwargs collect extras. Use named consequential options such as `overwrite=False`. Validate forwarded keywords.
+
+**Tags:** #FunctionSignatures #CompanyUnverified #AmazonRelevant
+
+### 22. How are arguments passed?
+
+**Answer**
+
+Parameters bind to supplied objects. Rebinding a parameter does not rebind the caller's name; mutating a shared object affects the caller. Test both results and input preservation.
+
+**Tags:** #ArgumentPassing #CompanyUnverified #AmazonRelevant
+
+### 23. What is late binding?
+
+**Answer**
+
+Closures retain enclosing bindings, so loop-created callbacks may observe the final loop value. Use a factory or intentional default capture. Test callbacks after the loop completes.
+
+**Tags:** #Closures #CompanyUnverified #AmazonRelevant
+
+### 24. How do decorators change behavior?
+
+**Answer**
+
+A decorator returns the replacement bound to a decorated name. Use `functools.wraps`, preserve return and failure semantics, and await async operations before measuring them. Avoid blanket retry decorators for writes.
+
+**Tags:** #Decorators #DellTechnologies #CandidateReportedAdapted
+
+### 25. When should you cache results?
+
+**Answer**
+
+Cache reusable results with complete keys, including tenant context where needed. Bound entries and define freshness. `lru_cache` is not a byte limit or exactly-once mechanism; concurrent misses may duplicate computation.
+
+**Tags:** #Memoization #CompanyUnverified #AmazonRelevant
+
+### 26. When should you use lambda, partial or named functions?
+
+**Answer**
+
+Lambda suits a short expression; partial binds arguments; named functions clarify complex logic. Bound mutable objects are not copied. Process workers often require importable callables.
+
+**Tags:** #Callables #CompanyUnverified #AmazonRelevant
+
+### 27. How does a generator relate to an iterator?
+
+**Answer**
+
+An iterator yields successive values via `next` until StopIteration. A generator suspends at `yield` and resumes on demand. Generators are single-pass iterators; define resource ownership and early-close behavior.
+
+**Tags:** #Generators #Reddit #CandidateReportedAdapted
+
+### 28. What are the tradeoffs of laziness?
+
+**Answer**
+
+Lazy evaluation postpones work and can avoid materialization. It also defers errors and may retain resources. A later sort still materializes input; inspect every stage before claiming bounded memory.
+
+**Tags:** #LazyEvaluation #NVIDIA #CandidateReportedAdapted
+
+### 29. What does yield from do?
+
+**Answer**
+
+It delegates iteration and participates in the generator protocol. It does not automatically recursively flatten data. Define container types and cleanup, especially for strings and nested records.
+
+**Tags:** #GeneratorDelegation #CompanyUnverified #AmazonRelevant
+
+### 30. How do you batch a single-pass iterable?
+
+**Answer**
+
+Use one iterator and `itertools.islice` with a positive size. Accept or reject the final partial batch explicitly. Batching bounds that layer, not queued tasks or retained results. Use stable record identities for retries.
+
+**Tags:** #Batching #CompanyUnverified #AmazonRelevant
