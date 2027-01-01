@@ -285,3 +285,85 @@ It delegates iteration and participates in the generator protocol. It does not a
 Use one iterator and `itertools.islice` with a positive size. Accept or reject the final partial batch explicitly. Batching bounds that layer, not queued tasks or retained results. Use stable record identities for retries.
 
 **Tags:** #Batching #CompanyUnverified #AmazonRelevant
+
+## Classes, resource management and exceptions
+
+### 31. How do class and instance attributes differ?
+
+**Answer**
+
+Class attributes may be shared; instance attributes belong to an object. Initialize mutable connector state per instance. Descriptors affect lookup; shared state requires ownership and synchronization.
+
+**Tags:** #ClassState #CompanyUnverified #AmazonRelevant
+
+### 32. What do __new__ and __init__ do?
+
+**Answer**
+
+`__new__` returns an object; normal construction then initializes it with `__init__`, which must return None. Separate failure-prone connection setup from ordinary construction when useful.
+
+**Tags:** #ObjectConstruction #CompanyUnverified #AmazonRelevant
+
+### 33. How do instance, class and static methods differ?
+
+**Answer**
+
+Instance methods bind self; class methods bind cls; static methods bind neither. Use class methods for alternative constructors and module-level helpers when no class relationship is needed.
+
+**Tags:** #MethodBinding #CompanyUnverified #AmazonRelevant
+
+### 34. When should you use a dataclass?
+
+**Answer**
+
+Dataclasses generate common record methods. Use default_factory for mutable fields and choose equality and freezing intentionally. Frozen is not recursively immutable; annotations do not validate JSON.
+
+**Tags:** #Dataclasses #CompanyUnverified #AmazonRelevant
+
+### 35. How do inheritance, composition and super work?
+
+**Answer**
+
+Inheritance expresses substitutability; composition injects collaborators. `super` follows method resolution order, not simply an immediate parent. Prefer small integration adapters over deep unrelated hierarchies.
+
+**Tags:** #ObjectOrientedDesign #CompanyUnverified #AmazonRelevant
+
+### 36. When should you use properties and special methods?
+
+**Answer**
+
+Properties provide attribute-like access; special methods implement established protocols. Avoid hidden network calls in properties and credentials in repr. Use explicit methods for expensive operations.
+
+**Tags:** #PythonProtocols #CompanyUnverified #AmazonRelevant
+
+### 37. How do you preserve exception context?
+
+**Answer**
+
+Catch specific recoverable errors, use else for successful protected work and finally for cleanup. Bare raise preserves the current exception; `raise DomainError(...) from exc` chains causes. Never return from finally to hide failure.
+
+**Tags:** #Exceptions #DellTechnologies #CandidateReportedAdapted
+
+### 38. How do context managers manage resources?
+
+**Answer**
+
+`with` establishes entry and exit behavior, including exceptional exits. Use contextlib and ExitStack for multiple acquisitions. Entry failures need their own cleanup; suppression must be intentional.
+
+**Tags:** #ContextManagers #CompanyUnverified #AmazonRelevant
+
+### 39. How do you design custom exceptions?
+
+**Answer**
+
+Model failures callers can distinguish and act on. Preserve causes and safe structured context. Avoid catching BaseException indiscriminately, which can interfere with cancellation and shutdown.
+
+**Tags:** #ExceptionDesign #CompanyUnverified #AmazonRelevant
+
+### 40. Why can memory grow despite garbage collection?
+
+**Answer**
+
+Reachable objects remain live through caches, tasks, globals and tracebacks. CPython uses reference counting and cycle collection, but allocators and native libraries can retain process memory. Measure retention and bound ownership.
+
+**Tags:** #MemoryManagement #CompanyUnverified #AmazonRelevant
