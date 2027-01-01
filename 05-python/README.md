@@ -695,3 +695,85 @@ Native array operations can reduce Python iteration overhead and sometimes relea
 Compare allocation snapshots, object retention, tasks and process RSS across repeated workloads. Bound caches and close resources. Garbage collection cannot remove reachable objects; investigate native allocations when needed.
 
 **Tags:** #MemoryDebugging #CompanyUnverified #AmazonRelevant
+
+## Packaging, configuration, security and delivery
+
+### 81. How do modules and packages affect structure?
+
+**Answer**
+
+Modules provide namespaces; packages organize imports, including namespace packages. Avoid network calls at import time and circular dependencies. Test installed artifacts and avoid shadowing dependency names.
+
+**Tags:** #Imports #CompanyUnverified #AmazonRelevant
+
+### 82. Why isolate Python environments?
+
+**Answer**
+
+venv isolates project installations; use the intended interpreter and python -m pip. It does not lock dependencies, reproduce OS libraries or sandbox security. Verify a clean target-platform install.
+
+**Tags:** #VirtualEnvironments #DellTechnologies #CandidateReportedAdapted
+
+### 83. What belongs in pyproject.toml?
+
+**Answer**
+
+Declare build requirements, metadata, supported Python versions, dependencies, entry points and tool settings as appropriate. Distinguish package compatibility ranges from application lockfiles. Test clean builds and installs.
+
+**Tags:** #ProjectMetadata #CompanyUnverified #AmazonRelevant
+
+### 84. How do you reproduce installations?
+
+**Answer**
+
+Resolve transitive dependencies with a chosen lock workflow, approved sources and integrity checks. Validate target interpreter/platform and native libraries. Direct pins alone are insufficient; separate library ranges from deployment locks.
+
+**Tags:** #DependencyManagement #CompanyUnverified #AmazonRelevant
+
+### 85. How do wheels and source distributions differ?
+
+**Answer**
+
+Wheels are built artifacts; source distributions may need compilers and build dependencies. Verify interpreter, ABI and platform compatibility. Offline delivery needs approved compatible artifacts and runtime smoke tests.
+
+**Tags:** #DistributionFormats #CompanyUnverified #AmazonRelevant
+
+### 86. What makes a CLI usable?
+
+**Answer**
+
+Provide help, validated arguments, meaningful exit codes, machine-readable stdout and diagnostics on stderr. Define configuration precedence, dry-run semantics and noninteractive behavior. Test interrupted and failed runs.
+
+**Tags:** #CLI #CompanyUnverified #AmazonRelevant
+
+### 87. How do you handle configuration and secrets?
+
+**Answer**
+
+Validate settings at startup, use approved secret stores, least privilege and rotation. Environment values are strings: bool('false') is true. Parse explicit tokens; never log complete secret-bearing configuration.
+
+**Tags:** #ConfigurationSecurity #CompanyUnverified #AmazonRelevant
+
+### 88. How do you invoke subprocesses safely?
+
+**Answer**
+
+Use an argument sequence without a shell where possible, allowlist executable and options, set timeouts and check exit status. Bound captured output and protect credentials. Avoid assuming shell=False prevents every argument-injection risk.
+
+**Tags:** #Subprocesses #CompanyUnverified #AmazonRelevant
+
+### 89. How do you deliver into restricted environments?
+
+**Answer**
+
+Confirm OS, architecture, runtime, certificates, proxies, native libraries and approved artifact sources. Test offline installation early. Do not disable TLS or bypass policy; revise scope if dependencies cannot be reached.
+
+**Tags:** #RestrictedDeployment #CompanyUnverified #AmazonRelevant
+
+### 90. How do you make a service maintainable?
+
+**Answer**
+
+Define configuration, resource limits, readiness, graceful shutdown, telemetry, rollback and support ownership. Another engineer should install, operate and recover it. Separate pilot assumptions from production guarantees.
+
+**Tags:** #ProductionOwnership #CompanyUnverified #AmazonRelevant
