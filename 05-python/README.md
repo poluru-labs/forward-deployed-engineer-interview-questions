@@ -121,3 +121,85 @@ Insertion order of dictionaries is a language guarantee; reference counting and 
 `str` represents Unicode text; `bytes` contains byte values. Encode and decode explicitly at boundaries. Avoid silently ignoring decoding errors, especially for identifiers. Code points are not necessarily user-perceived characters.
 
 **Tags:** #TextAndBytes #CompanyUnverified #AmazonRelevant
+
+## Collections, algorithms and complexity
+
+### 11. When should you use a list or tuple?
+
+**Answer**
+
+Lists are mutable ordered sequences; tuples fix their element references but may contain mutable objects. Use named records for meaningful fields. Choose semantics before micro-optimizing.
+
+**Tags:** #Sequences #CompanyUnverified #AmazonRelevant
+
+### 12. What ordering do dictionaries and sets guarantee?
+
+**Answer**
+
+Dicts preserve insertion order; updating a key does not move it, but reinsertion does. Sets have no general ordering contract. Sort explicitly for deterministic reports.
+
+**Tags:** #MappingOrder #CompanyUnverified #AmazonRelevant
+
+### 13. How do collection operations scale?
+
+**Answer**
+
+Typical list indexing is O(1), membership O(n), append amortized O(1). Dict and set lookup is expected O(1), with worse cases possible. Include hashing, equality and output costs.
+
+**Tags:** #Complexity #CompanyUnverified #AmazonRelevant
+
+### 14. When is a comprehension appropriate?
+
+**Answer**
+
+Use comprehensions for readable materialized transformations; loops for validation and branching; generators for lazy consumption. Laziness changes when exceptions and side effects occur.
+
+**Tags:** #Comprehensions #CompanyUnverified #AmazonRelevant
+
+### 15. How do sorted and list.sort differ?
+
+**Answer**
+
+`sorted` returns a new list; `list.sort` mutates and returns None. Both are stable. Define missing-value handling and tie-breakers. Consider a heap for top-k instead of sorting everything.
+
+**Tags:** #Sorting #CompanyUnverified #AmazonRelevant
+
+### 16. When should you use deque?
+
+**Answer**
+
+Efficient operations at both ends suit queues and sliding windows. List front removal shifts elements. A bounded deque discards old entries; use a synchronized queue for worker coordination and backpressure.
+
+**Tags:** #Deque #CompanyUnverified #AmazonRelevant
+
+### 17. When is a heap useful?
+
+**Answer**
+
+`heapq` supports a min-heap with O(log n) push/pop and O(n) heap construction. Use a sequence tie-breaker for incomparable payloads. A heap is not a sorted sequence; priority changes need explicit handling.
+
+**Tags:** #Heaps #CompanyUnverified #AmazonRelevant
+
+### 18. How do Counter and defaultdict help?
+
+**Answer**
+
+Counter counts hashable values; defaultdict creates missing values on indexing. Grouping may retain all records. A missing-key indexing operation can mutate a defaultdict; define invalid-key policy.
+
+**Tags:** #CollectionsUtilities #CompanyUnverified #AmazonRelevant
+
+### 19. How do you remove duplicates in order?
+
+**Answer**
+
+Track seen business keys and yield first occurrences. Expected O(n) time and O(u) memory for u distinct keys. Define first versus latest wins and durable deduplication for replayable imports.
+
+**Tags:** #Deduplication #CompanyUnverified #AmazonRelevant
+
+### 20. When should you scan, index or sort?
+
+**Answer**
+
+One lookup may favor a scan; repeated lookups justify an index; ordered output may justify sorting. Include index construction, duplicate policy and memory. Avoid accidental overwrites in dictionary-based joins.
+
+**Tags:** #AlgorithmSelection #CompanyUnverified #AmazonRelevant
