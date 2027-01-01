@@ -449,3 +449,85 @@ Unpickling can execute code. Use validated interchange formats at trust boundari
 Write a temporary file on the destination filesystem, close and validate it, then replace the target. Clean failures. Atomic visibility differs from crash durability, which may require file and directory synchronization.
 
 **Tags:** #AtomicOutput #CompanyUnverified #AmazonRelevant
+
+## Threads, processes and asyncio
+
+### 51. What does the GIL mean for concurrency?
+
+**Answer**
+
+GIL-enabled CPython limits simultaneous Python-bytecode execution within an interpreter. Threads still help I/O and native code may release the lock. Optional free-threaded builds change assumptions; neither model guarantees application invariants.
+
+**Tags:** #GIL #AlphaGrepSecurities #CandidateReportedAdapted
+
+### 52. Threads, processes or asyncio?
+
+**Answer**
+
+Threads suit blocking I/O; asyncio suits cooperative async I/O; processes suit appropriate CPU work. Benchmark startup, serialization, memory and native-library behavior. Bound handoffs between stages.
+
+**Tags:** #ConcurrencyChoices #CompanyUnverified #AmazonRelevant
+
+### 53. How do you protect shared state?
+
+**Answer**
+
+Protect complete read-modify-write invariants with locks or use ownership/message passing. Do not infer safety from individual dict operations or the GIL. Use consistent lock ordering and avoid unnecessary I/O under locks.
+
+**Tags:** #ThreadSafety #CompanyUnverified #AmazonRelevant
+
+### 54. What makes multiprocessing portable?
+
+**Answer**
+
+Workers have separate ordinary memory and require explicit communication. Use importable functions and an import-safe main guard. Start-method defaults vary by platform and version; do not inherit live connections blindly.
+
+**Tags:** #Multiprocessing #CompanyUnverified #AmazonRelevant
+
+### 55. What happens when an async function is called?
+
+**Answer**
+
+It creates a coroutine that must be awaited or scheduled. Await does not necessarily yield if work is already complete. Blocking synchronous work stalls the loop; use async clients or suitable offloading.
+
+**Tags:** #Coroutines #CompanyUnverified #AmazonRelevant
+
+### 56. How do TaskGroup and gather differ?
+
+**Answer**
+
+TaskGroup (3.11+) owns tasks and cancels siblings on ordinary child failure, reporting exception groups. gather has different propagation semantics. Neither bounds task creation. Choose fail-together versus independent outcomes.
+
+**Tags:** #StructuredConcurrency #CompanyUnverified #AmazonRelevant
+
+### 57. How do you bound async memory?
+
+**Answer**
+
+A semaphore bounds active work, not the number of waiting tasks. Use fixed workers and bounded queues; also bound connections and output retention. Propagate failures so producers do not hang.
+
+**Tags:** #BoundedConcurrency #CompanyUnverified #AmazonRelevant
+
+### 58. How do cancellation and timeouts work?
+
+**Answer**
+
+Clean up in finally and normally propagate cancellation. A timeout does not prove remote effects stopped. Reconcile uncertain writes and enforce a total deadline across retries.
+
+**Tags:** #AsyncCancellation #CompanyUnverified #AmazonRelevant
+
+### 59. How do you offload blocking work?
+
+**Answer**
+
+Use asyncio.to_thread for suitable blocking I/O or an appropriate process executor for CPU work. Bound backlog and verify thread safety. Cancelling an awaiter does not necessarily stop an active thread.
+
+**Tags:** #AsyncOffloading #CompanyUnverified #AmazonRelevant
+
+### 60. How does backpressure help?
+
+**Answer**
+
+Bounded queues prevent producers from indefinitely outrunning consumers. Define acknowledgement, termination, overload and failure policies. In-memory queues are not durable; replayable sources or durable brokers may be necessary.
+
+**Tags:** #ProducerConsumer #CompanyUnverified #AmazonRelevant
