@@ -531,3 +531,85 @@ Use asyncio.to_thread for suitable blocking I/O or an appropriate process execut
 Bounded queues prevent producers from indefinitely outrunning consumers. Define acknowledgement, termination, overload and failure policies. In-memory queues are not durable; replayable sources or durable brokers may be necessary.
 
 **Tags:** #ProducerConsumer #CompanyUnverified #AmazonRelevant
+
+## APIs, databases and customer data pipelines
+
+### 61. What makes an HTTP client production-ready?
+
+**Answer**
+
+Reuse scoped clients, verify TLS, configure connect/read/write/pool limits, validate status and schemas, and close streamed responses. Per-read timeout is not a total deadline. Redact diagnostics.
+
+**Tags:** #HTTPClients #CompanyUnverified #AmazonRelevant
+
+### 62. How do you retry safely?
+
+**Answer**
+
+Retry only appropriate transient failures with bounded attempts, jitter, Retry-After and a total deadline. Do not repeat authorization or validation errors. For uncertain writes use supported idempotency keys or reconciliation.
+
+**Tags:** #Retries #CompanyUnverified #AmazonRelevant
+
+### 63. How do you consume paginated APIs reliably?
+
+**Answer**
+
+Follow the cursor contract, preserve filters, detect repeated cursors and understand snapshot consistency. Checkpoint after durable processing. Changing offset-based collections can skip or repeat records.
+
+**Tags:** #Pagination #CompanyUnverified #AmazonRelevant
+
+### 64. How do you make imports restartable?
+
+**Answer**
+
+Use stable identities, durable checkpoints and transactional effects where possible. Otherwise design replay-safe writes and reconciliation. Test crashes on both sides of commit; distinguish rejected and pending records.
+
+**Tags:** #RestartableImports #CompanyUnverified #AmazonRelevant
+
+### 65. When should you use pandas?
+
+**Answer**
+
+Use pandas for labeled tabular joins, grouping and vectorized operations when memory permits. Prefer streaming standard-library tools for simple or constrained jobs. Validate types, missing values and intermediate allocation costs.
+
+**Tags:** #DataWrangling #CompanyUnverified #AmazonRelevant
+
+### 66. How do you prevent incorrect joins?
+
+**Answer**
+
+Define normalized keys, tenant scope, cardinality and null policy. Validate uniqueness and reconcile unmatched counts and totals. pandas null-key matching differs from ordinary SQL; use merge validation.
+
+**Tags:** #DataJoins #CompanyUnverified #AmazonRelevant
+
+### 67. How do you write safe database code?
+
+**Answer**
+
+Parameterize values, allowlist dynamic identifiers, use transactions and database constraints. Manage connections and test rollback/conflicts. ORM usage does not guarantee safe queries or atomic read-modify-write behavior.
+
+**Tags:** #DatabaseAccess #CompanyUnverified #AmazonRelevant
+
+### 68. How do you preserve customer data meaning?
+
+**Answer**
+
+Separate parsing, normalization, schema and domain validation. Preserve leading zeros, units and provenance. Quarantine invalid records with actionable errors instead of silently substituting plausible defaults.
+
+**Tags:** #DataValidation #CompanyUnverified #AmazonRelevant
+
+### 69. How do you monitor a pipeline?
+
+**Answer**
+
+Track received, accepted, rejected, duplicate and committed counts, lag, duration and business totals. Use correlation IDs and safe logs. Alert on missing work and reconciliation failures, not just process errors.
+
+**Tags:** #PipelineObservability #CompanyUnverified #AmazonRelevant
+
+### 70. How do you manage temporary pipeline output?
+
+**Answer**
+
+Use scoped storage, permissions, disk limits and cleanup. Publish only validated output. Define resumable artifacts and lifecycle; temporary storage is not automatically durable or suitable for sensitive data.
+
+**Tags:** #PipelineResources #CompanyUnverified #AmazonRelevant
