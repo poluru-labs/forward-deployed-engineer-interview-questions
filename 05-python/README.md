@@ -367,3 +367,85 @@ Model failures callers can distinguish and act on. Preserve causes and safe stru
 Reachable objects remain live through caches, tasks, globals and tracebacks. CPython uses reference counting and cycle collection, but allocators and native libraries can retain process memory. Measure retention and bound ownership.
 
 **Tags:** #MemoryManagement #CompanyUnverified #AmazonRelevant
+
+## Typing, files, serialization and numeric data
+
+### 41. What do type hints enforce?
+
+**Answer**
+
+Static tools use annotations to detect incompatible operations; Python does not automatically enforce them at runtime. Parse and validate external data before creating typed internal models.
+
+**Tags:** #TypeHints #CompanyUnverified #AmazonRelevant
+
+### 42. How do Any, object and Optional differ?
+
+**Answer**
+
+Any largely bypasses static checking; object requires narrowing for specific operations; Optional means T or None, not an omitted argument. Preserve missing versus explicit null in update APIs.
+
+**Tags:** #TypingSemantics #CompanyUnverified #AmazonRelevant
+
+### 43. Protocol or abstract base class?
+
+**Answer**
+
+Protocol supports structural typing; ABC supports explicit abstract contracts and shared behavior. Runtime-checkable protocols do not comprehensively validate signatures or semantics. Contract-test provider adapters.
+
+**Tags:** #Interfaces #CompanyUnverified #AmazonRelevant
+
+### 44. How do you process large text files?
+
+**Answer**
+
+Use context managers, explicit encoding and streaming. Bound record size as well as batch size. Define rejection and early termination policies; a single enormous line can still exhaust memory.
+
+**Tags:** #FileIO #CompanyUnverified #AmazonRelevant
+
+### 45. Why use a CSV parser?
+
+**Answer**
+
+CSV supports quoted delimiters and embedded newlines. Use csv with newline='' and explicit encoding; validate headers, extra columns and types. Consider spreadsheet formula interpretation on export.
+
+**Tags:** #CSV #CompanyUnverified #AmazonRelevant
+
+### 46. What should JSON validation cover?
+
+**Answer**
+
+Validate size, nesting, schema, ranges and cross-field rules. Python json defaults permit some nonstandard numbers and repeated keys; configure strict behavior if needed. Log safe field paths rather than payloads.
+
+**Tags:** #JSON #CompanyUnverified #AmazonRelevant
+
+### 47. How should timestamps be handled?
+
+**Answer**
+
+Use aware datetimes for instants and zoneinfo for business zones. Define ambiguous/nonexistent local time policy. Use monotonic clocks for elapsed time; a local day need not be 24 hours.
+
+**Tags:** #Datetime #CompanyUnverified #AmazonRelevant
+
+### 48. When should you use Decimal?
+
+**Answer**
+
+Float approximates binary fractions; Decimal supports decimal arithmetic under a precision and rounding context. Construct from agreed text, define quantization and units, and test rounding boundaries.
+
+**Tags:** #NumericPrecision #CompanyUnverified #AmazonRelevant
+
+### 49. Why is untrusted pickle unsafe?
+
+**Answer**
+
+Unpickling can execute code. Use validated interchange formats at trust boundaries. Version schemas for interoperability; signing alone does not make arbitrary producers trustworthy.
+
+**Tags:** #SerializationSecurity #CompanyUnverified #AmazonRelevant
+
+### 50. How do you prevent misleading partial files?
+
+**Answer**
+
+Write a temporary file on the destination filesystem, close and validate it, then replace the target. Clean failures. Atomic visibility differs from crash durability, which may require file and directory synchronization.
+
+**Tags:** #AtomicOutput #CompanyUnverified #AmazonRelevant
